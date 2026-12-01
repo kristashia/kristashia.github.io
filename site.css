@@ -106,7 +106,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--blue)}
 .sec a{color:var(--blue);font-weight:500}.sec a:hover{color:var(--navy)}
 .tblw{overflow-x:auto;margin:8px 0 22px}
 table{width:100%;border-collapse:collapse;font-size:.96rem;line-height:1.55}
-th{text-align:left;font-weight:600;padding:10px 16px;color:var(--mut);font-size:.9rem;vertical-align:bottom}
+th{text-align:left;font-weight:600;padding:10px 16px;color:var(--mut);font-size:.9rem;vertical-align:bottom;border-bottom:1px solid var(--line)}
 td{padding:13px 16px;vertical-align:top;color:var(--body)}
 tbody tr:nth-child(odd) td{background:#F2F6FA}
 tbody tr td:first-child{border-radius:8px 0 0 8px}tbody tr td:last-child{border-radius:0 8px 8px 0}
@@ -129,6 +129,7 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
 .rs .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .rs .ctc{margin:12px 0 0;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 18px}
 .rs .ctc a{color:var(--blue);font-weight:500}.rs .ctc a:hover{color:var(--navy)}
+.rs .sec>h2{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .job{padding:14px 0 18px}
 .job .jh{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
 .job h3{font-size:1.12rem;margin:0}
@@ -145,7 +146,10 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
 .cform input,.cform textarea,.cform select{font:400 16px Poppins,sans-serif;padding:13px 14px;border:1px solid #C9D2DC;border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
 .cform textarea{min-height:180px;resize:vertical}
 .cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
-.cform .note{color:var(--mut);font-size:.95rem;margin:0}
+.cform .note{color:var(--mut);font-size:.95rem;margin:0}.cform .note a{color:var(--blue);font-weight:500}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sent{outline:none}.sent h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 10px}.sent p{color:var(--body);margin:0 0 24px}
+.cform button:disabled{opacity:.7;cursor:progress}
 .elsewhere{margin:48px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px}
 
 /* motion */
@@ -168,7 +172,7 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
 @media (max-width:600px){
  body{font-size:16px}
  .facts{grid-template-columns:1fr}
- table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0 16px}.stack tbody tr td{background:none}
+ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0 14px;border-top:1px solid var(--line)}.stack tbody tr:first-child{border-top:0}.stack tbody tr td{background:none}
  .stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:start!important;white-space:normal!important}
  .stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mut);font-weight:500}
  .stack td:empty{display:none}
@@ -205,3 +209,18 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
 
 .clip{margin:14px 0 8px;width:min(340px,100%);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
+
+/* phones: show the work at a readable size */
+@media (max-width:860px){
+ .card.wide .panel.p1 .browser{width:100%}
+}
+@media (max-width:600px){
+ .panel.p3{overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * clamp(20px,5vw,72px));padding-right:clamp(20px,5vw,72px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .panel.p3::-webkit-scrollbar{display:none}
+ .panel.p3 .phone,.card.wide .panel.p3 .phone,.page .hero-m .panel.p3 .phone{width:64%;flex:none;scroll-snap-align:start}
+ .btns .btn{flex:1 1 100%}
+ .hero{min-height:calc(100svh - 72px)}
+ .sec .phone.vid{width:78%}
+ .feat .fm{max-width:none;width:72%}.feat:has(.browser) .fm{width:100%}
+ .cat{padding-top:56px}
+}
