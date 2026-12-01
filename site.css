@@ -35,7 +35,7 @@ img,video{display:block;max-width:100%}
 .btns.top{margin:28px 0 0}
 
 /* home */
-.hero{min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8vw,96px) 0}
+.hero{padding:clamp(48px,7vw,88px) 0 0}
 .hero h1{font-size:clamp(2.5rem,5.4vw,4.9rem);line-height:1.07;max-width:12.5em;letter-spacing:-.035em}
 .hero .intro{margin:28px 0 34px;font-size:1.13rem;color:var(--body);max-width:40em}
 /* projects */
@@ -217,8 +217,64 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
  .panel.p3::-webkit-scrollbar{display:none}
  .panel.p3 .phone,.card.wide .panel.p3 .phone,.page .hero-m .panel.p3 .phone{width:64%;flex:none;scroll-snap-align:start}
  .btns .btn{flex:1 1 100%}
- .hero{min-height:calc(100svh - 72px)}
  .sec .phone.vid{width:78%}
  .feat .fm{max-width:none;width:72%}.feat:has(.browser) .fm{width:100%}
  .cat{margin-top:36px;padding-top:36px}
+}
+
+/* home showcase: the three products, straight under the intro */
+.showcase{display:grid;grid-template-columns:1fr 1fr 2.6fr;gap:clamp(18px,2.6vw,36px);align-items:end;margin-top:clamp(44px,6vw,72px)}
+.sc{display:block;color:inherit}
+.sc .phone{width:100%}
+.sc .nm2{display:block;margin-top:14px;font-weight:600;font-size:1.05rem}
+.sc .kd{display:block;color:var(--mut);font-size:.92rem}
+.sc:hover .nm2{color:var(--blue)}
+.sc .browser img{aspect-ratio:16/10}
+
+/* case studies: numbers, at a glance, details */
+.page.case{max-width:1080px}
+.page .hero-m{margin:40px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:48px 0 0}
+.stats dt{font:600 clamp(2.2rem,4.2vw,3.3rem)/1 Poppins,sans-serif;color:var(--navy);letter-spacing:-.03em}
+.stats dd{margin:10px 0 0;color:var(--mut);font-size:.98rem;line-height:1.5;max-width:17em}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:40px 0 0}
+.glance h2{font-size:1.02rem;letter-spacing:-.01em;margin:0 0 6px;color:var(--blue)}
+.glance p{margin:0;color:var(--body);line-height:1.65}
+.shots{margin:30px 0 10px}
+.shots .panel.p3 .phone{width:27%}
+.cap{color:var(--mut);font-size:.93rem;line-height:1.55;margin:14px 0 0;max-width:42em}
+details.more{margin:6px 0 18px}
+details.more summary{display:inline-block;cursor:pointer;list-style:none;color:var(--blue);font-weight:500;padding:6px 0}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:hover{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+details.more[open] summary{margin-bottom:6px}
+
+/* on-this-page list, wide screens only */
+.toc{display:none}
+@media (min-width:1280px){
+ .page .body{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:56px;align-items:start}
+ .toc{display:block;position:sticky;top:28px;margin-top:clamp(56px,7vw,84px);max-height:calc(100vh - 56px);overflow:auto}
+ .toc p{margin:0 0 10px;color:var(--mut);font-size:.85rem}
+ .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+ .toc button{all:unset;display:block;box-sizing:border-box;width:100%;cursor:pointer;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mut);font:400 .9rem/1.4 Poppins,sans-serif}
+ .toc button:hover{color:var(--ink)}
+ .toc button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .toc button[aria-current]{color:var(--navy);border-left-color:var(--blue);font-weight:500}
+ .secs{order:-1}
+}
+/* dark status bar for screens with a dark top */
+.phone .sb.dk .tm{color:#fff}.phone .sb.dk .ic g{fill:#fff}.phone .sb.dk .ic g[fill=none]{stroke:#fff}
+
+@media (max-width:860px){
+ .glance{grid-template-columns:1fr}
+ .showcase{grid-template-columns:1fr 1fr}
+ .showcase .sc.wide{grid-column:1/-1}
+}
+@media (max-width:600px){
+ .showcase{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * clamp(20px,5vw,72px));padding-right:clamp(20px,5vw,72px);scrollbar-width:none}
+ .showcase::-webkit-scrollbar{display:none}
+ .sc{flex:none;width:58%;scroll-snap-align:start}
+ .sc.wide{width:88%}
+ .shots .panel.p3 .phone{width:64%}
+ .stats{gap:14px}.stats dt{font-size:1.9rem}.stats dd{font-size:.84rem;margin-top:6px}
 }

@@ -19,9 +19,12 @@ const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab" };
 const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview" };
 // Status bar color sampled from the top of each screen, so the bar blends into the app.
 const SB = { "along/Feed": "#FBF6FA", "along/PlanDetails": "#EFE4FC", "along/GroupChat": "#FFFFFF", "along/JoinRequests": "#FBF6FA", "along/Arrival": "#FBF6FA", "along/SafetyCheckIn": "#FBF6FA",
-  "trip/home": "#F9F5F0", "trip/trip-overview": "#F9F5F0", "trip/trip-budget": "#F9F5F0", "video/along": "#EFE3FB", "video/tripmate": "#F9F6F1" };
+  "along/Verify": "#FBF6FA", "along/VerifyResult": "#FBF6FA", "along/ProfileSetup": "#FBF6FA", "along/CreatePlan": "#FBF6FA", "along/ReportBlock": "#4A3A57", "along/Reminders": "#FBF6FA",
+  "trip/home": "#F9F5F0", "trip/trip-overview": "#F9F5F0", "trip/trip-budget": "#F9F5F0", "trip/trip-plan": "#F9F5F0", "trip/trip-packing": "#F9F5F0", "trip/trip-journal": "#F4F0ED",
+  "video/along": "#EFE3FB", "video/tripmate": "#F9F6F1" };
+const DARK_SB = new Set(["along/ReportBlock"]);
 const STATUS = '<svg class="ic" viewBox="0 0 68 12" aria-hidden="true"><g fill="#111"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><circle cx="28.5" cy="10.2" r="1.5"/><rect x="44.2" y="2.6" width="15.5" height="6.8" rx="1.4"/><path d="M65 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" fill-opacity=".45"/></g><g fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"><path d="M22.4 4.7a8.6 8.6 0 0 1 12.2 0"/><path d="M24.7 7.1a5.3 5.3 0 0 1 7.6 0"/></g><rect x="42.5" y=".9" width="21" height="10.2" rx="2.8" fill="none" stroke="#111" stroke-opacity=".45"/></svg>';
-const phoneInner = (key, media) => `<div class="fr"><i class="pb a"></i><i class="pb u"></i><i class="pb d"></i><i class="pb p"></i><div class="bez"><div class="scr" style="--sb:${SB[key] || "#fff"}"><div class="sb" aria-hidden="true"><span class="tm">9:41</span><span class="isl"></span>${STATUS}</div>${media}</div></div></div>`;
+const phoneInner = (key, media) => `<div class="fr"><i class="pb a"></i><i class="pb u"></i><i class="pb d"></i><i class="pb p"></i><div class="bez"><div class="scr" style="--sb:${SB[key] || "#fff"}"><div class="sb${DARK_SB.has(key) ? " dk" : ""}" aria-hidden="true"><span class="tm">9:41</span><span class="isl"></span>${STATUS}</div>${media}</div></div></div>`;
 const phoneImg = (src, alt) => phoneInner(src.replace(/^shots\//, "").replace(/\.webp$/, ""), `<img src="${src}" alt="${esc(alt)}" loading="lazy">`);
 const phoneVid = (name, label) => phoneInner("video/" + name, `<video src="shots/video/${name}.mp4" poster="shots/video/${name}.jpg" controls muted loop playsinline preload="metadata" aria-label="${esc(label)}"></video>`);
 const phone = (app, id) => `<figure class="phone">${phoneImg(`shots/${DIR[app]}/${id}.webp`, ALT[id] || id)}</figure>`;
@@ -38,6 +41,12 @@ const liveLink = ([l, u], cls) => { const h = u, ext = /^https?:/.test(h); retur
 
 /* ---------- home ---------- */
 $("#intro").textContent = P.intro;
+const SHOW = [["along", "phones", "Feed", "Friendship app prototype"], ["tripmate", "phones", "home", "Group trip planner, live"], ["tradewind", "browser", "dashboard", "HR and payroll prototype"]];
+$("#showcase").innerHTML = SHOW.map(([id, kind, shot, k]) => {
+  const c = D.cases.find((x) => x.id === id);
+  const media = kind === "phones" ? phone(c.hero.app, shot) : browser(c.hero.app, shot);
+  return `<a class="sc${kind === "browser" ? " wide" : ""}" href="#${id}">${media}<span class="nm2">${esc(c.n)}</span><span class="kd">${esc(k)}</span></a>`;
+}).join("");
 
 /* ---------- pages ---------- */
 const CAT = Object.fromEntries(D.cats);
@@ -62,19 +71,26 @@ function projectsPage() {
     ${D.cats.map(([id, n]) => `<section class="cat" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
 }
 
+const slug = (h) => "s-" + h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const toc = (secs) => `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${secs.map(([h]) => `<li><button type="button" data-sec="${slug(h)}">${esc(h)}</button></li>`).join("")}</ol></nav>`;
+const sections = (secs) => `<div class="body">${toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${html}</section>`).join("")}</div></div>`;
 function casePage(c) {
   const cta = (c.cta || []).map((x, i) => liveLink(x, "btn" + (i ? " o" : ""))).join("");
-  return `<article class="page">${back(c.cat)}
+  const stats = c.stats ? `<dl class="stats">${c.stats.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl>` : "";
+  const glance = c.glance ? `<div class="glance">${c.glance.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}</div>` : "";
+  return `<article class="page case">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
     ${cta ? `<div class="btns top">${cta}</div>` : ""}
-    <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${glance}
     <div class="hero-m">${heroMedia(c.hero)}</div>
-    ${c.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}</article>`;
+    ${stats}
+    <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${sections(c.secs)}</article>`;
 }
 function docPage(d) {
-  return `<article class="page">${back(d.cat)}
+  return `<article class="page case">${back(d.cat)}
     <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p>
-    ${d.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
+    ${sections(d.secs)}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
 }
 function resumePage() {
@@ -126,6 +142,18 @@ function reveal(root) {
   observer = observer || new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("on"); observer.unobserve(x.target); } }), { rootMargin: "0px 0px -6% 0px" });
   els.forEach((e) => observer.observe(e));
 }
+let tocWatch = null;
+function wireToc(root) {
+  const btns = root.querySelectorAll(".toc button");
+  if (!btns.length) return;
+  if (tocWatch) tocWatch.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  tocWatch = new IntersectionObserver((en) => en.forEach((x) => {
+    if (!x.isIntersecting) return;
+    btns.forEach((b) => (b.dataset.sec === x.target.id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+  }), { rootMargin: "-20% 0px -70% 0px" });
+  root.querySelectorAll(".secs > .sec").forEach((s) => tocWatch.observe(s));
+}
 let videoWatch = null;
 function wireVideos(root) {
   root.querySelectorAll("figure.clip video").forEach((v) => {
@@ -154,7 +182,7 @@ function route() {
       home.hidden = true; page.hidden = false;
       const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
       document.title = (x ? x.n : TITLES[v]) + " – Kristashia Murray";
-      hydrate(page); wireVideos(page); reveal(page);
+      hydrate(page); wireVideos(page); reveal(page); wireToc(page);
     }
     const target = h in CAT ? document.getElementById("cat-" + h) : null;
     if (target) target.scrollIntoView({ behavior: same ? "smooth" : "instant" }); else window.scrollTo({ top: 0, behavior: same ? "smooth" : "instant" });
@@ -174,6 +202,8 @@ function route() {
 const side = $("#side"), mb = $("#mb");
 mb.addEventListener("click", () => { const o = side.hasAttribute("data-open"); if (o) side.removeAttribute("data-open"); else side.setAttribute("data-open", ""); mb.setAttribute("aria-expanded", String(!o)); });
 document.addEventListener("click", (e) => {
+  const tb = e.target.closest(".toc button");
+  if (tb) { const s = document.getElementById(tb.dataset.sec); if (s) s.scrollIntoView({ behavior: "smooth" }); return; }
   if (e.target.closest("#toTop")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   // Clicking a link to the page that is already open still takes you to its top (or its category).
   const a = e.target.closest('a[href^="#"]');
@@ -234,6 +264,12 @@ document.addEventListener("click", (e) => {
 lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 lb.addEventListener("close", () => { img.removeAttribute("src"); if (opener) opener.focus(); });
 
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (!d.matches || !d.matches("details.more")) return;
+  const s = d.querySelector("summary");
+  s.textContent = d.open ? s.textContent.replace(/^Show/, "Hide") : s.textContent.replace(/^Hide/, "Show");
+}, true);
 addEventListener("hashchange", route);
 route();
 }
