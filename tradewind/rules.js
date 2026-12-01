@@ -379,5 +379,5 @@
 
   const api = { COUNTRIES, ROADMAP, PERIODS, OT, HOLIDAYS, MOVABLE, payslip, belowMinimum, filingsFor, hourlyFromMonthly, holidayName, splitWeek, minHourly, r2 };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  root.IslandRules = api;
+  root.TradewindRules = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -3,14 +3,14 @@
 // Paste the Google Form embed link here (Google Forms → Send → <> → copy the src="…" address).
 const FORM_EMBED = "";
 // Along prototype in Figma. The file must be shared as "Anyone with the link can view".
-// true on kristashia.com, where the résumé PDF is served next to the page.
-const OWN_DOMAIN = true;
 const FIGMA = "https://www.figma.com/proto/10Bwv20982ke3lVqkCjVIu/Along?node-id=4-30&starting-point-node-id=4%3A30&scaling=scale-down";
+// The résumé PDF sits next to the page on kristashia.com; anywhere else, link to it there.
+const OWN_DOMAIN = /(^|\.)kristashia\.(com|github\.io)$/.test(location.hostname);
+const PDF = (OWN_DOMAIN ? "" : "https://kristashia.com/") + "Kristashia_Murray_Resume.pdf";
 
 const D = window.PF, P = D.person, $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const link = (href, label, ext) => `<a class="tlink" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
-const socials = () => link("#contact", "Contact") + link(P.linkedin, "LinkedIn", 1) + link(P.github, "GitHub", 1);
 
 /* ---------- media ---------- */
 const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab" };
@@ -33,36 +33,45 @@ const heroMedia = (h) => h.kind === "phones"
   : `<div class="panel p1">${browser(h.app, h.ids[0])}</div>`;
 
 const extHref = (u) => (u === "FIGMA" ? FIGMA : u);
-const ownOnly = (u) => u.startsWith("/") && !OWN_DOMAIN;
-const liveLink = ([l, u], cls) => { if (ownOnly(u)) return ""; const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
+const liveLink = ([l, u], cls) => { const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
 
 /* ---------- home ---------- */
 $("#intro").textContent = P.intro;
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="more" href="#${c.id}">View case study <span aria-hidden="true">→</span></a>${c.live ? liveLink(c.live, "more alt") : ""}</p></article>`;
-$("#workGrid").innerHTML = D.cases.filter((c) => c.grp === "work").map((c, i) => card(c, i === 0)).join("");
-$("#techGrid").innerHTML = D.cases.filter((c) => c.grp === "tech").map((c) => card(c, true)).join("");
-$("#docGrid").innerHTML = D.docs.map((d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><a class="more" href="#${d.id}">Read the document <span aria-hidden="true">→</span></a></article>`).join("");
-$("#aboutText").innerHTML = D.about.map((x) => `<p>${esc(x)}</p>`).join("");
-$("#xp").innerHTML = D.xp.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])} · ${esc(x[2])}</span></div>`).join("");
-$("#skills").innerHTML = D.skills.map((s) => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
-$("#connectRow").innerHTML = `<a class="btn light" href="#contact">Contact</a>` + link(P.linkedin, "LinkedIn", 1) + link(P.github, "GitHub", 1);
-$("#sideLinks").innerHTML = socials();
 
 /* ---------- pages ---------- */
-const backTo = (x) => (x.grp === "work" ? ["#work", "All work"] : ["#technical", "Technical and AI"]);
+const CAT = Object.fromEntries(D.cats);
+const back = (cat) => `<a class="back" href="#${cat}"><span aria-hidden="true">←</span> All projects</a>`;
+
+function aboutPage() {
+  return `<article class="page prose"><h1 tabindex="-1">About <em>me</em></h1>${D.about.map((x) => `<p>${x}</p>`).join("")}</article>`;
+}
+
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="more" href="#${c.id}">View case study <span aria-hidden="true">→</span></a>${c.live ? liveLink(c.live, "more alt") : ""}</p></article>`;
+const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><a class="more" href="#${d.id}">Read the document <span aria-hidden="true">→</span></a></article>`;
+const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
+function catBody(id) {
+  if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
+  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id);
+  const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
+  return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
+}
+function projectsPage() {
+  return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
+    <ul class="jump">${D.cats.map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join("")}</ul>
+    ${D.cats.map(([id, n]) => `<section class="cat" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
+}
+
 function casePage(c) {
-  const [bh, bl] = backTo(c);
-  const cta = (c.cta || []).map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("");
-  return `<article class="page"><a class="back" href="${bh}"><span aria-hidden="true">←</span> ${bl}</a>
+  const cta = (c.cta || []).map((x, i) => liveLink(x, "btn" + (i ? " o" : ""))).join("");
+  return `<article class="page">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
-    ${c.cta && c.cta.filter(([, u]) => !ownOnly(u)).length ? `<div class="btns top">${c.cta.map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("")}</div>` : ""}
+    ${cta ? `<div class="btns top">${cta}</div>` : ""}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     <div class="hero-m">${heroMedia(c.hero)}</div>
-    ${c.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
-    ${cta ? `<div class="cta">${cta}</div>` : ""}</article>`;
+    ${c.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}</article>`;
 }
 function docPage(d) {
-  return `<article class="page"><a class="back" href="#technical"><span aria-hidden="true">←</span> Technical and AI</a>
+  return `<article class="page">${back(d.cat)}
     <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p>
     ${d.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
@@ -71,12 +80,12 @@ function resumePage() {
   const R = D.resume;
   const ctc = [esc(R.contact[0]), `<a href="mailto:${esc(P.email)}">${esc(R.contact[1])}</a>`, `<a href="${P.linkedin}" target="_blank" rel="noopener">${esc(R.contact[2])}</a>`, `<a href="${P.github}" target="_blank" rel="noopener">${esc(R.contact[3])}</a>`];
   return `<article class="page rs"><div class="rhead"><div><h1 tabindex="-1">${esc(P.name)}</h1><p class="ctc">${ctc.map((x) => `<span>${x}</span>`).join("")}</p></div>
-    <div class="noprint">${OWN_DOMAIN ? `<a class="btn o" href="Kristashia-Murray-Resume.pdf" target="_blank" rel="noopener">Download PDF</a>` : `<button class="btn o" type="button" id="pdf">Save as PDF</button><p class="pm" id="pmsg" role="status"></p>`}</div></div>
+    <div class="noprint"><a class="btn o" href="${PDF}" target="_blank" rel="noopener" download>Download PDF</a></div></div>
     <section class="sec"><h2>Experience</h2>${R.xp.map(([t, o, loc, d, b]) => `<div class="job"><div class="jh"><h3>${esc(t)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(o)}, ${esc(loc)}</p><ul>${b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</section>
     <section class="sec"><h2>Projects</h2>${R.proj.map(([n, k, d, t]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(k)}</p><p>${esc(t)}</p></div>`).join("")}</section>
     <section class="sec"><h2>Skills</h2>${R.skills.map(([k, v]) => `<div class="job"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join("")}</section>
     <section class="sec"><h2>Education</h2><div class="job"><div class="jh"><h3>${esc(R.edu[0])}</h3><span class="dt">${esc(R.edu[1])}</span></div><p class="org">${esc(R.edu[2])}</p><p>${esc(R.edu[3])}</p></div></section>
-    <section class="sec"><h2>Certifications</h2>${R.certs.map(([n, d]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div></div>`).join("")}</section></article>`;
+    <section class="sec"><h2>Certification</h2>${R.certs.map(([n, d]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div></div>`).join("")}</section></article>`;
 }
 function contactPage() {
   const form = FORM_EMBED
@@ -96,11 +105,19 @@ function contactPage() {
 }
 
 /* ---------- routing ---------- */
-const byId = {};
-D.cases.forEach((c) => (byId[c.id] = () => casePage(c)));
-D.docs.forEach((d) => (byId[d.id] = () => docPage(d)));
-byId.resume = resumePage; byId.contact = contactPage;
-const TITLES = { resume: "Résumé", contact: "Contact" };
+// Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
+const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage };
+D.cats.forEach(([id]) => (pages[id] = projectsPage));
+D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
+D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact" };
+const view = (h) => (h in CAT ? "projects" : h);
+const section = (h) => {
+  if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
+  const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
+  return x ? "projects" : "";
+};
+
 let observer = null;
 function reveal(root) {
   const els = root.querySelectorAll(".rv:not(.on)");
@@ -110,39 +127,45 @@ function reveal(root) {
 }
 let videoWatch = null;
 function wireVideos(root) {
+  root.querySelectorAll("figure.clip video").forEach((v) => {
+    const drop = () => { const f = v.closest("figure"), h = f && f.previousElementSibling; if (h && h.tagName === "H3") h.remove(); if (f) f.remove(); };
+    if (v.error) drop(); else v.addEventListener("error", drop, { once: true });
+  });
   const vids = root.querySelectorAll("video:not([data-noauto])");
   if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   videoWatch = videoWatch || new IntersectionObserver((en) => en.forEach((x) => { const v = x.target; if (x.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.5 });
   vids.forEach((v) => videoWatch.observe(v));
 }
 function setNav(h) {
+  const s = section(h);
   document.querySelectorAll("#nav a").forEach((a) => {
-    const t = a.getAttribute("href").slice(1);
-    const on = t === h || (t === "work" && byId[h] && (D.cases.find((c) => c.id === h) || {}).grp === "work") || (t === "technical" && (h === "ai-lab" || h.startsWith("doc-")));
-    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.getAttribute("href").slice(1) === s) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
-let onPage = false;
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const home = $("#home"), page = $("#page");
-  if (byId[h]) {
-    page.innerHTML = byId[h]();
-    home.hidden = true; page.hidden = false; onPage = true;
-    window.scrollTo(0, 0);
-    const c = D.cases.find((x) => x.id === h) || D.docs.find((x) => x.id === h);
-    document.title = (c ? c.n : TITLES[h]) + " – Kristashia Murray";
-    const t = page.querySelector("h1"); if (t) t.focus({ preventScroll: true });
-    hydrate(page); wireVideos(page);
+  if (pages[h]) {
+    const v = view(h), same = page.dataset.v === v && !page.hidden;
+    if (!same) {
+      page.innerHTML = pages[h]();
+      page.dataset.v = v;
+      home.hidden = true; page.hidden = false;
+      const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
+      document.title = (x ? x.n : TITLES[v]) + " – Kristashia Murray";
+      hydrate(page); wireVideos(page); reveal(page);
+    }
+    const target = h in CAT ? document.getElementById("cat-" + h) : null;
+    if (target) target.scrollIntoView({ behavior: same ? "smooth" : "instant" }); else window.scrollTo({ top: 0, behavior: same ? "smooth" : "instant" });
+    if (!same) { const t = page.querySelector("h1"); if (t) t.focus({ preventScroll: true }); }
   } else {
-    const was = onPage;
-    home.hidden = false; page.hidden = true; page.innerHTML = ""; onPage = false;
+    home.hidden = false; page.hidden = true; page.innerHTML = ""; page.dataset.v = "";
     document.title = "Kristashia Murray – Product Manager";
-    const el = h && document.getElementById(h);
-    if (el) el.scrollIntoView({ behavior: was ? "auto" : "smooth" }); else if (was || !h) window.scrollTo(0, 0);
-    reveal(home);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
   setNav(h);
+  // "Back to top" only on pages long enough to need it
+  $("#toTop").hidden = !pages[h] || document.documentElement.scrollHeight < innerHeight * 1.8;
   side.removeAttribute("data-open"); mb.setAttribute("aria-expanded", "false");
 }
 
@@ -150,13 +173,10 @@ function route() {
 const side = $("#side"), mb = $("#mb");
 mb.addEventListener("click", () => { const o = side.hasAttribute("data-open"); if (o) side.removeAttribute("data-open"); else side.setAttribute("data-open", ""); mb.setAttribute("aria-expanded", String(!o)); });
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#pdf")) {
-    $("#pmsg").textContent = "If no print window opens, use your browser’s Print command and choose Save as PDF.";
-    try { window.print(); } catch (x) { /* blocked in some previews */ }
-  }
-  // Clicking a link to the hash that is already open should still scroll there.
+  if (e.target.closest("#toTop")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  // Clicking a link to the page that is already open still takes you to its top (or its category).
   const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute("href") === location.hash && !byId[location.hash.slice(1)]) { e.preventDefault(); route(); }
+  if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
 });
 document.addEventListener("submit", (e) => {
   if (e.target.id !== "cf") return;
@@ -172,7 +192,30 @@ document.addEventListener("submit", (e) => {
 new MutationObserver(() => {
   for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = (c.closest("table").rows[0].cells[i] || {}).textContent || ""; }
 }).observe(document.body, { childList: true, subtree: true });
+
+/* ---------- graphic design viewer ---------- */
+const DS = D.design, lb = $("#lb"), img = $("#lbImg");
+let cur = 0, pg = 0, opener = null;
+const show = () => {
+  const it = DS.items[cur], many = it.p.length > 1;
+  img.src = `shots/design/${it.p[pg]}.webp`;
+  img.alt = `${it.n}, ${it.k}${many ? `, page ${pg + 1} of ${it.p.length}` : ""}`;
+  $("#lbT").textContent = it.n; $("#lbK").textContent = it.k; $("#lbN").textContent = many ? `${pg + 1} / ${it.p.length}` : "";
+  $("#lbPrev").hidden = $("#lbNext").hidden = !many;
+  if (many) new Image().src = `shots/design/${it.p[(pg + 1) % it.p.length]}.webp`;
+};
+const step = (d) => { const n = DS.items[cur].p.length; pg = (pg + d + n) % n; show(); };
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-di]");
+  if (t) { opener = t; cur = +t.dataset.di; pg = 0; show(); if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); return; }
+  if (!lb.open) return;
+  if (e.target.closest("#lbClose") || e.target === lb) lb.close();
+  else if (e.target.closest("#lbPrev")) step(-1);
+  else if (e.target.closest("#lbNext")) step(1);
+});
+lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+lb.addEventListener("close", () => { img.removeAttribute("src"); if (opener) opener.focus(); });
+
 addEventListener("hashchange", route);
 route();
-
 }

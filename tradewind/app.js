@@ -1,4 +1,4 @@
-const R = window.IslandRules, C = R.COUNTRIES, KEY = "islandsync.v3";
+const R = window.TradewindRules, C = R.COUNTRIES, KEY = "tradewind.v3";
 const APP = "Tradewind HR"; /* rename the product here */
 const SEEDERS = [], ALERTS = { hr: [], emp: [] }, FORMS = {};
 const root = document.getElementById("root"), overlay = document.getElementById("overlay"), tourEl = document.getElementById("tour"), toastsEl = document.getElementById("toasts");

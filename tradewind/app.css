@@ -1,8 +1,3 @@
-/* VOICE: corporate and calm, like an enterprise HR suite: precise labels, dense but breathable, no fluff.
-   IDEA: a company intranet and HR back office in one — a "home" for each employee and a command centre for HR.
-   PICTURE: the employee time clock and the HR recruiting funnel and pipeline board; the month's pay-and-filing strip.
-   COLOUR and TYPE: deep green header ground #00463c, white work surfaces, lime-white highlights, coral only for trouble; Montserrat headings, Helvetica body.
-   LAYOUT: global header, grouped left navigation (drawer on phones), 12-column card grid, data tables that stack on phones. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f4f3,#0c1412);--panel:light-dark(#ffffff,#131d1b);--panel2:light-dark(#eef2f0,#1a2623);
 --ink:light-dark(#13201d,#e4ece9);--muted:light-dark(#5a6964,#93a39e);--line:light-dark(#dde4e1,#24322e);
