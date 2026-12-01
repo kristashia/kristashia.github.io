@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Notifications</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; overflow: hidden; display: flex; flex-direction: column">
+  <div style="padding: 48px 24px 8px 24px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="Feed.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Notifications</h1>
+      <button type="button" onClick="{{ markAll }}" style="justify-self: end; height: 44px; padding: 0 10px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Read all</button>
+    </div>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+      <section style="display: flex; flex-direction: column">
+        <h2 style="margin: 0; padding: 14px 24px 8px 24px; font-size: 13px; font-weight: 600; color: #3A2F4A">{{ g.label }}</h2>
+        <div style="background: #FFFFFF; border-top: 1px solid #EEE3EF; border-bottom: 1px solid #EEE3EF">
+          <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+            <a href="{{ n.href }}" style="display: flex; gap: 12px; padding: 12px 24px; border-top: {{ n.divider }}; color: #231A33; text-decoration: none; background: {{ n.rowBg }}">
+              <sc-if value="{{ n.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ n.img }}" alt="" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0"></sc-if><sc-if value="{{ n.noImg }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="width: 40px; height: 40px; border-radius: 999px; background: {{ n.tileBg }}; color: {{ n.tileFg }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; font-weight: 700">{{ n.glyph }}</div></sc-if>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 15px; line-height: 20px"><strong style="font-weight: 600">{{ n.lead }}</strong> {{ n.rest }}</span>
+                <span style="font-size: 12px; color: #6A5F78">{{ n.time }}</span>
+              </div>
+              <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="Unread" style="width: 10px; height: 10px; border-radius: 999px; background: #C2236A; margin-top: 6px; flex-shrink: 0"></span></sc-if>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <a href="Reminders.html" style="margin: 16px 24px 28px 24px; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #EEE3EF; color: #231A33; text-decoration: none; font-size: 14px">Reminders: 1 day and 1 hour before<span style="color: #C2236A; font-weight: 600">Change</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { allRead: false };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const AVG = { P: AV.ana, A: AV.ana, M: AV.marisol, G: AV.grace, W: AV.priya, D: AV.dana };
+    const read = this.state.allRead;
+    const T = { pink: ['#FDE7F0', '#8E1450'], lilac: ['#EEE8FB', '#5B3FA8'], peach: ['#FFEBDD', '#B5460F'], palm: ['#E4F3EC', '#2F7D4F'] };
+    const mk = (items, isNew) => items.map((n, i) => ({
+      lead: n[0], rest: n[1], time: n[2], href: n[3], glyph: n[4], img: AVG[n[4]] || '', hasImg: !!AVG[n[4]], noImg: !AVG[n[4]], tileBg: T[n[5]][0], tileFg: T[n[5]][1],
+      unread: isNew && !read,
+      rowBg: isNew && !read ? '#FFFBFD' : '#FFFFFF',
+      divider: i ? '1px solid #F5EDF5' : 'none'
+    }));
+    return {
+      markAll: () => this.setState({ allRead: true }),
+      groups: [
+        { label: 'New', items: mk([
+          ['PAMM starts in 15 min.', 'Tap I\u2019m here when you arrive at the main entrance.', 'Now', 'Arrival.html', 'P', 'pink'],
+          ['Ana accepted you', 'to PAMM, slow pace, coffee after. Say hi in the group chat.', '10 min ago', 'GroupChat.html', 'A', 'pink'],
+          ['Starts in 1 hour:', 'Cafecito at the Versailles ventanita with Marisol G.', '5:30 PM', 'PlanDetails.html', 'M', 'peach'],
+          ['Grace moved', 'the Coconut Grove farmers market to 9:30 AM Saturday.', '2 hr ago', 'PlanDetails.html', 'G', 'lilac']
+        ], true) },
+        { label: 'Earlier', items: mk([
+          ['How did it go?', 'Rate Sunday’s stroll at Fairchild Tropical Botanic Garden.', 'Yesterday', 'Feedback.html', '★', 'peach'],
+          ['New in Wynwood Art Lovers:', 'Wynwood Walls at golden hour, Thu 5:00 PM.', 'Yesterday', 'PlanDetails.html', 'W', 'palm'],
+          ['Dana K. updated', 'the 5K: meet at the Rickenbacker toll plaza lot instead.', 'Fri', 'PlanDetails.html', 'D', 'lilac'],
+          ['Welcome to Along, Maya.', 'You’re verified. Browse plans near Miami.', 'Nov 24', 'Feed.html', 'a.', 'pink']
+        ], false) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

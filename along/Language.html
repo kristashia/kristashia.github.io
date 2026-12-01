@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Language and translation</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div lang="{{ code }}" style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; height: 44px; margin: 0 -10px 8px -10px">
+      <a href="Settings.html" aria-label="{{ t.back }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ t.title }}</h1>
+      <a href="Main.html" style="justify-self: end; height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 16px; font-weight: 600; text-decoration: none">{{ t.done }}</a>
+    </div>
+    <div style="font-size: 14px; line-height: 20px; color: #6A5F78">{{ t.sub }}</div>
+  </div>
+  <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+    <legend style="padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #3A2F4A">{{ t.appLang }}</legend>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px; overflow: hidden">
+      <sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+        <label style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 16px; border-top: {{ o.divider }}; cursor: pointer">
+          <input type="radio" name="appLang" checked="{{ o.checked }}" onChange="{{ o.pick }}" style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A; flex-shrink: 0">
+          <span lang="{{ o.code }}" style="flex: 1; font-size: 16px; font-weight: {{ o.weight }}">{{ o.name }}</span>
+          <span style="font-size: 12px; color: #6A5F78">{{ o.note }}</span>
+        </label>
+      </sc-for>
+    </div>
+  </fieldset>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">{{ t.speak }}</div>
+      <div style="font-size: 13px; color: #6A5F78">{{ t.speakHelp }}</div>
+    </div>
+    <div role="group" aria-label="{{ t.speak }}" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ spoken }}" as="s" hint-placeholder-count="5">
+        <button type="button" lang="{{ s.code }}" aria-pressed="{{ s.pressed }}" onClick="{{ s.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ s.border }}; background: {{ s.bg }}; color: {{ s.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ s.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+      <div id="autoLabel" style="font-size: 15px; font-weight: 600">{{ t.auto }}</div>
+      <div style="font-size: 13px; line-height: 18px; color: #6A5F78">{{ t.autoHelp }}</div>
+    </div>
+    <button type="button" role="switch" aria-checked="{{ autoChecked }}" aria-labelledby="autoLabel" onClick="{{ toggleAuto }}" style="width: 52px; height: 32px; border-radius: 999px; border: none; background: {{ trackBg }}; position: relative; cursor: pointer; padding: 0; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{ knobLeft }}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', speaks: ['en', 'es'], auto: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const T = {
+      en: { back: 'Back', done: 'Done', title: 'Language', sub: 'Change it anytime in Settings.', appLang: 'App language', speak: 'Languages I speak', speakHelp: 'Shown on your profile.', auto: 'Translate messages', autoHelp: 'Chat messages in other languages show up in yours. Tap to see the original.' },
+      es: { back: 'Atrás', done: 'Listo', title: 'Idioma', sub: 'Puedes cambiarlo cuando quieras en Ajustes.', appLang: 'Idioma de la app', speak: 'Idiomas que hablo', speakHelp: 'Aparecen en tu perfil.', auto: 'Traducir mensajes', autoHelp: 'Los mensajes en otros idiomas aparecen en el tuyo. Toca para ver el original.' },
+      fr: { back: 'Retour', done: 'Terminé', title: 'Langue', sub: 'Modifiable à tout moment dans Réglages.', appLang: 'Langue de l’app', speak: 'Langues parlées', speakHelp: 'Affichées sur votre profil.', auto: 'Traduire les messages', autoHelp: 'Les messages dans d’autres langues s’affichent dans la vôtre. Touchez pour voir l’original.' },
+      ht: { back: 'Retounen', done: 'Fini', title: 'Lang', sub: 'Ou ka chanje l nenpòt lè nan Paramèt.', appLang: 'Lang aplikasyon an', speak: 'Lang mwen pale', speakHelp: 'Y ap parèt sou pwofil ou.', auto: 'Tradui mesaj yo', autoHelp: 'Mesaj ki nan lòt lang ap parèt nan lang pa w. Peze pou wè orijinal la.' }
+    };
+    const langs = [
+      { code: 'en', name: 'English', note: 'US' },
+      { code: 'es', name: 'Español', note: 'EE. UU.' },
+      { code: 'fr', name: 'Français', note: '' },
+      { code: 'ht', name: 'Kreyòl ayisyen', note: '' }
+    ];
+    const spokenList = [
+      { code: 'en', label: 'English' }, { code: 'es', label: 'Español' }, { code: 'fr', label: 'Français' },
+      { code: 'ht', label: 'Kreyòl' }, { code: 'pt', label: 'Português' }
+    ];
+    return {
+      code: s.lang,
+      t: T[s.lang],
+      options: langs.map((o, i) => ({
+        code: o.code, name: o.name, note: o.note,
+        checked: s.lang === o.code,
+        weight: s.lang === o.code ? '600' : '400',
+        divider: i ? '1px solid #F5EDF5' : 'none',
+        pick: () => this.setState({ lang: o.code })
+      })),
+      spoken: spokenList.map((x) => {
+        const on = s.speaks.indexOf(x.code) !== -1;
+        return {
+          code: x.code, label: x.label, pressed: on ? 'true' : 'false',
+          bg: on ? '#C2236A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#C2236A' : '#DCCDE0',
+          toggle: () => this.setState({ speaks: on ? s.speaks.filter((c) => c !== x.code) : s.speaks.concat([x.code]) })
+        };
+      }),
+      autoChecked: s.auto ? 'true' : 'false',
+      trackBg: s.auto ? '#C2236A' : '#CDBFD6',
+      knobLeft: s.auto ? '23px' : '3px',
+      toggleAuto: () => this.setState({ auto: !s.auto })
+    };
+  }
+}
+</script>
+</body>
+</html>

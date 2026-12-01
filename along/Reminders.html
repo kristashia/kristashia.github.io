@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Notifications and reminders</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 1120px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="Settings.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Notifications & reminders</h1>
+      <span aria-hidden="true"></span>
+    </div>
+  </div>
+  <sc-if value="{{ off }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 14px 16px; border-radius: 16px; background: #FFEBDD; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 15px; font-weight: 600; color: #7A2B12">Notifications are off for Along</div>
+      <div style="font-size: 14px; line-height: 20px; color: #7A2B12">You won't get reminders or hear when you're accepted. Turn them on in your phone's settings.</div>
+      <button type="button" style="align-self: flex-start; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #B5460F; background: #FFFFFF; color: #B5460F; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Open phone settings</button>
+    </div>
+  </sc-if>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Remind me before a plan</h2>
+    <div role="group" aria-label="Remind me before a plan" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ times }}" as="t" hint-placeholder-count="4">
+        <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">{{ g.label }}</h2>
+      <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px 8px 16px; border-top: {{ r.divider }}">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+              <span id="{{ r.id }}" style="font-size: 15px">{{ r.label }}</span>
+              <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 16px; color: #6A5F78">{{ r.note }}</span></sc-if>
+            </div>
+            <button type="button" role="switch" aria-checked="{{ r.checked }}" aria-labelledby="{{ r.id }}" onClick="{{ r.toggle }}" style="width: 52px; height: 32px; border-radius: 999px; border: none; background: {{ r.track }}; position: relative; cursor: pointer; padding: 0; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{ r.knob }}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Add confirmed plans to</h2>
+    <div role="group" aria-label="Calendar" style="display: flex; background: #F2E9F4; border-radius: 12px; padding: 3px">
+      <sc-for list="{{ cals }}" as="c" hint-placeholder-count="4">
+        <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="flex: 1; height: 40px; border: none; border-radius: 10px; background: {{ c.bg }}; color: {{ c.fg }}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; line-height: 16px; color: #6A5F78">When a host accepts you, the plan is added with the meeting spot and your reminders. Changes and cancellations update it too.</div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"notificationsOff":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      times: ['1 day before', '1 hour before'],
+      on: { leave: true, checkin: true, req: true, accept: true, change: true, msgs: true, circles: true, picks: false, quiet: true },
+      cal: 'Apple'
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const sw = (id, label, note) => {
+      const v = !!s.on[id];
+      return { id: 'r-' + id, label, note: note || '', hasNote: !!note, checked: v ? 'true' : 'false', track: v ? '#C2236A' : '#CDBFD6', knob: v ? '23px' : '3px', toggle: () => this.setState({ on: Object.assign({}, s.on, { [id]: !v }) }) };
+    };
+    const withDividers = (rows) => rows.map((r, i) => Object.assign(r, { divider: i ? '1px solid #F5EDF5' : 'none' }));
+    return {
+      off: this.props.notificationsOff ?? false,
+      times: ['1 day before', '3 hours before', '1 hour before', '30 min before'].map((label) => {
+        const on = s.times.indexOf(label) !== -1;
+        return { label, pressed: on ? 'true' : 'false', bg: on ? '#C2236A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#C2236A' : '#DCCDE0', toggle: () => this.setState({ times: on ? s.times.filter((x) => x !== label) : s.times.concat([label]) }) };
+      }),
+      groups: [
+        { label: 'On the day', rows: withDividers([sw('leave', 'Time to leave', 'Based on travel time from your home base'), sw('checkin', 'Safety check-in reminders', 'Private, only you see them')]) },
+        { label: 'Tell me when', rows: withDividers([sw('req', 'Someone asks to join my plan'), sw('accept', 'I’m accepted or declined'), sw('change', 'A plan changes or is cancelled'), sw('msgs', 'New group chat messages'), sw('circles', 'New plans in my circles'), sw('picks', 'Weekly picks near me')]) },
+        { label: 'Quiet hours', rows: withDividers([sw('quiet', '10:00 PM to 8:00 AM', 'Safety alerts and day-of reminders still come through')]) }
+      ],
+      cals: ['Apple', 'Google', 'Outlook', 'Off'].map((label) => ({ label, pressed: s.cal === label ? 'true' : 'false', bg: s.cal === label ? '#FFFFFF' : 'transparent', fg: s.cal === label ? '#231A33' : '#4A3F5A', pick: () => this.setState({ cal: label }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

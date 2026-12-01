@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Log in</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; display: flex; flex-direction: column; gap: 16px; padding: 48px 24px 28px 24px; overflow: hidden">
+  <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+    <a href="Main.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px">Log in</h1>
+    <span aria-hidden="true"></span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.5px">Welcome back</h2>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #6A5F78">On a new phone or tablet, we'll ask for a code to make sure it's you.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <button type="button" style="height: 52px; border-radius: 14px; border: none; background: #231A33; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Continue with Apple</button>
+    <button type="button" style="height: 52px; border-radius: 14px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #231A33; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Continue with Google</button>
+  </div>
+  <div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #6A5F78"><div style="flex: 1; height: 1px; background: #EEE3EF"></div>or use email<div style="flex: 1; height: 1px; background: #EEE3EF"></div></div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="lemail" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Email</label>
+    <input id="lemail" type="email" autocomplete="email" value="maya.r@gmail.com" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="lpw" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Password</label>
+    <input id="lpw" type="password" autocomplete="current-password" placeholder="Your password" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+    <button type="button" onClick="{{ forgot }}" style="align-self: flex-start; height: 40px; padding: 0; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Forgot password?</button>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="font-size: 13px; line-height: 18px; color: #3A2F4A">If that email has an account, we sent a reset link. You'll also need your two-step code.</div></sc-if>
+  </div>
+  <div style="flex: 1"></div>
+  <a href="TwoFactor.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Log in</a>
+  <a href="SignUp.html" style="display: flex; align-items: center; justify-content: center; height: 44px; margin-top: -8px; font-size: 15px; color: #4A3F5A; text-decoration: none">New here? <span style="margin-left: 4px; color: #C2236A; font-weight: 600">Create account</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sent: false };
+  }
+  renderVals() {
+    return { sent: this.state.sent, forgot: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Verify identity</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; display: flex; flex-direction: column; padding: 48px 24px 28px 24px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px; height: 44px">
+    <a href="SignUp.html" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1; display: flex; gap: 6px"><div style="flex: 1; height: 4px; border-radius: 2px; background: #C2236A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #C2236A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #E8DAEA"></div></div>
+    <div style="font-size: 13px; color: #6A5F78">Step 2 of 3</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Verify it's you</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #6A5F78">Every member does the same check, so everyone you meet is who they say they are.</p>
+  </div>
+  <ol style="list-style: none; margin: 20px 0 0 0; padding: 20px; background: #FFFFFF; border-radius: 18px; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 18px">
+    <li style="display: flex; gap: 14px; align-items: flex-start">
+      <div style="width: 32px; height: 32px; border-radius: 999px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><div style="font-weight: 600; font-size: 15px">Photo of your ID</div><div style="font-size: 14px; line-height: 20px; color: #6A5F78">Driver's license, state ID or passport.</div></div>
+    </li>
+    <li style="display: flex; gap: 14px; align-items: flex-start">
+      <div style="width: 32px; height: 32px; border-radius: 999px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><div style="font-weight: 600; font-size: 15px">Short selfie video</div><div style="font-size: 14px; line-height: 20px; color: #6A5F78">A live check that matches you to your ID.</div></div>
+    </li>
+    <li style="display: flex; gap: 14px; align-items: flex-start">
+      <div style="width: 32px; height: 32px; border-radius: 999px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><div style="font-weight: 600; font-size: 15px">Age confirmed</div><div style="font-size: 14px; line-height: 20px; color: #6A5F78">Members must be 21 or older.</div></div>
+    </li>
+  </ol>
+  <div style="margin-top: 14px; padding: 16px 18px; background: #FDE7F0; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: #8E1450"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>What stays private</div>
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: #3A2F4A">Plaid, our verification partner, checks your ID and a short selfie video. Your ID photos and video are deleted right after the check. Along keeps only the result, and members only see a <strong style="font-weight: 600">Verified 21+</strong> badge.</p>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <a href="VerifyResult.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Verify with Plaid</a>
+    <a href="Feed.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 15px; font-weight: 600; text-decoration: none">Browse first, verify before you join</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

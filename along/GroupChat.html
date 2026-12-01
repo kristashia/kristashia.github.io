@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Group chat</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="background: #FFFFFF; padding: 48px 14px 10px 14px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #EEE3EF">
+    <a href="ChatList.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a href="PlanDetails.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; color: #231A33; text-decoration: none">
+      <span style="font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">PAMM, slow pace, coffee after</span>
+      <span style="font-size: 13px; color: #6A5F78">Ana M., Rosa P. and you · plan info</span>
+    </a>
+    <a href="ReportBlock.html" aria-label="Report or block" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></a>
+  </div>
+  <div style="padding: 10px 16px; background: #FFFFFF; border-bottom: 1px solid #EEE3EF; display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+      <span style="font-weight: 600; font-size: 14px">Sat, Dec 5 · 2:00 PM</span>
+      <span style="font-size: 12px; color: #6A5F78">Meet at the main entrance</span>
+    </div>
+    <button type="button" onClick="{{ openCal }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #C2236A; background: {{ calBtnBg }}; color: {{ calBtnFg }}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0">{{ calBtnLabel }}</button>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="margin-top: auto; align-self: center; font-size: 12px; color: #6A5F78">Ana accepted you · Today</div>
+    <sc-for list="{{ messages }}" as="m" hint-placeholder-count="5">
+      <sc-if value="{{ m.isNotice }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: center; padding: 5px 12px; border-radius: 999px; background: #EEE8FB; color: #4B3A7A; font-size: 12px">{{ m.text }}</div>
+      </sc-if>
+      <sc-if value="{{ m.isMsg }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 3px; align-self: {{ m.align }}; max-width: 78%; align-items: {{ m.align }}">
+          <sc-if value="{{ m.showName }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4A3F5A; padding-left: 2px"><img src="{{ m.img }}" alt="" style="width: 22px; height: 22px; border-radius: 999px; object-fit: cover; display: block">{{ m.name }}</div></sc-if>
+          <button type="button" lang="{{ m.lang }}" aria-expanded="{{ m.expanded }}" onClick="{{ m.select }}" style="text-align: left; padding: 10px 14px; border-radius: 18px; background: {{ m.bg }}; color: {{ m.fg }}; border: 1px solid {{ m.border }}; font-family: inherit; font-size: 15px; line-height: 21px; cursor: pointer">{{ m.text }}</button>
+          <sc-if value="{{ m.translated }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ m.toggleOrig }}" style="height: 26px; padding: 0 4px; border: none; background: transparent; color: #6A5F78; font-family: inherit; font-size: 12px; cursor: pointer">{{ m.metaLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ m.showActions }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 6px">
+              <a href="ReportBlock.html" style="height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCCDE0; color: #B42318; font-size: 13px; font-weight: 600; text-decoration: none">Report message</a>
+              <button type="button" onClick="{{ m.select }}" style="height: 32px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCCDE0; color: #3A2F4A; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Close</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </sc-for>
+  </div>
+  <div style="margin: 0 16px 8px 16px; display: flex; gap: 8px">
+    <a href="Arrival.html" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #3A1F5D; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">I'm here</a>
+    <a href="SafetyCheckIn.html" style="flex: 1.4; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #3A2F4A; font-size: 13px; text-decoration: none"><strong style="font-weight: 600; margin-right: 4px">Private check-in</strong> 3:00 PM</a>
+  </div>
+  <div role="group" aria-label="Quick replies" style="display: flex; gap: 8px; padding: 0 16px 8px 16px; overflow-x: auto; white-space: nowrap">
+    <sc-for list="{{ quick }}" as="q" hint-placeholder-count="3">
+      <button type="button" onClick="{{ q.send }}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #3A2F4A; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ q.label }}</button>
+    </sc-for>
+  </div>
+  <div style="background: #FFFFFF; border-top: 1px solid #EEE3EF; padding: 10px 16px 24px 16px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; gap: 8px; align-items: center">
+      <label for="chatInput" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message the group</label>
+      <input id="chatInput" type="text" placeholder="Message the group" value="{{ draft }}" onChange="{{ onType }}" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 999px; border: 1px solid #DCCDE0; background: #FBF6FA; padding: 0 16px; font-family: inherit; font-size: 15px; color: #231A33">
+      <button type="button" aria-label="Send" onClick="{{ send }}" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: #C2236A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+    </div>
+    <a href="Language.html" style="align-self: flex-start; min-height: 28px; display: flex; align-items: center; font-size: 12px; color: #4A3F5A; text-decoration: none">Auto-translate is on · everyone reads in their own language</a>
+  </div>
+  <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(35,26,51,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-labelledby="calTitle" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 20px 24px 28px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="calTitle" style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 22px">Add to your calendar</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4A3F5A">Includes the meeting spot and your reminders. If the plan changes, your calendar updates.</p>
+        <div style="display: flex; flex-direction: column; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+          <sc-for list="{{ calOptions }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" style="height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border: none; border-top: {{ c.divider }}; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #231A33; cursor: pointer">{{ c.label }}<span style="font-size: 13px; color: #6A5F78">{{ c.note }}</span></button>
+          </sc-for>
+        </div>
+        <a href="Reminders.html" style="font-size: 14px; font-weight: 600; text-decoration: none">Add every plan I'm accepted to automatically</a>
+        <button type="button" onClick="{{ closeCal }}" style="height: 44px; border: none; background: transparent; color: #3A2F4A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Not now</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      draft: '', orig: {}, sel: -1, calOpen: false, added: '',
+      msgs: [
+        { name: 'Ana M.', text: 'Green scarf, by the entrance!', orig: '¡Bufanda verde, en la entrada!', from: 'Español', code: 'es' },
+        { notice: true, text: 'Phone number hidden for safety' },
+        { name: 'Rosa P.', text: 'Perfect. I might be 5 minutes late because of parking.', orig: 'Pafè. M ka an reta 5 minit akoz pakin nan.', from: 'Kreyòl', code: 'ht' },
+        { name: 'You', text: 'See you there! Anyone up for coffee after?' },
+        { name: 'Ana M.', text: 'Yes! Café’s on the ground floor.', orig: '¡Dale! La cafetería está en la planta baja.', from: 'Español', code: 'es' }
+      ]
+    };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const s = this.state;
+    const add = (t) => this.setState({ msgs: s.msgs.concat([{ name: 'You', text: t }]), draft: '' });
+    const opts = [['Apple Calendar', ''], ['Google Calendar', ''], ['Outlook', ''], ['Download .ics file', 'Any other app']];
+    return {
+      calOpen: s.calOpen,
+      openCal: () => this.setState({ calOpen: true }),
+      closeCal: () => this.setState({ calOpen: false }),
+      calBtnLabel: s.added ? 'Added' : 'Add to calendar',
+      calBtnBg: s.added ? '#FDE7F0' : '#FFFFFF',
+      calBtnFg: s.added ? '#8E1450' : '#C2236A',
+      calOptions: opts.map((o, i) => ({ label: o[0], note: o[1], divider: i ? '1px solid #F5EDF5' : 'none', pick: () => this.setState({ added: o[0], calOpen: false }) })),
+      draft: s.draft,
+      onType: (e) => this.setState({ draft: e.target.value }),
+      send: () => { const t = (s.draft || '').trim(); if (t) add(t); },
+      quick: ['On my way', 'Running 10 min late', 'Can’t find you'].map((label) => ({ label, send: () => add(label) })),
+      messages: s.msgs.map((m, i) => {
+        if (m.notice) return { isNotice: true, isMsg: false, text: m.text };
+        const me = m.name === 'You';
+        const tr = !!m.orig;
+        const showO = tr && !!s.orig[i];
+        const open = s.sel === i && !me;
+        return {
+          isNotice: false, isMsg: true, name: m.name, img: m.name === 'Rosa P.' ? AV.rosa : AV.ana,
+          text: showO ? m.orig : m.text,
+          lang: showO ? m.code : 'en',
+          translated: tr,
+          metaLabel: showO ? 'Original in ' + m.from + ' · See translation' : 'Translated from ' + m.from + ' · See original',
+          toggleOrig: () => this.setState({ orig: Object.assign({}, s.orig, { [i]: !s.orig[i] }) }),
+          showName: !me, showActions: open, expanded: open ? 'true' : 'false',
+          select: () => this.setState({ sel: s.sel === i ? -1 : i }),
+          align: me ? 'flex-end' : 'flex-start',
+          bg: me ? '#C2236A' : '#FFFFFF', fg: me ? '#FFFFFF' : '#231A33', border: me ? '#C2236A' : '#EEE3EF'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

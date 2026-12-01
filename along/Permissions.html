@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Permissions</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; position: relative; overflow: hidden">
+  <div style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 92px 24px 28px 24px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.5px">Almost there, Maya</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #4A3F5A">Along only asks for what it needs. Your phone will ask you to confirm each one.</p>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px; overflow: hidden">
+      <sc-for list="{{ perms }}" as="p" hint-placeholder-count="3">
+        <div style="padding: 16px; border-top: {{ p.divider }}; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+            <span style="font-size: 16px; font-weight: 600">{{ p.title }}</span>
+            <span style="font-size: 13px; font-weight: 600; color: {{ p.statusColor }}">{{ p.status }}</span>
+          </div>
+          <div style="font-size: 14px; line-height: 20px; color: #4A3F5A">{{ p.why }}</div>
+          <sc-if value="{{ p.canAsk }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ p.ask }}" style="align-self: flex-start; margin-top: 8px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #C2236A; background: #FFFFFF; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.cta }}</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Feed.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Start exploring Miami</a>
+      <a href="Feed.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 15px; font-weight: 600; text-decoration: none">Not now</a>
+    </div>
+  </div>
+  <sc-if value="{{ showPrompt }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(20,14,30,0.4); display: flex; align-items: center; justify-content: center">
+      <div role="alertdialog" aria-labelledby="sysTitle" style="width: 270px; border-radius: 14px; background: rgba(242,242,247,0.98); overflow: hidden; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; text-align: center">
+        <div style="padding: 18px 16px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+          <div id="sysTitle" style="font-size: 17px; font-weight: 600; line-height: 22px; color: #000000">{{ promptTitle }}</div>
+          <div style="font-size: 13px; line-height: 18px; color: #000000">{{ promptBody }}</div>
+        </div>
+        <sc-for list="{{ promptButtons }}" as="b" hint-placeholder-count="2">
+          <button type="button" onClick="{{ b.act }}" style="width: 100%; height: 44px; border: none; border-top: 0.5px solid rgba(60,60,67,0.36); background: transparent; font-family: inherit; font-size: 17px; font-weight: {{ b.weight }}; color: #0A64D6; cursor: pointer">{{ b.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { status: { notif: 'ask', loc: 'ask', cam: 'allowed' }, prompt: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (id, v) => this.setState({ status: Object.assign({}, s.status, { [id]: v }), prompt: null });
+    const prompts = {
+      notif: { title: '“Along” Would Like to Send You Notifications', body: 'Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.', buttons: [['Don’t Allow', 'denied', '400'], ['Allow', 'allowed', '600']] },
+      loc: { title: 'Allow “Along” to use your location?', body: 'Along uses your location to show plans near you and, only if you choose, to share it during a safety check-in.', buttons: [['Allow Once', 'allowed', '400'], ['Allow While Using App', 'allowed', '600'], ['Don’t Allow', 'denied', '400']] }
+    };
+    const list = [
+      { id: 'notif', title: 'Notifications', why: 'Reminders before your plans, and a heads-up when a host accepts you.', cta: 'Turn on notifications' },
+      { id: 'loc', title: 'Location', why: 'Shows plans near you. Shared only during a safety check-in, if you choose.', cta: 'Allow location' },
+      { id: 'cam', title: 'Camera', why: 'Used for your ID check and profile photo.', cta: 'Allow camera' }
+    ];
+    const P = s.prompt ? prompts[s.prompt] : null;
+    return {
+      perms: list.map((p, i) => {
+        const st = s.status[p.id];
+        return {
+          title: p.title, why: p.why, cta: p.cta,
+          divider: i ? '1px solid #F5EDF5' : 'none',
+          canAsk: st === 'ask',
+          status: st === 'allowed' ? 'On' : st === 'denied' ? 'Off · change in Settings' : '',
+          statusColor: st === 'allowed' ? '#8E1450' : '#6A5F78',
+          ask: () => this.setState({ prompt: p.id })
+        };
+      }),
+      showPrompt: !!P,
+      promptTitle: P ? P.title : '',
+      promptBody: P ? P.body : '',
+      promptButtons: P ? P.buttons.map((b) => ({ label: b[0], weight: b[2], act: () => set(s.prompt, b[1]) })) : []
+    };
+  }
+}
+</script>
+</body>
+</html>

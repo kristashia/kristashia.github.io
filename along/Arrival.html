@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — I'm here</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+  <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+    <a href="GroupChat.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px">Today at PAMM</h1>
+    <span aria-hidden="true"></span>
+  </div>
+  <div style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 13px; font-weight: 600; color: #C2236A">Starts in 12 min · 2:00 PM</span>
+    <span style="font-size: 17px; font-weight: 600">Meet at the main entrance</span>
+    <span style="font-size: 14px; color: #6A5F78">Under the hanging gardens · 1103 Biscayne Blvd</span>
+  </div>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Who's here</h2>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border-top: {{ p.divider }}">
+          <img src="{{ p.img }}" alt="" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+          <span style="flex: 1; font-size: 15px">{{ p.name }}</span>
+          <span style="font-size: 13px; font-weight: 600; color: {{ p.color }}">{{ p.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <div style="flex: 1"></div>
+  <sc-if value="{{ notHere }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <button type="button" onClick="{{ arrive }}" style="height: 64px; border-radius: 18px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">I'm here</button>
+      <div style="font-size: 12px; line-height: 16px; color: #6A5F78; text-align: center">We check you're near PAMM. Your exact location isn't shared, only that you've arrived.</div>
+      <div role="group" aria-label="Running late" style="display: flex; gap: 8px; justify-content: center">
+        <sc-for list="{{ late }}" as="l" hint-placeholder-count="3">
+          <button type="button" onClick="{{ l.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #3A2F4A; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ l.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ here }}" hint-placeholder-val="{{ false }}">
+    <div aria-live="polite" style="padding: 16px; border-radius: 18px; background: #FDE7F0; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 17px; font-weight: 600; color: #8E1450">You're checked in · 1:48 PM</span>
+      <span style="font-size: 14px; color: #3A2F4A">Ana M. and Rosa P. can see you've arrived.</span>
+    </div>
+  </sc-if>
+  <a href="SafetyCheckIn.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #EEE3EF; font-size: 14px; color: #3A2F4A; text-decoration: none"><span><strong style="font-weight: 600; color: #231A33">Private check-in</strong> at 3:00 PM</span><span style="color: #C2236A; font-weight: 600">Edit</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { me: 'none' };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const me = this.state.me;
+    const meStatus = me === 'here' ? 'Here · 1:48 PM' : me === 'none' ? 'Not here yet' : 'Running ' + me + ' late';
+    const people = [
+      { img: AV.ana, i: 'A', name: 'Ana M. (host)', status: 'Here · 1:41 PM', color: '#8E1450', bg: '#FDE7F0', fg: '#8E1450' },
+      { img: AV.rosa, i: 'R', name: 'Rosa P.', status: 'Running 5 min late', color: '#B5460F', bg: '#E4F3EC', fg: '#2F7D4F' },
+      { img: AV.maya, i: 'M', name: 'You', status: meStatus, color: me === 'here' ? '#8E1450' : '#6A5F78', bg: '#C2236A', fg: '#FFFFFF' }
+    ];
+    return {
+      people: people.map((p, i) => Object.assign(p, { divider: i ? '1px solid #F5EDF5' : 'none' })),
+      notHere: me !== 'here', here: me === 'here',
+      arrive: () => this.setState({ me: 'here' }),
+      late: ['5 min late', '10 min late', '15 min late'].map((label) => ({ label, pick: () => this.setState({ me: label.replace(' late', '') }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

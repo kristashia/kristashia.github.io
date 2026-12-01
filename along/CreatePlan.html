@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Create a plan</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 2110px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; position: relative; overflow: hidden">
+  <div style="padding: 48px 24px 110px 24px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="Feed.html" aria-label="Close" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">New plan</h1>
+      <span style="justify-self: end; padding-right: 10px; font-size: 13px; color: #6A5F78">Saved</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="planTitle" style="font-size: 13px; font-weight: 600; color: #3A2F4A">What's the plan?</label>
+      <input id="planTitle" type="text" value="PAMM, slow pace, coffee after" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Type of plan</div>
+      <div role="group" aria-label="Type of plan" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ types }}" as="t" hint-placeholder-count="12">
+          <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="planDesc" style="font-size: 13px; font-weight: 600; color: #3A2F4A">What to expect</label>
+      <textarea id="planDesc" rows="3" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 22px; color: #231A33; resize: none">A slow wander through the galleries, then coffee at the museum café. Any pace is fine.</textarea>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="venue" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Where (public places only)</label>
+      <input id="venue" type="search" placeholder="Search cafés, museums, parks, studios…" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+      <div style="padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #C2236A; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 600">Pérez Art Museum Miami</span>
+            <span style="font-size: 13px; color: #6A5F78">1103 Biscayne Blvd · Downtown</span>
+          </div>
+          <span style="flex-shrink: 0; padding: 3px 8px; border-radius: 999px; background: #EEE8FB; color: #5B3FA8; font-size: 12px; font-weight: 600">Public place</span>
+        </div>
+        <label for="meet" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Where exactly should people meet?</label>
+        <input id="meet" type="text" value="Main entrance, under the hanging gardens" style="height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #DCCDE0; background: #FBF6FA; padding: 0 12px; font-family: inherit; font-size: 15px; color: #231A33">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="tix" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Ticket or booking link <span style="font-weight: 400; color: #6A5F78">(if needed)</span></label>
+      <input id="tix" type="url" value="pamm.org/visit" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+      <div style="font-size: 13px; font-weight: 600; color: #8E1450">Checked by Along · official PAMM site · adults $18</div>
+      <div style="font-size: 12px; line-height: 16px; color: #6A5F78">We check ticket links and prices before your plan goes live.</div>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1.1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <label for="planDate" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Date</label>
+        <input id="planDate" type="text" value="Sat, Dec 5" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 12px; font-family: inherit; font-size: 16px; color: #231A33; min-width: 0">
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <label for="planTime" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Starts</label>
+        <input id="planTime" type="text" value="2:00 PM" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 12px; font-family: inherit; font-size: 16px; color: #231A33; min-width: 0">
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <label for="planDur" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Length</label>
+        <select id="planDur" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 8px; font-family: inherit; font-size: 16px; color: #231A33; min-width: 0"><option>1 hr</option><option>2 hr</option><option selected>2½ hr</option><option>3 hr</option></select>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Repeats</div>
+      <div role="group" aria-label="Repeats" style="display: flex; background: #F2E9F4; border-radius: 12px; padding: 3px">
+        <sc-for list="{{ repeats }}" as="r" hint-placeholder-count="4">
+          <button type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.pick }}" style="flex: 1; height: 40px; border: none; border-radius: 10px; background: {{ r.bg }}; color: {{ r.fg }}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ r.label }}</button>
+        </sc-for>
+      </div>
+      <div aria-live="polite" style="font-size: 12px; line-height: 16px; color: #6A5F78">{{ repeatNote }}</div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Group size</div>
+        <div style="font-size: 12px; color: #6A5F78">Including you · 3 max</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; background: #FFFFFF; border: 1px solid #DCCDE0; border-radius: 12px; padding: 0 2px">
+        <button type="button" aria-label="Fewer people" onClick="{{ dec }}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{ decColor }}; font-size: 22px; cursor: pointer; font-family: inherit">−</button>
+        <div aria-live="polite" style="min-width: 24px; text-align: center; font-weight: 600; font-size: 17px">{{ size }}</div>
+        <button type="button" aria-label="More people" onClick="{{ inc }}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{ incColor }}; font-size: 22px; cursor: pointer; font-family: inherit">+</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Open to</div>
+      <div role="group" aria-label="Open to" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ genders }}" as="g" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{ g.pressed }}" onClick="{{ g.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ g.border }}; background: {{ g.bg }}; color: {{ g.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ g.label }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; color: #6A5F78">{{ openNote }} Only eligible members see this plan.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Cost</div>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <div role="group" aria-label="Cost" style="display: flex; background: #F2E9F4; border-radius: 12px; padding: 3px; flex-shrink: 0">
+          <sc-for list="{{ costs }}" as="c" hint-placeholder-count="2">
+            <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="height: 40px; padding: 0 14px; border: none; border-radius: 10px; background: {{ c.bg }}; color: {{ c.fg }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ paid }}" hint-placeholder-val="{{ true }}">
+          <label for="price" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Price per person</label>
+          <input id="price" type="text" value="$18 museum ticket" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 12px; font-family: inherit; font-size: 15px; color: #231A33">
+        </sc-if>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; color: #6A5F78">Everyone pays their own way. No one should ask the host or anyone else to pay for them.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Pace</div>
+      <div role="group" aria-label="Pace" style="display: flex; background: #F2E9F4; border-radius: 12px; padding: 3px">
+        <sc-for list="{{ paces }}" as="p" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="flex: 1; height: 40px; border: none; border-radius: 10px; background: {{ p.bg }}; color: {{ p.fg }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Accessibility</div>
+      <div role="group" aria-label="Accessibility" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ access }}" as="a" hint-placeholder-count="6">
+          <button type="button" aria-pressed="{{ a.pressed }}" onClick="{{ a.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ a.border }}; background: {{ a.bg }}; color: {{ a.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ a.label }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; color: #6A5F78">Not sure? Say so. Members would rather know than guess.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Languages at this plan</div>
+      <div role="group" aria-label="Languages at this plan" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
+          <button type="button" lang="{{ l.code }}" aria-pressed="{{ l.pressed }}" onClick="{{ l.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ l.border }}; background: {{ l.bg }}; color: {{ l.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ l.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #3A2F4A">Who can ask to join</div>
+      <div role="group" aria-label="Who can ask to join" style="display: flex; background: #F2E9F4; border-radius: 12px; padding: 3px">
+        <sc-for list="{{ whos }}" as="w" hint-placeholder-count="2">
+          <button type="button" aria-pressed="{{ w.pressed }}" onClick="{{ w.pick }}" style="flex: 1; height: 40px; border: none; border-radius: 10px; background: {{ w.bg }}; color: {{ w.fg }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ w.label }}</button>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; color: #6A5F78">You still approve every request.</div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 24px 28px 24px; background: #FFFFFF; border-top: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 6px">
+    <a href="PlanDetails.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Publish plan</a>
+    <div style="text-align: center; font-size: 12px; color: #6A5F78">New plans are checked against our community guidelines.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2110}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { repeat: 'Never', type: 'Museum', size: 3, cost: 'Paid', pace: 'Easy', open: ['Women'], access: ['Step-free', 'Seating'], langs: ['en', 'es'], who: 'Any verified member' };
+  }
+  renderVals() {
+    const s = this.state;
+    const chip = (on) => ({ bg: on ? '#C2236A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#C2236A' : '#DCCDE0', pressed: on ? 'true' : 'false' });
+    const seg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#231A33' : '#4A3F5A', pressed: on ? 'true' : 'false' });
+    const toggleIn = (key, val) => () => {
+      const list = s[key];
+      this.setState({ [key]: list.indexOf(val) !== -1 ? list.filter((x) => x !== val) : list.concat([val]) });
+    };
+    const open = s.open;
+    const openNote = open.length === 3 ? 'Everyone can ask to join.' : open.length === 0 ? 'Pick at least one.' : 'Open to ' + open.join(' and ').toLowerCase() + '.';
+    return {
+      types: ['Coffee chat', 'Food', 'Walk', 'Run', 'Workout class', 'Outdoors', 'Beach', 'Adventure', 'Try something new', 'Arts & crafts', 'Museum', 'Shopping', 'Live music', 'Faith', 'Errands', 'Just company'].map((label) => Object.assign({ label, pick: () => this.setState({ type: label }) }, chip(label === s.type))),
+      repeats: ['Never', 'Weekly', 'Every 2 wks', 'Monthly'].map((label) => Object.assign({ label, pick: () => this.setState({ repeat: label }) }, seg(label === s.repeat))),
+      repeatNote: s.repeat === 'Never' ? 'One-time plan.' : s.repeat === 'Weekly' ? 'Every Saturday at 2:00 PM until you stop it. Each date has its own 3 spots; people join one date or all of them.' : s.repeat === 'Monthly' ? 'The first Saturday of each month at 2:00 PM. Each date has its own spots.' : 'Every other Saturday at 2:00 PM. Each date has its own spots.',
+      size: s.size,
+      decColor: s.size > 2 ? '#C2236A' : '#B9A6C4',
+      incColor: s.size < 3 ? '#C2236A' : '#B9A6C4',
+      dec: () => this.setState({ size: Math.max(2, s.size - 1) }),
+      inc: () => this.setState({ size: Math.min(3, s.size + 1) }),
+      genders: ['Women', 'Men', 'Non-binary people'].map((label) => Object.assign({ label, toggle: toggleIn('open', label) }, chip(open.indexOf(label) !== -1))),
+      openNote,
+      costs: ['Free', 'Paid'].map((label) => Object.assign({ label, pick: () => this.setState({ cost: label }) }, seg(label === s.cost))),
+      paid: s.cost === 'Paid',
+      paces: ['Relaxed', 'Easy', 'Brisk'].map((label) => Object.assign({ label, pick: () => this.setState({ pace: label }) }, seg(label === s.pace))),
+      access: ['Step-free', 'Seating', 'Quiet space', 'Restroom nearby', 'Service animals OK', 'Not sure yet'].map((label) => {
+        const on = s.access.indexOf(label) !== -1;
+        const t = () => {
+          if (label === 'Not sure yet') this.setState({ access: on ? [] : ['Not sure yet'] });
+          else this.setState({ access: on ? s.access.filter((x) => x !== label) : s.access.filter((x) => x !== 'Not sure yet').concat([label]) });
+        };
+        return Object.assign({ label, toggle: t }, chip(on));
+      }),
+      langs: [['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['ht', 'Kreyòl']].map((l) => Object.assign({ code: l[0], label: l[1], toggle: toggleIn('langs', l[0]) }, chip(s.langs.indexOf(l[0]) !== -1))),
+      whos: ['Any verified member', 'My circles'].map((label) => Object.assign({ label, pick: () => this.setState({ who: label }) }, seg(label === s.who)))
+    };
+  }
+}
+</script>
+</body>
+</html>

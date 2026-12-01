@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — How did it go?</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 1440px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; position: relative; overflow: hidden">
+  <div style="padding: 48px 24px 120px 24px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="Feed.html" aria-label="Close" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">How did it go?</h1>
+      <span aria-hidden="true"></span>
+    </div>
+      <div style="font-size: 14px; color: #6A5F78">PAMM, slow pace, coffee after · Sat, Dec 5</div>
+    </div>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div aria-live="polite" style="padding: 20px; border-radius: 20px; background: #FDE7F0; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px; color: #8E1450">Gracias, Maya!</div>
+        <div style="font-size: 15px; line-height: 22px; color: #3A2F4A">Your rating helps other members find good plans. Ana M. and Rosa P. were added to your recent companions.</div>
+        <a href="Feed.html" style="align-self: flex-start; height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Back to plans</a>
+      </div>
+    </sc-if>
+    <div style="padding: 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 15px; font-weight: 600">Rate the activity</div>
+      <div role="radiogroup" aria-label="Rating" style="display: flex; gap: 6px">
+        <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+          <button type="button" role="radio" aria-checked="{{ s.checked }}" aria-label="{{ s.label }}" onClick="{{ s.pick }}" style="width: 48px; height: 48px; border: none; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+        </sc-for>
+      </div>
+      <div aria-live="polite" style="font-size: 14px; font-weight: 600; color: #C2236A">{{ ratingWord }}</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 15px; font-weight: 600">What stood out?</div>
+      <div role="group" aria-label="What stood out" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ tags }}" as="t" hint-placeholder-count="6">
+          <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.toggle }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 15px; font-weight: 600">Who showed up?</div>
+        <div style="font-size: 13px; color: #6A5F78">Private. It builds reliability from real attendance.</div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px; overflow: hidden">
+        <sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-top: {{ p.divider }}">
+            <img src="{{ p.img }}" alt="" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+            <span style="flex: 1; font-size: 15px; font-weight: 500">{{ p.name }}</span>
+            <div role="group" aria-label="{{ p.groupLabel }}" style="display: flex; background: #F2E9F4; border-radius: 10px; padding: 2px">
+              <button type="button" aria-pressed="{{ p.cameOn }}" onClick="{{ p.came }}" style="height: 40px; padding: 0 12px; border: none; border-radius: 8px; background: {{ p.cameBg }}; color: {{ p.cameFg }}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Came</button>
+              <button type="button" aria-pressed="{{ p.missOn }}" onClick="{{ p.miss }}" style="height: 40px; padding: 0 12px; border: none; border-radius: 8px; background: {{ p.missBg }}; color: {{ p.missFg }}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">No-show</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 15px; font-weight: 600">About the venue</div>
+        <div style="font-size: 13px; color: #6A5F78">Your answers become venue notes for the next person.</div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ venueQs }}" as="q" hint-placeholder-count="4">
+          <div style="padding: 12px 12px 12px 16px; border-top: {{ q.divider }}; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 15px">{{ q.label }}</span>
+            <div role="group" aria-label="{{ q.label }}" style="display: flex; background: #F2E9F4; border-radius: 10px; padding: 2px">
+              <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3">
+                <button type="button" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="flex: 1; height: 40px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.fg }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="note" style="font-size: 15px; font-weight: 600">Anything else? <span style="font-weight: 400; color: #6A5F78">(only Along sees this)</span></label>
+      <textarea id="note" rows="3" placeholder="The terrace café was perfect for chatting…" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 22px; color: #231A33; resize: none"></textarea>
+    </div>
+    <a href="ReportBlock.html" style="align-self: flex-start; height: 44px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #B42318; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>Something felt off? Report it privately</a>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 24px 28px 24px; background: #FFFFFF; border-top: 1px solid #EEE3EF">
+    <button type="button" onClick="{{ submit }}" style="width: 100%; height: 52px; border-radius: 14px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Share feedback</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rating: 5, tags: ['Felt safe', 'Great company', 'Would do again'], att: { ana: 'came', rosa: 'came' }, va: { step: 'Yes', seat: 'Yes', rest: 'Not sure', find: 'Yes' }, done: false };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const s = this.state;
+    const words = ['', 'Not great', 'It was OK', 'Good', 'Really good', 'Loved it'];
+    const chip = (on) => ({ bg: on ? '#C2236A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#C2236A' : '#DCCDE0', pressed: on ? 'true' : 'false' });
+    const seg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#231A33' : '#4A3F5A', pressed: on ? 'true' : 'false' });
+    const ppl = [['ana', 'Ana M. (host)', 'A', '#FDE7F0', '#8E1450'], ['rosa', 'Rosa P.', 'R', '#E4F3EC', '#2F7D4F']];
+    return {
+      done: s.done,
+      stars: [1, 2, 3, 4, 5].map((n) => ({
+        label: n + (n === 1 ? ' star' : ' stars'),
+        checked: n === s.rating ? 'true' : 'false',
+        fill: n <= s.rating ? '#FFB347' : 'none',
+        stroke: n <= s.rating ? '#B5460F' : '#B9A6C4',
+        pick: () => this.setState({ rating: n })
+      })),
+      ratingWord: words[s.rating],
+      tags: ['Felt safe', 'Good pace', 'Great company', 'Venue as described', 'Easy to find', 'Would do again'].map((label) => {
+        const on = s.tags.indexOf(label) !== -1;
+        return Object.assign({ label, toggle: () => this.setState({ tags: on ? s.tags.filter((t) => t !== label) : s.tags.concat([label]) }) }, chip(on));
+      }),
+      people: ppl.map((p, i) => {
+        const v = s.att[p[0]];
+        const set = (val) => () => this.setState({ att: Object.assign({}, s.att, { [p[0]]: val }) });
+        const c = seg(v === 'came');
+        const m = seg(v === 'miss');
+        return {
+          name: p[1], i: p[2], img: AV[p[0]],
+          divider: i ? '1px solid #F5EDF5' : 'none',
+          groupLabel: 'Did ' + p[1] + ' show up?',
+          cameOn: c.pressed, cameBg: c.bg, cameFg: c.fg, came: set('came'),
+          missOn: m.pressed, missBg: m.bg, missFg: m.fg, miss: set('miss')
+        };
+      }),
+      venueQs: [['step', 'Step-free entrance, as listed?'], ['seat', 'Places to sit and rest?'], ['rest', 'Restrooms nearby?'], ['find', 'Easy to find the meeting spot?']].map((q, i) => ({ label: q[1], divider: i ? '1px solid #F5EDF5' : 'none', opts: ['Yes', 'No', 'Not sure'].map((label) => Object.assign({ label, pick: () => this.setState({ va: Object.assign({}, s.va, { [q[0]]: label }) }) }, seg(s.va[q[0]] === label))) })),
+      submit: () => this.setState({ done: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

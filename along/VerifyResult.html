@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Verification result</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; display: flex; flex-direction: column; padding: 48px 24px 28px 24px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px; height: 44px">
+    <div style="flex: 1; display: flex; gap: 6px"><div style="flex: 1; height: 4px; border-radius: 2px; background: #C2236A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #C2236A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #E8DAEA"></div></div>
+    <div style="font-size: 13px; color: #6A5F78">Step 2 of 3</div>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+    <div style="width: 88px; height: 88px; border-radius: 28px; background: {{ iconBg }}; color: {{ iconFg }}; display: flex; align-items: center; justify-content: center">
+      <sc-if value="{{ isVerified }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></sc-if>
+      <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></sc-if>
+      <sc-if value="{{ isRetry }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></sc-if>
+      <sc-if value="{{ isUnder }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></sc-if>
+    </div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.5px">{{ title }}</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A3F5A">{{ body }}</p>
+    <sc-if value="{{ isRetry }}" hint-placeholder-val="{{ false }}">
+      <ul style="margin: 0; padding: 16px 16px 16px 34px; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px; color: #3A2F4A">
+        <li>Find bright, even light — no flash.</li>
+        <li>Put your ID on a dark, flat surface.</li>
+        <li>Keep all four corners in the frame.</li>
+      </ul>
+    </sc-if>
+    <sc-if value="{{ isVerified }}" hint-placeholder-val="{{ true }}">
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #EEE8FB; color: #5B3FA8; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verified · 21+</span>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="{{ primaryHref }}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">{{ primary }}</a>
+    <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ secondaryHref }}" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 15px; font-weight: 600; text-decoration: none">{{ secondary }}</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["verified","review","retry","under21"],"default":"verified"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'verified';
+    const C = {
+      verified: { title: 'You’re verified', body: 'Plaid confirmed your ID and that you’re 21+. Your ID photos and selfie video are deleted; we keep only this result.', primary: 'Set up your profile', primaryHref: 'ProfileSetup.html', secondary: '', secondaryHref: '', iconBg: '#FDE7F0', iconFg: '#C2236A' },
+      review: { title: 'We’re double-checking', body: 'Sometimes a photo needs a second look. You’ll get a notification when it’s done. You can browse plans in the meantime.', primary: 'Browse plans', primaryHref: 'Feed.html', secondary: 'Message support', secondaryHref: 'Help.html', iconBg: '#EEE8FB', iconFg: '#5B3FA8' },
+      retry: { title: 'Let’s try that again', body: 'Your ID photo was hard to read. A few things help:', primary: 'Try again', primaryHref: 'Verify.html', secondary: 'Use a different ID', secondaryHref: 'Verify.html', iconBg: '#FFEBDD', iconFg: '#B5460F' },
+      under21: { title: 'Along is for adults 21+', body: 'Your ID shows you’re under 21, so you can’t join yet. Your ID photos and video are deleted; we keep only the result. We’d love to see you when you turn 21.', primary: 'Close', primaryHref: 'Main.html', secondary: 'Think this is a mistake?', secondaryHref: 'Help.html', iconBg: '#F2E9F4', iconFg: '#3A2F4A' }
+    }[st] || {};
+    return Object.assign({}, C, {
+      isVerified: st === 'verified', isReview: st === 'review', isRetry: st === 'retry', isUnder: st === 'under21',
+      hasSecondary: !!C.secondary
+    });
+  }
+}
+</script>
+</body>
+</html>

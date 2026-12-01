@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Create account</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; display: flex; flex-direction: column; padding: 48px 24px 28px 24px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px; height: 44px">
+    <a href="Main.html" aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1; display: flex; gap: 6px"><div style="flex: 1; height: 4px; border-radius: 2px; background: #C2236A"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #E8DAEA"></div><div style="flex: 1; height: 4px; border-radius: 2px; background: #E8DAEA"></div></div>
+    <div style="font-size: 13px; color: #6A5F78">Step 1 of 3</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 32px; letter-spacing: -0.4px">Create your account</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #6A5F78">Use your legal name. It has to match your ID for the next step.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
+    <button type="button" style="height: 52px; border-radius: 14px; border: none; background: #231A33; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Continue with Apple</button>
+    <button type="button" style="height: 52px; border-radius: 14px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #231A33; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Continue with Google</button>
+  </div>
+  <div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; margin: 20px 0; font-size: 13px; color: #6A5F78"><div style="flex: 1; height: 1px; background: #EEE3EF"></div>or use email<div style="flex: 1; height: 1px; background: #EEE3EF"></div></div>
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; gap: 10px">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <label for="first" style="font-size: 13px; font-weight: 600; color: #3A2F4A">First name <span aria-hidden="true" style="color: #C2236A">*</span></label>
+          <input id="first" type="text" required aria-required="true" autocomplete="given-name" value="Maya" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33; min-width: 0">
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <label for="last" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Last name <span aria-hidden="true" style="color: #C2236A">*</span></label>
+          <input id="last" type="text" required aria-required="true" aria-describedby="lastHelp" autocomplete="family-name" value="Rodríguez" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33; min-width: 0">
+        </div>
+      </div>
+      <div id="lastHelp" style="font-size: 12px; line-height: 16px; color: #6A5F78">Members only see your first name and last initial: <strong style="font-weight: 600; color: #3A2F4A">Maya R.</strong></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="email" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="password" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Password</label>
+      <div style="position: relative">
+        <input id="password" type="{{ pwType }}" autocomplete="new-password" aria-describedby="pwHelp" style="width: 100%; height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; padding: 0 64px 0 14px; font-family: inherit; font-size: 16px; color: #231A33">
+        <button type="button" onClick="{{ togglePw }}" style="position: absolute; right: 2px; top: 2px; height: 44px; padding: 0 12px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ pwLabel }}</button>
+      </div>
+      <div id="pwHelp" style="font-size: 12px; color: #6A5F78">At least 8 characters.</div>
+    </div>
+    <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 19px; color: #3A2F4A; cursor: pointer"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A; flex-shrink: 0"><span>I agree to the <a href="Settings.html">Terms</a>, <a href="Settings.html">Privacy Policy</a> and <a href="Settings.html">Community Guidelines</a>.</span></label>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="Verify.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #C2236A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Continue</a>
+    <a href="Feed.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 15px; color: #4A3F5A; text-decoration: none">Already a member? <span style="margin-left: 4px; color: #C2236A; font-weight: 600">Log in</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { showPw: false };
+  }
+  renderVals() {
+    const v = this.state.showPw;
+    return {
+      pwType: v ? 'text' : 'password',
+      pwLabel: v ? 'Hide' : 'Show',
+      togglePw: () => this.setState({ showPw: !v })
+    };
+  }
+}
+</script>
+</body>
+</html>

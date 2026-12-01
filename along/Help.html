@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Help and support</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 940px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="Settings.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Help & support</h1>
+      <span aria-hidden="true"></span>
+    </div>
+    <div style="font-size: 14px; line-height: 20px; color: #6A5F78">We answer inside the app. Replies show up in Notifications.</div>
+  </div>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Quick answers</h2>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+        <div style="border-top: {{ f.divider }}">
+          <button type="button" aria-expanded="{{ f.expanded }}" onClick="{{ f.toggle }}" style="width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border: none; background: transparent; font-family: inherit; font-size: 15px; color: #231A33; text-align: left; cursor: pointer">{{ f.q }}<span aria-hidden="true" style="font-size: 18px; color: #6A5F78">{{ f.sign }}</span></button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 16px 14px 16px; font-size: 14px; line-height: 20px; color: #4A3F5A">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <section style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 600">Message the Along team</h2>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div role="group" aria-label="Topic" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="5">
+            <button type="button" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your message</label>
+        <textarea id="msg" rows="3" placeholder="Tell us what's going on…" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; background: #FBF6FA; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 22px; color: #231A33; resize: none"></textarea>
+        <button type="button" onClick="{{ send }}" style="height: 48px; border-radius: 12px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send message</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <p aria-live="polite" style="margin: 0; font-size: 15px; line-height: 22px; color: #3A2F4A">Sent. We'll reply here in the app, and you'll get a notification when we do.</p>
+    </sc-if>
+  </section>
+  <div style="padding: 14px 16px; border-radius: 16px; background: #FFEBDD; font-size: 14px; line-height: 20px; color: #7A2B12"><strong style="font-weight: 600">In danger right now? Call 911.</strong> To report a member, tap Report on their profile, a message or a plan.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: 1, topic: 'A plan', sent: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const faqs = [
+      ['How does ID verification work?', 'Plaid checks your photo ID and a short selfie video to confirm you’re real and 21+. The photos and video are deleted right after. Along keeps only the result, and deletes it 90 days after you close your account.'],
+      ['Who pays at a plan?', 'Everyone pays their own way. Never ask the host or anyone else to pay for you. Report anyone who does.'],
+      ['Can I cancel a plan?', 'Yes, from the plan page. Try to cancel 3+ hours ahead. Safety, health and access reasons never count against you.'],
+      ['Why is a profile photo required?', 'People want to know who they’re meeting. Your photo must clearly show your face. Report profiles that don’t.']
+    ];
+    return {
+      faqs: faqs.map((f, i) => ({
+        q: f[0], a: f[1], open: s.open === i, expanded: s.open === i ? 'true' : 'false', sign: s.open === i ? '−' : '+',
+        divider: i ? '1px solid #F5EDF5' : 'none',
+        toggle: () => this.setState({ open: s.open === i ? -1 : i })
+      })),
+      topics: ['Account', 'Verification', 'A plan', 'Safety', 'Something else'].map((label) => {
+        const on = label === s.topic;
+        return { label, pressed: on ? 'true' : 'false', bg: on ? '#C2236A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#C2236A' : '#DCCDE0', pick: () => this.setState({ topic: label }) };
+      }),
+      notSent: !s.sent,
+      sent: s.sent,
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

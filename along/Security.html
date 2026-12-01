@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Security and two-step verification</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+  <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+    <a href="Settings.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px">Security & sign-in</h1>
+    <span aria-hidden="true"></span>
+  </div>
+  <section style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span id="tfa" style="font-size: 16px; font-weight: 600">Two-step verification</span>
+      <button type="button" role="switch" aria-checked="{{ onChecked }}" aria-labelledby="tfa" onClick="{{ toggleOn }}" style="width: 52px; height: 32px; border-radius: 999px; border: none; background: {{ track }}; position: relative; cursor: pointer; padding: 0; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{ knob }}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+    </div>
+    <div style="font-size: 13px; line-height: 18px; color: #4A3F5A">We ask for a code when you sign in on a new device, and before you change your email, phone number or password.</div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Ways to get your code</h2>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+      <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px 8px 16px; border-top: {{ m.divider }}">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px">{{ m.label }} <sc-if value="{{ m.isDefault }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #5B3FA8">· Default</span></sc-if></span>
+            <span style="font-size: 13px; color: #6A5F78">{{ m.detail }}</span>
+          </div>
+          <button type="button" onClick="{{ m.act }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{ m.border }}; background: #FFFFFF; color: {{ m.color }}; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ m.action }}</button>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; line-height: 16px; color: #6A5F78">An authenticator app is the most secure. Text messages can be intercepted if someone takes over your phone number.</div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Backup codes</h2>
+    <div style="padding: 14px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span style="font-size: 14px; line-height: 20px; color: #3A2F4A">10 one-time codes for when you can't get a text or open your app. 8 left.</span>
+      <button type="button" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #C2236A; background: #FFFFFF; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0">View</button>
+    </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Where you're signed in</h2>
+    <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+      <sc-for list="{{ devices }}" as="d" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px 8px 16px; border-top: {{ d.divider }}">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{ d.name }}</span><span style="font-size: 13px; color: #6A5F78">{{ d.meta }}</span></div>
+          <sc-if value="{{ d.canSignOut }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ d.signOut }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #B42318; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Sign out</button></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+    <a href="TwoFactor.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-bottom: 1px solid #F5EDF5; color: #231A33; text-decoration: none; font-size: 15px">Change password<span style="font-size: 13px; color: #6A5F78">Asks for a code ›</span></a>
+    <a href="TwoFactor.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; color: #231A33; text-decoration: none; font-size: 15px">Change email or phone<span style="font-size: 13px; color: #6A5F78">Asks for a code ›</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: true, set: { sms: true, app: false, email: true, face: true }, devices: ['ipad'] };
+  }
+  renderVals() {
+    const s = this.state;
+    const list = [['sms', 'Text message', '(305) •••-••42'], ['app', 'Authenticator app', 'Google Authenticator, Authy and others'], ['email', 'Email code', 'm•••@gmail.com'], ['face', 'Face ID', 'On this iPhone only']];
+    const devs = [{ id: 'iphone', name: 'iPhone 15', meta: 'Miami · this device' }, { id: 'ipad', name: 'iPad', meta: 'Coral Gables · last used Nov 12' }];
+    return {
+      onChecked: s.on ? 'true' : 'false', track: s.on ? '#C2236A' : '#CDBFD6', knob: s.on ? '23px' : '3px',
+      toggleOn: () => this.setState({ on: !s.on }),
+      methods: list.map((m, i) => {
+        const on = !!s.set[m[0]];
+        return {
+          label: m[1], detail: on ? m[2] : 'Not set up', isDefault: m[0] === 'sms' && on,
+          divider: i ? '1px solid #F5EDF5' : 'none',
+          action: on ? 'Remove' : 'Set up', color: on ? '#3A2F4A' : '#C2236A', border: on ? '#DCCDE0' : '#C2236A',
+          act: () => this.setState({ set: Object.assign({}, s.set, { [m[0]]: !on }) })
+        };
+      }),
+      devices: devs.filter((d) => d.id === 'iphone' || s.devices.indexOf(d.id) !== -1).map((d, i) => ({
+        name: d.name, meta: d.meta, divider: i ? '1px solid #F5EDF5' : 'none', canSignOut: d.id !== 'iphone',
+        signOut: () => this.setState({ devices: s.devices.filter((x) => x !== d.id) })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Join requests</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="HostManage.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Join requests</h1>
+      <span aria-hidden="true"></span>
+    </div>
+    <div style="font-size: 14px; color: #6A5F78">Sunday walk + cafecito · Sun, Dec 13 · open to everyone</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 14px">
+    <div style="flex: 1; display: flex; gap: 4px">
+      <sc-for list="{{ seats }}" as="s" hint-placeholder-count="4">
+        <div style="flex: 1; height: 8px; border-radius: 4px; background: {{ s.color }}"></div>
+      </sc-for>
+    </div>
+    <div aria-live="polite" style="font-size: 14px; font-weight: 600; color: {{ spotsColor }}">{{ spotsLabel }}</div>
+  </div>
+  <sc-for list="{{ requests }}" as="r" hint-placeholder-count="2">
+    <div style="padding: 16px; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <img src="{{ r.img }}" alt="" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px">{{ r.name }}<svg role="img" aria-label="Verified" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C2236A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div style="font-size: 13px; color: #6A5F78">{{ r.meta }}</div>
+        </div>
+      </div>
+      <p style="margin: 0; padding: 10px 12px; background: #FBF6FA; border-radius: 12px; font-size: 14px; line-height: 20px; color: #3A2F4A">{{ r.note }}</p>
+      <sc-if value="{{ r.pending }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 10px">
+          <button type="button" onClick="{{ r.decline }}" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #3A2F4A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Decline</button>
+          <button type="button" onClick="{{ r.accept }}" disabled="{{ r.full }}" style="flex: 1; height: 44px; border-radius: 12px; border: none; background: {{ r.acceptBg }}; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Accept</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 14px; font-weight: 600; color: {{ r.statusColor }}">{{ r.statusLabel }}</span>
+          <button type="button" onClick="{{ r.undo }}" style="height: 44px; padding: 0 8px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Undo</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+  <p style="margin: 0; font-size: 12px; line-height: 18px; color: #6A5F78">Accept only people you're comfortable meeting. With 1 spot left, the first person you accept fills the plan. Declined members aren't told why.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { status: { camila: 'pending', nadia: 'pending' } };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const st = this.state.status;
+    const going = 2;
+    const accepted = Object.keys(st).filter((k) => st[k] === 'accepted').length;
+    const left = 3 - going - accepted;
+    const set = (id, v) => this.setState({ status: Object.assign({}, st, { [id]: v }) });
+    const people = [
+      { id: 'camila', name: 'Camila V.', initial: 'C', avatarBg: '#EEE8FB', avatarFg: '#5B3FA8', meta: 'Coral Gables · came to 3 of 3 plans · Instagram verified', note: '"I\u2019m up early anyway. A cafecito walk sounds perfect."' },
+      { id: 'nadia', name: 'Nadia R.', initial: 'N', avatarBg: '#FFEBDD', avatarFg: '#B5460F', meta: 'Miami Beach · new member', note: '"New to the area and looking for a walking buddy."' }
+    ];
+    const seats = [];
+    for (let i = 0; i < 3; i++) seats.push({ color: i < going + accepted ? '#C2236A' : '#E8DAEA' });
+    return {
+      seats,
+      spotsLabel: left === 0 ? 'Plan is full' : left === 1 ? '1 spot left' : left + ' spots left',
+      spotsColor: left === 0 ? '#C2236A' : '#B5460F',
+      requests: people.map((p) => {
+        const s = st[p.id];
+        return Object.assign({}, p, {
+          img: AV[p.id],
+          pending: s === 'pending',
+          done: s !== 'pending',
+          full: left === 0,
+          acceptBg: left === 0 ? '#B9A6C4' : '#C2236A',
+          statusLabel: s === 'accepted' ? 'Accepted — added to the group chat' : 'Declined',
+          statusColor: s === 'accepted' ? '#C2236A' : '#6A5F78',
+          accept: () => { if (left > 0) set(p.id, 'accepted'); },
+          decline: () => set(p.id, 'declined'),
+          undo: () => set(p.id, 'pending')
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

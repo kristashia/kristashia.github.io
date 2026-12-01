@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Manage your plan</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; position: relative; overflow: hidden">
+  <div style="padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="ChatList.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px">Manage plan</h1>
+      <a href="CreatePlan.html" style="justify-self: end; height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 16px; font-weight: 600; text-decoration: none">Edit</a>
+    </div>
+    <div style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEE3EF; display: flex; flex-direction: column; gap: 6px">
+      <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #EEE8FB; color: #5B3FA8; font-size: 12px; font-weight: 600">Repeats every Sunday · 8:30 AM</span>
+      <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; line-height: 28px">Sunday walk + cafecito</span>
+      <span style="font-size: 14px; color: #6A5F78">Miracle Mile, Coral Gables · open to everyone · 3 max, including you</span>
+    </div>
+    <div role="group" aria-label="Choose a date" style="display: flex; gap: 8px; overflow-x: auto">
+      <sc-for list="{{ dates }}" as="d" hint-placeholder-count="4">
+        <button type="button" aria-pressed="{{ d.pressed }}" onClick="{{ d.pick }}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ d.border }}; background: {{ d.bg }}; color: {{ d.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ d.label }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ true }}">
+      <div aria-live="polite" style="padding: 14px 16px; border-radius: 16px; background: {{ bannerBg }}; font-size: 14px; line-height: 20px; color: {{ bannerFg }}">{{ banner }}</div>
+    </sc-if>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Going · {{ goingCount }} of 3</h2>
+      <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ going }}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border-top: {{ g.divider }}; opacity: {{ g.opacity }}">
+            <img src="{{ g.img }}" alt="" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+            <span style="flex: 1; font-size: 15px">{{ g.name }}</span>
+            <span style="font-size: 13px; color: #6A5F78">{{ g.status }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3A2F4A">Waitlist · {{ waitCount }}</h2>
+        <span style="font-size: 12px; color: #6A5F78">When a spot opens, everyone here is notified. You pick who gets it.</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ waitlist }}" as="w" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px 8px 16px; border-top: {{ w.divider }}">
+            <img src="{{ w.img }}" alt="" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{ w.name }}</span><span style="font-size: 12px; color: #6A5F78">{{ w.meta }}</span></div>
+            <sc-if value="{{ w.canOffer }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ w.offer }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Offer spot</button></sc-if>
+            <sc-if value="{{ w.isOffered }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ w.undo }}" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #3A2F4A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Undo</button></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <a href="JoinRequests.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #EEE3EF; color: #231A33; text-decoration: none; font-size: 15px">New requests for Dec 13<span style="min-width: 22px; height: 22px; border-radius: 999px; background: #C2236A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">1</span></a>
+    <div style="display: flex; gap: 10px">
+      <button type="button" onClick="{{ openMove }}" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #C2236A; background: #FFFFFF; color: #C2236A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Reschedule</button>
+      <button type="button" onClick="{{ openCancel }}" style="flex: 1; height: 48px; border-radius: 12px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #B42318; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Cancel</button>
+    </div>
+    <div style="font-size: 12px; line-height: 16px; color: #6A5F78">Members and the waitlist are notified automatically about any change, and their calendars update.</div>
+  </div>
+  <sc-if value="{{ sheetMove }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(35,26,51,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-labelledby="mvTitle" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 24px 24px 28px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="mvTitle" style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 22px">Reschedule</h2>
+        <div style="display: flex; gap: 10px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="mvDate" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Date</label><input id="mvDate" type="text" value="Sun, Dec 6" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; padding: 0 12px; font-family: inherit; font-size: 16px; min-width: 0"></div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="mvTime" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Time</label><input id="mvTime" type="text" value="9:00 AM" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; padding: 0 12px; font-family: inherit; font-size: 16px; min-width: 0"></div>
+        </div>
+        <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 4px">
+          <legend style="font-size: 13px; font-weight: 600; color: #3A2F4A; margin-bottom: 4px">Change</legend>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="radio" name="mvScope" checked style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A">Just this Sunday</label>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="radio" name="mvScope" style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A">This and every Sunday after</label>
+        </fieldset>
+        <button type="button" onClick="{{ doMove }}" style="height: 52px; border-radius: 14px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Save and notify members</button>
+        <button type="button" onClick="{{ closeSheets }}" style="height: 44px; border: none; background: transparent; color: #3A2F4A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Back</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ sheetCancel }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(35,26,51,0.5); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-labelledby="cnTitle" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 24px 24px 28px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="cnTitle" style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 22px">Cancel plan</h2>
+        <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 4px">
+          <legend style="font-size: 13px; font-weight: 600; color: #3A2F4A; margin-bottom: 4px">Cancel</legend>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="radio" name="cnScope" checked style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A">Just Sunday, Dec 6</label>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="radio" name="cnScope" style="width: 20px; height: 20px; margin: 0; accent-color: #C2236A">The whole series</label>
+        </fieldset>
+        <label for="cnWhy" style="font-size: 13px; font-weight: 600; color: #3A2F4A">Note for members <span style="font-weight: 400; color: #6A5F78">(optional)</span></label>
+        <textarea id="cnWhy" rows="2" placeholder="Sorry, something came up!" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #DCCDE0; padding: 10px 12px; font-family: inherit; font-size: 16px; resize: none"></textarea>
+        <div style="font-size: 13px; line-height: 18px; color: #4A3F5A">Cancelling for safety, health or access reasons never counts against you.</div>
+        <button type="button" onClick="{{ doCancel }}" style="height: 52px; border-radius: 14px; border: none; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Cancel and notify everyone</button>
+        <button type="button" onClick="{{ closeSheets }}" style="height: 44px; border: none; background: transparent; color: #3A2F4A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Keep the plan</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["spot open","full"],"default":"spot open"},"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { date: 'Dec 6', offered: null, sheet: null, done: null };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const s = this.state;
+    const open = (this.props.scenario ?? 'spot open') === 'spot open';
+    const off = s.offered;
+    const people = [
+      { img: AV.maya, i: 'M', name: 'You (host)', status: 'Hosting', bg: '#C2236A', fg: '#FFFFFF' },
+      { img: AV.lucia, i: 'L', name: 'Lucía V.', status: 'Going', bg: '#E4F3EC', fg: '#2F7D4F' },
+      open ? { img: AV.kim, i: 'K', name: 'Kim L.', status: 'Cancelled today', bg: '#F2E9F4', fg: '#4A3F5A', faded: true } : { img: AV.kim, i: 'K', name: 'Kim L.', status: 'Going', bg: '#FDE7F0', fg: '#8E1450' }
+    ];
+    const waits = [
+      { id: 'sofia', img: AV.sofia, i: 'S', name: 'Sofía R.', meta: 'Came to 4 of 4 plans · on waitlist since Thu', bg: '#EEE8FB', fg: '#5B3FA8' },
+      { id: 'grace', img: AV.grace, i: 'G', name: 'Grace T.', meta: 'New member · on waitlist since Fri', bg: '#F3E8D2', fg: '#6B4E16' }
+    ];
+    let banner = '', bannerBg = '#FFEBDD', bannerFg = '#7A2B12';
+    if (s.done === 'moved') { banner = 'Sunday, Dec 6 now starts at 9:00 AM. Members were notified and their calendars updated.'; bannerBg = '#FDE7F0'; bannerFg = '#8E1450'; }
+    else if (s.done === 'cancelled') { banner = 'Sunday, Dec 6 is cancelled. Members and the waitlist were notified.'; bannerBg = '#F2E9F4'; bannerFg = '#3A2F4A'; }
+    else if (open && off) { banner = 'Offered to ' + (off === 'sofia' ? 'Sofía R.' : 'Grace T.') + '. They have 2 hours to accept, then you can pick someone else.'; bannerBg = '#FDE7F0'; bannerFg = '#8E1450'; }
+    else if (open) { banner = 'Kim L. cancelled for Dec 6, so 1 spot is open. Your waitlist was notified. Pick who gets it.'; }
+    return {
+      dates: ['Dec 6', 'Dec 13', 'Dec 20', 'Dec 27'].map((d) => ({ label: 'Sun, ' + d, pressed: s.date === d ? 'true' : 'false', bg: s.date === d ? '#3A1F5D' : '#FFFFFF', fg: s.date === d ? '#FFFFFF' : '#3A2F4A', border: s.date === d ? '#3A1F5D' : '#DCCDE0', pick: () => this.setState({ date: d }) })),
+      hasBanner: !!banner, banner, bannerBg, bannerFg,
+      goingCount: open ? (off ? '2 + 1 offered' : '2') : '3',
+      going: people.map((p, i) => Object.assign({}, p, { divider: i ? '1px solid #F5EDF5' : 'none', opacity: p.faded ? '0.6' : '1' })),
+      waitCount: waits.length,
+      waitlist: waits.map((w, i) => Object.assign({}, w, {
+        divider: i ? '1px solid #F5EDF5' : 'none',
+        canOffer: open && !off && !s.done,
+        isOffered: off === w.id,
+        offer: () => this.setState({ offered: w.id }),
+        undo: () => this.setState({ offered: null })
+      })),
+      sheetMove: s.sheet === 'move', sheetCancel: s.sheet === 'cancel',
+      openMove: () => this.setState({ sheet: 'move' }),
+      openCancel: () => this.setState({ sheet: 'cancel' }),
+      closeSheets: () => this.setState({ sheet: null }),
+      doMove: () => this.setState({ sheet: null, done: 'moved' }),
+      doCancel: () => this.setState({ sheet: null, done: 'cancelled' })
+    };
+  }
+}
+</script>
+</body>
+</html>

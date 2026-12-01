@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Safety check-in</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; padding: 48px 24px 28px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 44px; margin: 0 -10px">
+      <a href="GroupChat.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Safety check-in</h1>
+      <span aria-hidden="true"></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #6A5F78"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private — your group isn't notified.</div>
+  </div>
+  <div style="padding: 20px; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; font-weight: 600; color: #B5460F">{{ eyebrow }}</div>
+      <div style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 22px; line-height: 28px">{{ headline }}</div>
+      <div aria-live="polite" style="font-size: 14px; line-height: 20px; color: #6A5F78">{{ detail }}</div>
+    </div>
+    <sc-if value="{{ isWaiting }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onClick="{{ markOk }}" style="height: 52px; border-radius: 14px; border: none; background: #C2236A; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">I'm OK</button>
+        <button type="button" onClick="{{ markHelp }}" style="height: 52px; border-radius: 14px; border: 1.5px solid #B42318; background: #FFFFFF; color: #B42318; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">I need help</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onClick="{{ confirmHelp }}" style="height: 52px; border-radius: 14px; border: none; background: #B42318; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Yes, alert Jordan now</button>
+        <button type="button" onClick="{{ reset }}" style="height: 44px; border-radius: 14px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Cancel, I'm OK</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <a href="tel:911" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #B42318; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Call 911</a>
+        <button type="button" onClick="{{ reset }}" style="height: 44px; border-radius: 14px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">I'm safe now</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ reset }}" style="height: 44px; border-radius: 14px; border: 1px solid #DCCDE0; background: #FFFFFF; color: #231A33; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Undo</button>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #EEE3EF; border-radius: 20px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F5EDF5">
+      <img src="/_blob/e5b0706bf99c435ca7920564270daa0b" alt="" style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><div style="font-size: 15px; font-weight: 600">Jordan (sister)</div><div style="font-size: 13px; color: #6A5F78">Trusted contact · by text</div></div>
+      <button type="button" style="height: 44px; padding: 0 4px; border: none; background: transparent; color: #C2236A; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Change</button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F5EDF5">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><div id="liveLabel" style="font-size: 15px; font-weight: 600">Share live location</div><div style="font-size: 13px; color: #6A5F78">With Jordan until 4:30 PM</div></div>
+      <button type="button" role="switch" aria-checked="{{ shareChecked }}" aria-labelledby="liveLabel" onClick="{{ toggleShare }}" style="width: 52px; height: 32px; border-radius: 999px; border: none; background: {{ trackBg }}; position: relative; cursor: pointer; padding: 0; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{ knobLeft }}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1px; padding: 14px 16px">
+      <div style="font-size: 15px; font-weight: 600">If I miss a check-in</div>
+      <div style="font-size: 13px; line-height: 18px; color: #6A5F78">Along texts Jordan your plan and last location after 15 minutes.</div>
+    </div>
+  </div>
+  <p style="margin: 0; font-size: 12px; line-height: 18px; color: #6A5F78">In an emergency, call 911. Along doesn't contact emergency services for you.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'waiting', share: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const copy = {
+      waiting: ['Due at 3:00 PM', 'How’s it going?', 'Museum afternoon at PAMM. Tap once — no one in the group sees your answer.'],
+      ok: ['Checked in', 'Glad you’re OK', 'Next check-in when the plan ends at 4:30 PM.'],
+      confirm: ['Check before sending', 'Alert Jordan now?', 'We\u2019ll text Jordan your plan details and live location.'],
+      help: ['Help requested', 'Jordan has been alerted', 'We sent Jordan your plan details and live location.']
+    }[s.mode];
+    return {
+      eyebrow: copy[0],
+      headline: copy[1],
+      detail: copy[2],
+      isWaiting: s.mode === 'waiting',
+      isOk: s.mode === 'ok',
+      isHelp: s.mode === 'help',
+      isConfirm: s.mode === 'confirm',
+      confirmHelp: () => this.setState({ mode: 'help' }),
+      markOk: () => this.setState({ mode: 'ok' }),
+      markHelp: () => this.setState({ mode: 'confirm' }),
+      reset: () => this.setState({ mode: 'waiting' }),
+      shareChecked: s.share ? 'true' : 'false',
+      trackBg: s.share ? '#C2236A' : '#CDBFD6',
+      knobLeft: s.share ? '23px' : '3px',
+      toggleShare: () => this.setState({ share: !s.share })
+    };
+  }
+}
+</script>
+</body>
+</html>

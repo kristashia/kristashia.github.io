@@ -2,8 +2,6 @@
 /* ---------- settings ---------- */
 // Paste the Google Form embed link here (Google Forms → Send → <> → copy the src="…" address).
 const FORM_EMBED = "";
-// Along prototype in Figma. The file must be shared as "Anyone with the link can view".
-const FIGMA = "https://www.figma.com/proto/10Bwv20982ke3lVqkCjVIu/Along?node-id=4-30&starting-point-node-id=4%3A30&scaling=scale-down";
 // The résumé PDF sits next to the page on kristashia.com; anywhere else, link to it there.
 const OWN_DOMAIN = /(^|\.)kristashia\.(com|github\.io)$/.test(location.hostname);
 const PDF = (OWN_DOMAIN ? "" : "https://kristashia.com/") + "Kristashia_Murray_Resume.pdf";
@@ -32,8 +30,7 @@ const heroMedia = (h) => h.kind === "phones"
   ? `<div class="panel p3">${h.ids.map((id) => phone(h.app, id)).join("")}</div>`
   : `<div class="panel p1">${browser(h.app, h.ids[0])}</div>`;
 
-const extHref = (u) => (u === "FIGMA" ? FIGMA : u);
-const liveLink = ([l, u], cls) => { const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
+const liveLink = ([l, u], cls) => { const h = u, ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
 
 /* ---------- home ---------- */
 $("#intro").textContent = P.intro;

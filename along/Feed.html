@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Along — Plan feed</title>
+<script src="./runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2236A}a:hover{color:#8E1450}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF6FA; font-family: Inter, system-ui, sans-serif; color: #231A33; position: relative; overflow: hidden">
+  <div style="padding: 48px 24px 0 24px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 4px; margin-right: -10px">
+      <button type="button" aria-label="Change area, currently near Miami" style="flex: 1; height: 44px; display: flex; align-items: center; gap: 6px; border: none; background: transparent; padding: 0; font-family: inherit; color: #231A33; cursor: pointer">
+        <span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.4px">Near Miami</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A5F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        <span style="margin-left: 6px; font-size: 15px; font-weight: 500; color: #4A3F5A">79°F</span>
+      </button>
+      <a href="Search.html" aria-label="Search plans" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a href="Notifications.html" aria-label="Notifications, 2 new" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #231A33; position: relative"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #C2236A; border: 2px solid #FBF6FA"></span></a>
+    </div>
+    <a href="PlanDetails.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #3A1F5D; color: #FFFFFF; text-decoration: none">
+      <div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 12px; font-weight: 600; color: #FFB3CF">Your next plan · Sat 2:00 PM</span>
+        <span style="font-size: 16px; font-weight: 600">PAMM, slow pace, coffee after</span>
+        <span style="font-size: 13px; color: #DCCBEA">With Ana M. and Rosa P. · 3 new messages</span>
+      </div>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DCCBEA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div role="group" aria-label="Filter plans" style="display: flex; gap: 8px; padding: 16px 24px 4px 24px; overflow-x: auto; white-space: nowrap">
+    <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+      <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ f.label }}</button>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; padding: 0 0 100px 0">
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="2">
+      <section style="display: flex; flex-direction: column">
+        <h2 style="margin: 0; padding: 18px 24px 8px 24px; font-size: 14px; font-weight: 600; color: #231A33">{{ s.day }} <span style="font-weight: 400; color: #6A5F78">· {{ s.date }}</span></h2>
+        <div style="background: #FFFFFF; border-top: 1px solid #EEE3EF; border-bottom: 1px solid #EEE3EF">
+          <sc-for list="{{ s.rows }}" as="p" hint-placeholder-count="2">
+            <a href="PlanDetails.html" aria-label="{{ p.summary }}" style="display: flex; gap: 14px; padding: 14px 24px; border-top: {{ p.divider }}; color: #231A33; text-decoration: none">
+              <div aria-hidden="true" style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 14px; overflow: hidden">
+                <sc-if value="{{ p.isCafe }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFF4E6"/><path d="M0 0h64v16c-4 4-8 4-8 0-4 4-8 4-8 0-4 4-8 4-8 0-4 4-8 4-8 0-4 4-8 4-8 0-4 4-8 4-8 0-4 4-8 4-8 0z" fill="#C2236A"/><path d="M8 0v16M24 0v16M40 0v16M56 0v16" stroke="#FFFFFF" stroke-width="6"/><rect x="6" y="40" width="52" height="24" fill="#3A1F5D"/><rect x="10" y="24" width="44" height="16" fill="#FFE1EC"/><path d="M27 33h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" fill="#FFFFFF"/></svg></sc-if>
+                <sc-if value="{{ p.isRun }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#EFE3FB"/><rect y="38" width="64" height="26" fill="#CDB8F2"/><path d="M-4 44C14 30 40 28 70 22" stroke="#3A1F5D" stroke-width="9" fill="none"/><path d="M-4 44C14 30 40 28 70 22" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><path d="M10 60v-14M24 60v-20M38 60v-24M52 60v-26" stroke="#3A1F5D" stroke-width="2"/></svg></sc-if>
+                <sc-if value="{{ p.isPottery }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#EEE8FB"/><ellipse cx="32" cy="52" rx="24" ry="7" fill="#5B3FA8"/><path d="M24 20h16c0 6-6 8-6 14 0 4 6 6 6 12H24c0-6 6-8 6-12 0-6-6-8-6-14z" fill="#B5460F"/><rect x="0" y="0" width="64" height="8" fill="#DCCDE0"/></svg></sc-if>
+                <sc-if value="{{ p.isBarre }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FDE7F0"/><rect x="6" y="6" width="22" height="40" fill="#FFFFFF" stroke="#DCCDE0"/><rect x="36" y="6" width="22" height="40" fill="#FFFFFF" stroke="#DCCDE0"/><path d="M0 30h64" stroke="#5B3FA8" stroke-width="3"/><rect x="8" y="50" width="48" height="8" rx="4" fill="#C2236A"/></svg></sc-if>
+                <sc-if value="{{ p.isMarket }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFF4DC"/><path d="M0 0h64v14H0z" fill="#2F7D4F"/><path d="M8 0v14M24 0v14M40 0v14M56 0v14" stroke="#E4F3EC" stroke-width="6"/><rect x="4" y="44" width="56" height="20" fill="#3A1F5D"/><circle cx="18" cy="38" r="7" fill="#FFB347"/><circle cx="32" cy="36" r="8" fill="#F58A3A"/><circle cx="46" cy="38" r="7" fill="#FFB347"/></svg></sc-if>
+                <sc-if value="{{ p.isMuseum }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#EFE3FB"/><rect x="4" y="22" width="56" height="42" fill="#FFFFFF"/><rect x="0" y="16" width="64" height="7" fill="#3A1F5D"/><path d="M10 23v16M18 23v24M26 23v12M34 23v20M42 23v14M50 23v22M58 23v10" stroke="#2F7D4F" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
+                <sc-if value="{{ p.isBeach }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#E9DDFB"/><rect y="30" width="64" height="16" fill="#CDB8F2"/><rect y="46" width="64" height="18" fill="#F3E8D2"/><rect x="38" y="20" width="16" height="12" fill="#FF9EC4"/><path d="M38 20l8-6 8 6M40 32l-2 14M52 32l2 14" stroke="#3A1F5D" stroke-width="2" fill="none"/></svg></sc-if>
+                <sc-if value="{{ p.isMural }}" hint-placeholder-val="{{ false }}"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#E4F3EC"/><path d="M0 18l32-12 32 12v46H0z" fill="#FFFFFF"/><rect x="6" y="24" width="16" height="18" fill="#C2236A"/><rect x="24" y="24" width="16" height="18" fill="#FFB347"/><rect x="42" y="24" width="16" height="18" fill="#5B3FA8"/><rect x="6" y="44" width="52" height="14" fill="#2F7D4F"/></svg></sc-if>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 13px; font-weight: 600; color: #C2236A">{{ p.time }} · {{ p.open }}{{ p.repeatText }}</span>
+                <span style="font-size: 16px; font-weight: 600; line-height: 21px">{{ p.title }}</span>
+                <span style="font-size: 14px; line-height: 19px; color: #4A3F5A">{{ p.quote }}</span>
+                <span style="font-size: 13px; color: #6A5F78">{{ p.where }} · {{ p.langs }}</span>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px">
+                  <div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                    <div style="display: flex; flex-shrink: 0">
+                      <sc-for list="{{ p.people }}" as="g" hint-placeholder-count="2">
+                        <img src="{{ g.img }}" alt="" style="width: 24px; height: 24px; border: 2px solid #FFFFFF; margin-left: {{ g.ml }}; border-radius: 999px; object-fit: cover; display: block; flex-shrink: 0">
+                      </sc-for>
+                    </div>
+                    <span style="font-size: 13px; color: #6A5F78">{{ p.goingLabel }}</span>
+                  </div>
+                  <span style="flex-shrink: 0; padding: {{ p.statusPad }}; border-radius: 999px; background: {{ p.statusBg }}; color: {{ p.statusFg }}; font-size: 12px; font-weight: 600">{{ p.status }}</span>
+                </div>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="margin: 24px; padding: 20px; border-radius: 18px; border: 1.5px dashed #DCCDE0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+        <span style="font-size: 15px; font-weight: 600">Nothing here yet</span>
+        <span style="font-size: 14px; color: #6A5F78">Small plans fill up fast. Want a heads-up when one like this is posted?</span>
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #C2236A; background: #FFFFFF; color: #C2236A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Notify me</button>
+        <a href="CreatePlan.html" style="font-size: 15px; font-weight: 600; text-decoration: none">Or start a plan</a>
+      </div>
+    </sc-if>
+  </div>
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #EEE3EF; display: flex; justify-content: space-around; padding-top: 8px">
+    <a href="Feed.html" aria-current="page" style="width: 72px; height: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #C2236A; text-decoration: none; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plans</a>
+    <a href="CreatePlan.html" style="width: 72px; height: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #6A5F78; text-decoration: none; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
+    <a href="ChatList.html" aria-label="Chats, 3 unread" style="width: 72px; height: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #6A5F78; text-decoration: none; font-size: 11px; font-weight: 500; position: relative"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Chats<span aria-hidden="true" style="position: absolute; top: -2px; left: 42px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C2236A; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span></a>
+    <a href="Profile.html" style="width: 72px; height: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #6A5F78; text-decoration: none; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'All' };
+  }
+  renderVals() {
+    const AV = {maya: '/_blob/60ecd590bbdfb31a250233a45492c40c', ana: '/_blob/f720fee70fee4481c38ca029a376d703', rosa: '/_blob/cf52c2443f56bf95184f5ccb64b1bd65', camila: '/_blob/b30c3523effa878c99020e468db3e318', nadia: '/_blob/f2c20580e94765a77b16ce40a14002e5', lucia: '/_blob/f5d4788d1da7ed2558737d56200ffe31', kim: '/_blob/6ef39c144297644bd13ea0831279525d', sofia: '/_blob/ba6919ff39c1a0e77eb7466ddf283a1b', grace: '/_blob/334962af62362aae0084e55a2bf97545', marisol: '/_blob/46b3516b42f99bc914e77c83464aadc0', priya: '/_blob/b920a7a3d13c4e6c83b1419acee41e7e', dana: '/_blob/9d283945ab5bb0f33bc1a2e59df05b88', widline: '/_blob/56ef8e5ecf3f15b1da06cafcded18533', jess: '/_blob/bdfe9c57a42af1d0c8f9314b69efb65b', jordan: '/_blob/e5b0706bf99c435ca7920564270daa0b', jade: '/_blob/d2e6c27666a129f11d714abcb328933e', tere: '/_blob/4f351236a477f6266bed0161970aa01d', bea: '/_blob/18f36f0d34bf44ba388b4899410eff3d', elena: '/_blob/dac810d72f0e9e3d22d0ea86d46d4b5e', theo: '/_blob/77a9743d3bff4fb5787758e040ed44e6'};
+    const f = this.state.filter;
+    const C = { pink: ['#FDE7F0', '#8E1450'], peach: ['#FFEBDD', '#B5460F'], sand: ['#F3E8D2', '#6B4E16'], lilac: ['#EEE8FB', '#5B3FA8'], palm: ['#E4F3EC', '#2F7D4F'], me: ['#C2236A', '#FFFFFF'] };
+    const plans = [
+      { day: 'Today', date: 'Mon, Nov 30', when: 'today', time: '6:30 PM', tile: 'cafe', active: false, es: true, saved: false, step: true, circle: 'Cafecito Club', open: 'Everyone', langs: 'ES · EN', title: 'Cafecito at the Versailles ventanita', quote: '“¡Vamos! I’m terrible at ordering a colada alone.”', where: 'Little Havana · 15 min drive', people: ['marisol'], goingLabel: 'Marisol G. · 1 of 3', status: '2 spots left', kind: 'open' },
+      { day: 'Tomorrow', date: 'Tue, Dec 1', when: 'week', time: '7:00 AM', tile: 'run', active: true, es: false, saved: false, step: false, circle: '', open: 'Everyone', langs: 'EN', title: 'Easy 5K on the Rickenbacker Causeway', quote: '“Run-walk pace. Nobody gets left behind.”', where: 'Key Biscayne side · 18 min drive', people: ['dana', 'theo'], goingLabel: 'Dana K. +1 · 2 of 3', status: '1 spot left', kind: 'open' },
+      { day: 'Tomorrow', date: 'Tue, Dec 1', when: 'week', time: '7:00 PM', tile: 'pottery', active: false, es: false, saved: true, step: true, circle: 'Wynwood Art Lovers', open: 'Women', langs: 'EN', title: 'Total-beginner pottery wheel class', quote: '“It’s $45 at the studio. Book your own seat, then sit next to me!”', where: 'Wynwood · 10 min drive', people: ['priya', 'kim'], goingLabel: 'Priya S. +1 · 2 of 3', status: 'Requested', kind: 'requested' },
+      { day: 'Wednesday', date: 'Dec 2', when: 'week', time: '6:00 PM', tile: 'barre', active: true, es: true, saved: false, step: true, circle: '', open: 'Women and non-binary people', langs: 'EN · ES', title: 'Beginner barre class', quote: '“First class at this studio is $20. Bring grip socks.”', where: 'Brickell · 8 min drive', people: ['kim'], goingLabel: 'Kim L. · 1 of 3', status: '2 spots left', kind: 'open' },
+      { day: 'Saturday', date: 'Dec 5', when: 'weekend', time: '9:00 AM', tile: 'market', active: false, es: true, saved: false, step: true, circle: '', open: 'Everyone', langs: 'EN · ES', title: 'Coconut Grove farmers market + breakfast', quote: '“Mostly looking for someone to split a mango with.”', where: 'Coconut Grove · 14 min drive', people: ['grace', 'tere'], goingLabel: 'Grace T. +1 · 2 of 3', status: '1 spot left', kind: 'open' },
+      { day: 'Saturday', date: 'Dec 5', when: 'weekend', time: '2:00 PM', tile: 'museum', active: false, es: true, saved: true, step: true, circle: 'New in Miami', open: 'Women', langs: 'EN · ES · HT', title: 'PAMM, slow pace, coffee after', quote: '“Any pace is fine. I’ll be in a green scarf.”', where: 'Downtown · Metromover 6 min', people: ['ana', 'rosa', 'maya'], goingLabel: 'Ana M., Rosa P. and you', status: 'Going', kind: 'going' },
+      { day: 'Sunday', date: 'Dec 6', when: 'weekend', time: '7:30 AM', tile: 'beach', active: true, es: false, saved: false, step: false, circle: '', repeat: ' · every Sunday', open: 'Everyone', langs: 'EN', title: 'Beach walk at South Pointe Park', quote: '“Brisk pace, but I will stop for photos.”', where: 'Miami Beach · 20 min drive', people: ['nadia', 'bea', 'elena'], goingLabel: 'Nadia R. +2 · 3 of 3', status: 'Full · waitlist', kind: 'full' },
+      { day: 'Sunday', date: 'Dec 6', when: 'weekend', time: '11:00 AM', tile: 'mural', active: false, es: false, saved: false, step: true, circle: '', open: 'Everyone', langs: 'HT · EN · FR', title: 'Little Haiti Cultural Complex + lunch', quote: '“Kreyòl, English or French, all welcome. Lunch nearby after.”', where: 'Little Haiti · 12 min drive', people: ['widline'], goingLabel: 'Widline J. · 1 of 3', status: '2 spots left', kind: 'open' }
+    ];
+    const keep = plans.filter((p) =>
+      f === 'All' ? true : f === 'Today' ? p.when === 'today' : f === 'This weekend' ? p.when === 'weekend' : f === 'Saved' ? p.saved : f === 'Active' ? p.active : f === 'En español' ? p.es : f === 'My circles' ? !!p.circle : p.step);
+    const styles = { open: ['transparent', '#B5460F', '0'], requested: ['#F2E9F4', '#3A2F4A', '4px 10px'], going: ['#FDE7F0', '#8E1450', '4px 10px'], full: ['transparent', '#6A5F78', '0'] };
+    const sections = [];
+    keep.forEach((p) => {
+      let s = sections[sections.length - 1];
+      if (!s || s.day !== p.day) { s = { day: p.day, date: p.date, rows: [] }; sections.push(s); }
+      const st = styles[p.kind];
+      s.rows.push(Object.assign({}, p, {
+        repeatText: p.repeat || '',
+        summary: p.title + ', ' + p.day + ' ' + p.time + ', open to ' + p.open + ', ' + p.where + ', ' + p.goingLabel + ', ' + p.status,
+        divider: s.rows.length ? '1px solid #F5EDF5' : 'none',
+        isCafe: p.tile === 'cafe', isRun: p.tile === 'run', isPottery: p.tile === 'pottery', isBarre: p.tile === 'barre', isMarket: p.tile === 'market', isMuseum: p.tile === 'museum', isBeach: p.tile === 'beach', isMural: p.tile === 'mural',
+        statusBg: st[0], statusFg: st[1], statusPad: st[2],
+        people: p.people.map((id, i) => ({ img: AV[id], ml: i ? '-7px' : '0px' }))
+      }));
+    });
+    return {
+      filters: ['All', 'Today', 'This weekend', 'Saved', 'Active', 'En español', 'Step-free', 'My circles'].map((label) => {
+        const on = label === f;
+        return { label, pressed: on ? 'true' : 'false', bg: on ? '#3A1F5D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3A2F4A', border: on ? '#3A1F5D' : '#DCCDE0', pick: () => this.setState({ filter: label }) };
+      }),
+      sections,
+      empty: sections.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
