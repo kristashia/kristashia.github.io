@@ -1,0 +1,177 @@
+{
+/* ---------- settings ---------- */
+// Paste the Google Form embed link here (Google Forms → Send → <> → copy the src="…" address).
+const FORM_EMBED = "";
+// Along prototype in Figma. The file must be shared as "Anyone with the link can view".
+// true on kristashia.com, where the résumé PDF is served next to the page.
+const OWN_DOMAIN = true;
+const FIGMA = "https://www.figma.com/proto/10Bwv20982ke3lVqkCjVIu/Along?node-id=4-30&starting-point-node-id=4%3A30&scaling=scale-down";
+
+const D = window.PF, P = D.person, $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const link = (href, label, ext) => `<a class="tlink" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+const socials = () => link("#contact", "Contact") + link(P.linkedin, "LinkedIn", 1) + link(P.github, "GitHub", 1);
+
+/* ---------- media ---------- */
+const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab" };
+const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview" };
+// Status bar color sampled from the top of each screen, so the bar blends into the app.
+const SB = { "along/Feed": "#FBF6FA", "along/PlanDetails": "#EFE4FC", "along/GroupChat": "#FFFFFF", "along/JoinRequests": "#FBF6FA", "along/Arrival": "#FBF6FA", "along/SafetyCheckIn": "#FBF6FA",
+  "trip/home": "#F9F5F0", "trip/trip-overview": "#F9F5F0", "trip/trip-budget": "#F9F5F0", "video/along": "#EFE3FB", "video/tripmate": "#F9F6F1" };
+const STATUS = '<svg class="ic" viewBox="0 0 68 12" aria-hidden="true"><g fill="#111"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><circle cx="28.5" cy="10.2" r="1.5"/><rect x="44.2" y="2.6" width="15.5" height="6.8" rx="1.4"/><path d="M65 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" fill-opacity=".45"/></g><g fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"><path d="M22.4 4.7a8.6 8.6 0 0 1 12.2 0"/><path d="M24.7 7.1a5.3 5.3 0 0 1 7.6 0"/></g><rect x="42.5" y=".9" width="21" height="10.2" rx="2.8" fill="none" stroke="#111" stroke-opacity=".45"/></svg>';
+const phoneInner = (key, media) => `<div class="fr"><i class="pb a"></i><i class="pb u"></i><i class="pb d"></i><i class="pb p"></i><div class="bez"><div class="scr" style="--sb:${SB[key] || "#fff"}"><div class="sb" aria-hidden="true"><span class="tm">9:41</span><span class="isl"></span>${STATUS}</div>${media}</div></div></div>`;
+const phoneImg = (src, alt) => phoneInner(src.replace(/^shots\//, "").replace(/\.webp$/, ""), `<img src="${src}" alt="${esc(alt)}" loading="lazy">`);
+const phoneVid = (name, label) => phoneInner("video/" + name, `<video src="shots/video/${name}.mp4" poster="shots/video/${name}.jpg" controls muted loop playsinline preload="metadata" aria-label="${esc(label)}"></video>`);
+const phone = (app, id) => `<figure class="phone">${phoneImg(`shots/${DIR[app]}/${id}.webp`, ALT[id] || id)}</figure>`;
+function hydrate(root) {
+  root.querySelectorAll("figure.phone[data-img]").forEach((f) => { f.innerHTML = phoneImg(f.dataset.img, f.dataset.alt || ""); f.removeAttribute("data-img"); });
+  root.querySelectorAll("figure.phone[data-video]").forEach((f) => { f.innerHTML = phoneVid(f.dataset.video, f.dataset.alt || ""); f.removeAttribute("data-video"); });
+}
+const browser = (app, id) => `<figure class="browser"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="shots/${DIR[app]}/${id}.webp" alt="${esc(ALT[id] || id)}" loading="lazy"></figure>`;
+const heroMedia = (h) => h.kind === "phones"
+  ? `<div class="panel p3">${h.ids.map((id) => phone(h.app, id)).join("")}</div>`
+  : `<div class="panel p1">${browser(h.app, h.ids[0])}</div>`;
+
+const extHref = (u) => (u === "FIGMA" ? FIGMA : u);
+const liveLink = ([l, u], cls) => { const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
+
+/* ---------- home ---------- */
+$("#intro").textContent = P.intro;
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="more" href="#${c.id}">View case study <span aria-hidden="true">→</span></a>${c.live ? liveLink(c.live, "more alt") : ""}</p></article>`;
+$("#workGrid").innerHTML = D.cases.filter((c) => c.grp === "work").map((c, i) => card(c, i === 0)).join("");
+$("#techGrid").innerHTML = D.cases.filter((c) => c.grp === "tech").map((c) => card(c, true)).join("");
+$("#docGrid").innerHTML = D.docs.map((d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><a class="more" href="#${d.id}">Read the document <span aria-hidden="true">→</span></a></article>`).join("");
+$("#aboutText").innerHTML = D.about.map((x) => `<p>${esc(x)}</p>`).join("");
+$("#xp").innerHTML = D.xp.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])} · ${esc(x[2])}</span></div>`).join("");
+$("#skills").innerHTML = D.skills.map((s) => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+$("#connectRow").innerHTML = `<a class="btn light" href="#contact">Contact</a>` + link(P.linkedin, "LinkedIn", 1) + link(P.github, "GitHub", 1);
+$("#sideLinks").innerHTML = socials();
+
+/* ---------- pages ---------- */
+const backTo = (x) => (x.grp === "work" ? ["#work", "All work"] : ["#technical", "Technical and AI"]);
+function casePage(c) {
+  const [bh, bl] = backTo(c);
+  const cta = (c.cta || []).map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("");
+  return `<article class="page"><a class="back" href="${bh}"><span aria-hidden="true">←</span> ${bl}</a>
+    <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
+    ${c.cta && c.cta.length ? `<div class="btns top">${c.cta.map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("")}</div>` : ""}
+    <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="hero-m">${heroMedia(c.hero)}</div>
+    ${c.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
+    ${cta ? `<div class="cta">${cta}</div>` : ""}</article>`;
+}
+function docPage(d) {
+  return `<article class="page"><a class="back" href="#technical"><span aria-hidden="true">←</span> Technical and AI</a>
+    <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p>
+    ${d.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
+    <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
+}
+function resumePage() {
+  const R = D.resume;
+  const ctc = [esc(R.contact[0]), `<a href="mailto:${esc(P.email)}">${esc(R.contact[1])}</a>`, `<a href="${P.linkedin}" target="_blank" rel="noopener">${esc(R.contact[2])}</a>`, `<a href="${P.github}" target="_blank" rel="noopener">${esc(R.contact[3])}</a>`];
+  return `<article class="page rs"><div class="rhead"><div><h1 tabindex="-1">${esc(P.name)}</h1><p class="ctc">${ctc.map((x) => `<span>${x}</span>`).join("")}</p></div>
+    <div class="noprint">${OWN_DOMAIN ? `<a class="btn o" href="Kristashia-Murray-Resume.pdf" target="_blank" rel="noopener">Download PDF</a>` : `<button class="btn o" type="button" id="pdf">Save as PDF</button><p class="pm" id="pmsg" role="status"></p>`}</div></div>
+    <section class="sec"><h2>Experience</h2>${R.xp.map(([t, o, loc, d, b]) => `<div class="job"><div class="jh"><h3>${esc(t)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(o)}, ${esc(loc)}</p><ul>${b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</section>
+    <section class="sec"><h2>Projects</h2>${R.proj.map(([n, k, d, t]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(k)}</p><p>${esc(t)}</p></div>`).join("")}</section>
+    <section class="sec"><h2>Skills</h2>${R.skills.map(([k, v]) => `<div class="job"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join("")}</section>
+    <section class="sec"><h2>Education</h2><div class="job"><div class="jh"><h3>${esc(R.edu[0])}</h3><span class="dt">${esc(R.edu[1])}</span></div><p class="org">${esc(R.edu[2])}</p><p>${esc(R.edu[3])}</p></div></section>
+    <section class="sec"><h2>Certifications</h2>${R.certs.map(([n, d]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div></div>`).join("")}</section></article>`;
+}
+function contactPage() {
+  const form = FORM_EMBED
+    ? `<iframe src="${esc(FORM_EMBED)}" title="Contact form" loading="lazy">Loading the form…</iframe>`
+    : `<form id="cf" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company or organization<input name="org" autocomplete="organization"></label>
+        <label>What is this about?<select name="topic"><option>A role on my team</option><option>A project</option><option>Something else</option></select></label>
+        <label>Message<textarea name="msg" required></textarea></label>
+        <div><button class="btn" type="submit">Send message</button></div>
+        <p class="note" id="cfmsg" role="status"></p></form>`;
+  return `<article class="page"><h1 tabindex="-1">Let’s <em>connect</em>.</h1>
+    <p class="lead">Send me a message and I will reply by email.</p>
+    <div class="cform">${form}</div>
+    <div class="elsewhere">${link("mailto:" + P.email, esc(P.email))}${link(P.linkedin, "LinkedIn", 1)}${link(P.github, "GitHub", 1)}</div></article>`;
+}
+
+/* ---------- routing ---------- */
+const byId = {};
+D.cases.forEach((c) => (byId[c.id] = () => casePage(c)));
+D.docs.forEach((d) => (byId[d.id] = () => docPage(d)));
+byId.resume = resumePage; byId.contact = contactPage;
+const TITLES = { resume: "Résumé", contact: "Contact" };
+let observer = null;
+function reveal(root) {
+  const els = root.querySelectorAll(".rv:not(.on)");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach((e) => e.classList.add("on")); return; }
+  observer = observer || new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("on"); observer.unobserve(x.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach((e) => observer.observe(e));
+}
+let videoWatch = null;
+function wireVideos(root) {
+  const vids = root.querySelectorAll("video");
+  if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  videoWatch = videoWatch || new IntersectionObserver((en) => en.forEach((x) => { const v = x.target; if (x.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.5 });
+  vids.forEach((v) => videoWatch.observe(v));
+}
+function setNav(h) {
+  document.querySelectorAll("#nav a").forEach((a) => {
+    const t = a.getAttribute("href").slice(1);
+    const on = t === h || (t === "work" && byId[h] && (D.cases.find((c) => c.id === h) || {}).grp === "work") || (t === "technical" && (h === "ai-lab" || h.startsWith("doc-")));
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+let onPage = false;
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const home = $("#home"), page = $("#page");
+  if (byId[h]) {
+    page.innerHTML = byId[h]();
+    home.hidden = true; page.hidden = false; onPage = true;
+    window.scrollTo(0, 0);
+    const c = D.cases.find((x) => x.id === h) || D.docs.find((x) => x.id === h);
+    document.title = (c ? c.n : TITLES[h]) + " – Kristashia Murray";
+    const t = page.querySelector("h1"); if (t) t.focus({ preventScroll: true });
+    hydrate(page); wireVideos(page);
+  } else {
+    const was = onPage;
+    home.hidden = false; page.hidden = true; page.innerHTML = ""; onPage = false;
+    document.title = "Kristashia Murray – Product Manager";
+    const el = h && document.getElementById(h);
+    if (el) el.scrollIntoView({ behavior: was ? "auto" : "smooth" }); else if (was || !h) window.scrollTo(0, 0);
+    reveal(home);
+  }
+  setNav(h);
+  side.removeAttribute("data-open"); mb.setAttribute("aria-expanded", "false");
+}
+
+/* ---------- events ---------- */
+const side = $("#side"), mb = $("#mb");
+mb.addEventListener("click", () => { const o = side.hasAttribute("data-open"); if (o) side.removeAttribute("data-open"); else side.setAttribute("data-open", ""); mb.setAttribute("aria-expanded", String(!o)); });
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#pdf")) {
+    $("#pmsg").textContent = "If no print window opens, use your browser’s Print command and choose Save as PDF.";
+    try { window.print(); } catch (x) { /* blocked in some previews */ }
+  }
+  // Clicking a link to the hash that is already open should still scroll there.
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href") === location.hash && !byId[location.hash.slice(1)]) { e.preventDefault(); route(); }
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "cf") return;
+  e.preventDefault();
+  const f = e.target, v = (n) => f.elements[n].value.trim(), msg = $("#cfmsg");
+  if (!v("name") || !v("email") || !v("msg")) { msg.textContent = "Please add your name, email and a message."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { msg.textContent = "Please check the email address."; return; }
+  const body = `${v("msg")}\n\n${v("name")}${v("org") ? ", " + v("org") : ""}\n${v("email")}`;
+  location.href = `mailto:${P.email}?subject=${encodeURIComponent(v("topic") + " – from your portfolio")}&body=${encodeURIComponent(body)}`;
+  msg.textContent = `Your email app should open with the message ready to send. If it does not, email me at ${P.email}.`;
+});
+/* label table cells for the stacked phone layout */
+new MutationObserver(() => {
+  for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = (c.closest("table").rows[0].cells[i] || {}).textContent || ""; }
+}).observe(document.body, { childList: true, subtree: true });
+addEventListener("hashchange", route);
+route();
+
+}
