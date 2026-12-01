@@ -129,7 +129,7 @@ pre{background:#F4F1EE;border-radius:10px;padding:18px;overflow-x:auto;font-size
 /* résumé */
 .rs .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .rs .ctc{margin:12px 0 0;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 18px}
-.rs .ctc a{color:var(--mut);text-decoration:none}.rs .ctc a:hover{color:var(--bur)}
+.rs .ctc a{color:var(--body);text-decoration:underline;text-decoration-color:#BDB5AF;text-underline-offset:4px}.rs .ctc a:hover{color:var(--bur);text-decoration-color:currentColor}
 .job{padding:20px 0;border-top:1px solid var(--line)}
 .job .jh{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
 .job h3{font-size:1.12rem;margin:0}
