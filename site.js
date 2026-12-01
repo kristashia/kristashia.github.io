@@ -98,7 +98,7 @@ function docPage(d) {
 }
 function resumePage() {
   const R = D.resume;
-  const ctc = [esc(R.contact[0]), `<a href="mailto:${esc(P.email)}">${esc(R.contact[1])}</a>`, `<a href="${P.linkedin}" target="_blank" rel="noopener">${esc(R.contact[2])}</a>`, `<a href="${P.github}" target="_blank" rel="noopener">${esc(R.contact[3])}</a>`];
+  const ctc = [`<a href="mailto:${esc(P.email)}">${esc(R.contact[0])}</a>`, `<a href="${P.linkedin}" target="_blank" rel="noopener">${esc(R.contact[1])}</a>`, `<a href="${P.github}" target="_blank" rel="noopener">${esc(R.contact[2])}</a>`];
   return `<article class="page rs"><div class="rhead"><div><h1 tabindex="-1">${esc(P.name)}</h1><p class="ctc">${ctc.map((x) => `<span>${x}</span>`).join("")}</p></div>
     <div class="noprint"><a class="btn o" href="${PDF}" target="_blank" rel="noopener" download>Download PDF</a></div></div>
     <section class="sec"><h2>Experience</h2>${R.xp.map(([t, o, loc, d, b]) => `<div class="job"><div class="jh"><h3>${esc(t)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(o)}, ${esc(loc)}</p><ul>${b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</section>
