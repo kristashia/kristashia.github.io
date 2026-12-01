@@ -1,7 +1,11 @@
 {
 /* ---------- settings ---------- */
-// Paste the Google Form embed link here (Google Forms → Send → <> → copy the src="…" address).
-const FORM_EMBED = "";
+// Contact form: messages are saved to a Google Form owned by hello@kristashia.com, which emails each new one.
+// "action" is the form's formResponse address; each field maps to the Google Form question's entry id.
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScNsXYGZmJvkIlGITt8xinxs74t4k1vPffB7t_2OFwxa2Uhxg/formResponse",
+  fields: { name: "entry.499329936", email: "entry.487332401", org: "entry.1518878511", topic: "entry.563377145", msg: "entry.2132367441" },
+};
 // The résumé PDF sits next to the page on kristashia.com; anywhere else, link to it there.
 const OWN_DOMAIN = /(^|\.)kristashia\.(com|github\.io)$/.test(location.hostname);
 const PDF = (OWN_DOMAIN ? "" : "https://kristashia.com/") + "Kristashia_Murray_Resume.pdf";
@@ -45,7 +49,7 @@ function aboutPage() {
 
 const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="more" href="#${c.id}">View case study <span aria-hidden="true">→</span></a>${c.live ? liveLink(c.live, "more alt") : ""}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><a class="more" href="#${d.id}">Read the document <span aria-hidden="true">→</span></a></article>`;
-const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
+const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
   const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id);
@@ -85,16 +89,16 @@ function resumePage() {
     <section class="sec"><h2>Certification</h2>${R.certs.map(([n, d]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div></div>`).join("")}</section></article>`;
 }
 function contactPage() {
-  const form = FORM_EMBED
-    ? `<iframe src="${esc(FORM_EMBED)}" title="Contact form" loading="lazy">Loading the form…</iframe>`
-    : `<form id="cf" novalidate>
+  const form = `<form id="cf" novalidate>
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
         <label>Company or organization<input name="org" autocomplete="organization"></label>
         <label>What is this about?<select name="topic"><option>A role on my team</option><option>A project</option><option>Something else</option></select></label>
         <label>Message<textarea name="msg" required></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
         <div><button class="btn" type="submit">Send message</button></div>
-        <p class="note" id="cfmsg" role="status"></p></form>`;
+        <p class="note" id="cfmsg" role="status"></p></form>
+      <div class="sent" id="sent" hidden tabindex="-1"><h2>Message sent</h2><p id="sentTo"></p><button class="btn o" type="button" id="again">Send another message</button></div>`;
   return `<article class="page"><h1 tabindex="-1">Let’s <em>connect</em>.</h1>
     <p class="lead">Send me a message and I will reply by email.</p>
     <div class="cform">${form}</div>
@@ -175,15 +179,32 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
 });
-document.addEventListener("submit", (e) => {
+document.addEventListener("submit", async (e) => {
   if (e.target.id !== "cf") return;
   e.preventDefault();
-  const f = e.target, v = (n) => f.elements[n].value.trim(), msg = $("#cfmsg");
+  const f = e.target, v = (n) => f.elements[n].value.trim(), msg = $("#cfmsg"), btn = f.querySelector('button[type="submit"]');
   if (!v("name") || !v("email") || !v("msg")) { msg.textContent = "Please add your name, email and a message."; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { msg.textContent = "Please check the email address."; return; }
-  const body = `${v("msg")}\n\n${v("name")}${v("org") ? ", " + v("org") : ""}\n${v("email")}`;
-  location.href = `mailto:${P.email}?subject=${encodeURIComponent(v("topic") + " – from your portfolio")}&body=${encodeURIComponent(body)}`;
-  msg.textContent = `Your email app should open with the message ready to send. If it does not, email me at ${P.email}.`;
+  const done = () => {
+    f.hidden = true; f.reset(); msg.textContent = "";
+    const s = $("#sent"); $("#sentTo").textContent = "Thank you. I will reply to you by email soon.";
+    s.hidden = false; s.focus();
+  };
+  if (v("website")) { done(); return; } // filled only by spam bots
+  btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = "";
+  try {
+    if (!FORM.action) throw new Error("not set up");
+    const body = new URLSearchParams();
+    for (const k of Object.keys(FORM.fields)) if (FORM.fields[k]) body.append(FORM.fields[k], v(k));
+    await fetch(FORM.action, { method: "POST", mode: "no-cors", body });
+    done();
+  } catch (x) {
+    msg.innerHTML = `Your message could not be sent. Please try again, or email me at <a href="mailto:${P.email}">${P.email}</a>.`;
+  } finally { btn.disabled = false; btn.textContent = "Send message"; }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#again")) return;
+  $("#sent").hidden = true; const f = $("#cf"); f.hidden = false; f.elements.name.focus();
 });
 /* label table cells for the stacked phone layout */
 new MutationObserver(() => {
