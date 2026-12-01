@@ -34,7 +34,7 @@ const heroMedia = (h) => h.kind === "phones"
   ? `<div class="panel p3">${h.ids.map((id) => phone(h.app, id)).join("")}</div>`
   : `<div class="panel p1">${browser(h.app, h.ids[0])}</div>`;
 
-const liveLink = ([l, u], cls) => { const h = u, ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
+const liveLink = ([l, u], cls) => { const h = u, ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`; };
 
 /* ---------- home ---------- */
 $("#intro").textContent = P.intro;
@@ -47,8 +47,8 @@ function aboutPage() {
   return `<article class="page prose"><h1 tabindex="-1">About <em>me</em></h1>${D.about.map((x) => `<p>${x}</p>`).join("")}</article>`;
 }
 
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="more" href="#${c.id}">View case study <span aria-hidden="true">→</span></a>${c.live ? liveLink(c.live, "more alt") : ""}</p></article>`;
-const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><a class="more" href="#${d.id}">Read the document <span aria-hidden="true">→</span></a></article>`;
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="pill" href="#${c.id}">View case study</a>${c.live ? liveLink(c.live, "pill o") : ""}</p></article>`;
+const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="pill" href="#${d.id}">Read the document</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
