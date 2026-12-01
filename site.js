@@ -165,7 +165,7 @@ function route() {
   }
   setNav(h);
   // "Back to top" only on pages long enough to need it
-  $("#toTop").hidden = !pages[h] || document.documentElement.scrollHeight < innerHeight * 1.8;
+  const tt = $("#toTop"); if (tt) tt.hidden = !pages[h] || document.documentElement.scrollHeight < innerHeight * 1.8;
   side.removeAttribute("data-open"); mb.setAttribute("aria-expanded", "false");
 }
 
