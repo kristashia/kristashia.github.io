@@ -92,8 +92,8 @@ function contactPage() {
   const form = `<form id="cf" novalidate>
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Company or organization<input name="org" autocomplete="organization"></label>
-        <label>What is this about?<select name="topic"><option>A role on my team</option><option>A project</option><option>Something else</option></select></label>
+        <label>Company or organization<input name="org" autocomplete="organization" required></label>
+        <label>What is this about?<select name="topic" required><option>A role on my team</option><option>A project</option><option>Something else</option></select></label>
         <label>Message<textarea name="msg" required></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
         <div><button class="btn" type="submit">Send message</button></div>
@@ -183,7 +183,7 @@ document.addEventListener("submit", async (e) => {
   if (e.target.id !== "cf") return;
   e.preventDefault();
   const f = e.target, v = (n) => f.elements[n].value.trim(), msg = $("#cfmsg"), btn = f.querySelector('button[type="submit"]');
-  if (!v("name") || !v("email") || !v("msg")) { msg.textContent = "Please add your name, email and a message."; return; }
+  if (!v("name") || !v("email") || !v("org") || !v("topic") || !v("msg")) { msg.textContent = "Please fill in every field."; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { msg.textContent = "Please check the email address."; return; }
   const done = () => {
     f.hidden = true; f.reset(); msg.textContent = "";
