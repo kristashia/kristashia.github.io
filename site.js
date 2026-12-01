@@ -47,7 +47,7 @@ $("#showcase").innerHTML = SHOW.map(([id, kind, shot, k]) => {
   const media = kind === "phones" ? phone(c.hero.app, shot) : browser(c.hero.app, shot);
   return `<a class="sc${kind === "browser" ? " wide" : ""}" href="#${id}">${media}<span class="nm2">${esc(c.n)}</span><span class="kd">${esc(k)}</span></a>`;
 }).join("");
-$("#process").innerHTML = `<h2>My <em>process</em></h2><ol class="steps">${D.process.map(([t, d, ev], i) => `<li><span class="no">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><p class="seen">Seen in ${ev.map(([l, h]) => `<a href="#${h}">${esc(l)}</a>`).join(", ")}</p></li>`).join("")}</ol>`;
+$("#process").innerHTML = `<h2>My <em>process</em></h2><ol class="steps">${D.process.map(([t, d, ev], i) => `<li><span class="no">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`;
 
 /* ---------- pages ---------- */
 const CAT = Object.fromEntries(D.cats);
