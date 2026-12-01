@@ -300,7 +300,7 @@ details.more[open] summary{margin-bottom:6px}
 .trow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 24px;padding:10px 0}
 .trow h3{margin:0;font-size:1rem;color:var(--mut);font-weight:500}
 .trow p{margin:0;color:var(--ink);line-height:1.8}
-.trow .dot{color:#B7C1CC;margin:0 10px}.trow .ti{white-space:nowrap}
+.trow .dot{color:#B7C1CC;margin:0 4px}.trow .ti{white-space:nowrap}
 @media (max-width:860px){
  .trow{grid-template-columns:1fr;gap:4px}
 }

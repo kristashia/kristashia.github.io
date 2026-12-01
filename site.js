@@ -56,7 +56,7 @@ const back = (cat) => `<a class="back" href="#${cat}"><span aria-hidden="true">�
 function aboutPage() {
   return `<article class="page about"><h1 tabindex="-1">About <em>me</em></h1>
     <div class="ab"><div class="prose">${D.about.map((x) => `<p>${x}</p>`).join("")}</div></div>
-    <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t) => `<span class="ti">${esc(t)}</span>`).join('<span class="dot" aria-hidden="true">·</span>')}</p></div>`).join("")}</section></article>`;
+    <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t) => `<span class="ti">${esc(t)}</span>`).join(' <span class="dot" aria-hidden="true">·</span> ')}</p></div>`).join("")}</section></article>`;
 }
 
 const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">View case study</a>${c.live ? liveLink(c.live, "tl") : ""}</p></article>`;
