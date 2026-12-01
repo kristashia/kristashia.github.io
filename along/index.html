@@ -6,15 +6,20 @@
 <title>Along – prototype</title>
 <meta name="description" content="Clickable prototype of Along, a friendship app for everyday plans in South Florida.">
 <style>
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overflow:hidden}
 body{background:#EDE6F2;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif}
-.ph{--s:min(1, calc((100dvh - 48px) / 868));width:390px;height:844px;transform:scale(var(--s));transform-origin:center;flex:none;
+.ph{--s:1;width:390px;height:844px;transform:scale(var(--s));transform-origin:center;flex:none;
   border-radius:52px;padding:12px;background:#17151a;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .ph iframe{display:block;width:390px;height:844px;border:0;border-radius:40px;background:#EFE3FB}
-@media (max-width:500px){body{display:block}.ph{transform:none;width:100%;height:100dvh;padding:0;border-radius:0;background:none;box-shadow:none}.ph iframe{width:100%;height:100%;border-radius:0}}
+@media (max-width:500px){html,body{overflow:auto}body{display:block}.ph{transform:none;width:100%;height:100dvh;padding:0;border-radius:0;background:none;box-shadow:none}.ph iframe{width:100%;height:100%;border-radius:0}}
 </style>
 </head>
 <body>
-<div class="ph"><iframe src="Main.html" title="Along prototype"></iframe></div>
+<div class="ph" id="ph"><iframe src="Main.html" title="Along prototype"></iframe></div>
+<script>
+// Shrink the phone to fit short windows; it never grows past its real size.
+const fit = () => document.getElementById("ph").style.setProperty("--s", Math.min(1, (innerHeight - 40) / 868, (innerWidth - 24) / 414));
+addEventListener("resize", fit); fit();
+</script>
 </body>
 </html>
