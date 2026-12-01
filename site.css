@@ -20,7 +20,7 @@ img,video{display:block;max-width:100%}
 /* layout */
 .wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;padding:40px 30px 32px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg)}
-.side .nm{font-weight:600;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;line-height:1.25}
+.side .nm{display:block;text-decoration:none}.side .nm img{display:block;width:190px;height:auto;margin-left:-4px}
 .side .ro{margin:4px 0 0;color:var(--mut);font-size:.98rem}
 .nav{list-style:none;margin:44px 0 0;padding:0}
 .nav a{display:block;padding:9px 0;text-decoration:none;font-size:1.02rem;color:var(--body)}
@@ -133,6 +133,8 @@ pre{background:#F4F1EE;border-radius:10px;padding:18px;overflow-x:auto;font-size
 .feat:has(.browser){grid-template-columns:1fr;gap:20px}
 .feat:has(.browser) .fm{order:2}
 .sec .vid{margin:18px 0 0}
+.clip{margin:14px 0 8px;width:min(340px,100%);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
 .sec .phone.vid{width:min(320px,100%)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(56px,7vw,84px) 0 0;padding-top:32px;border-top:1px solid var(--line)}
 
@@ -167,7 +169,7 @@ pre{background:#F4F1EE;border-radius:10px;padding:18px;overflow-x:auto;font-size
 @media (max-width:1100px){
  .wrap{grid-template-columns:1fr}
  .side{position:sticky;top:0;z-index:40;height:auto;padding:14px clamp(20px,5vw,72px);flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line);background:rgba(252,251,250,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
- .side .ro{display:none}
+ .side .ro{display:none}.side .nm img{width:128px}
  .mb{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #CFC8C2;border-radius:8px;background:#fff;font:500 15px Poppins,sans-serif;color:var(--ink);cursor:pointer}
  .menu{display:none;position:absolute;left:12px;right:12px;top:68px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 20px 18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
  .side[data-open] .menu{display:block}

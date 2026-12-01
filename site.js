@@ -110,7 +110,7 @@ function reveal(root) {
 }
 let videoWatch = null;
 function wireVideos(root) {
-  const vids = root.querySelectorAll("video");
+  const vids = root.querySelectorAll("video:not([data-noauto])");
   if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   videoWatch = videoWatch || new IntersectionObserver((en) => en.forEach((x) => { const v = x.target; if (x.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.5 });
   vids.forEach((v) => videoWatch.observe(v));
