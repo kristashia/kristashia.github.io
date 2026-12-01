@@ -33,7 +33,8 @@ const heroMedia = (h) => h.kind === "phones"
   : `<div class="panel p1">${browser(h.app, h.ids[0])}</div>`;
 
 const extHref = (u) => (u === "FIGMA" ? FIGMA : u);
-const liveLink = ([l, u], cls) => { const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
+const ownOnly = (u) => u.startsWith("/") && !OWN_DOMAIN;
+const liveLink = ([l, u], cls) => { if (ownOnly(u)) return ""; const h = extHref(u), ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}${ext ? ' <span aria-hidden="true">↗</span>' : ""}</a>`; };
 
 /* ---------- home ---------- */
 $("#intro").textContent = P.intro;
@@ -54,7 +55,7 @@ function casePage(c) {
   const cta = (c.cta || []).map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("");
   return `<article class="page"><a class="back" href="${bh}"><span aria-hidden="true">←</span> ${bl}</a>
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
-    ${c.cta && c.cta.length ? `<div class="btns top">${c.cta.map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("")}</div>` : ""}
+    ${c.cta && c.cta.filter(([, u]) => !ownOnly(u)).length ? `<div class="btns top">${c.cta.map(([l, u], i) => liveLink([l, u], "btn" + (i ? " o" : ""))).join("")}</div>` : ""}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     <div class="hero-m">${heroMedia(c.hero)}</div>
     ${c.secs.map(([h, html]) => `<section class="sec"><h2>${esc(h)}</h2>${html}</section>`).join("")}
