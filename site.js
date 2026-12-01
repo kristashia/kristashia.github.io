@@ -117,11 +117,9 @@ function contactPage() {
         <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
         <div><button class="btn" type="submit">Send message</button></div>
         <p class="note" id="cfmsg" role="status"></p></form>
-      <div class="sent" id="sent" hidden tabindex="-1"><h2>Message sent</h2><p id="sentTo"></p><button class="btn o" type="button" id="again">Send another message</button></div>`;
+      <div class="sent" id="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o" type="button" id="again">Send another message</button></div>`;
   return `<article class="page"><h1 tabindex="-1">Let’s <em>connect</em>.</h1>
-    <p class="lead">Send me a message and I will reply by email.</p>
-    <div class="cform">${form}</div>
-    <div class="elsewhere">${link("mailto:" + P.email, esc(P.email))}${link(P.linkedin, "LinkedIn", 1)}${link(P.github, "GitHub", 1)}</div></article>`;
+    <div class="cform">${form}</div></article>`;
 }
 
 /* ---------- routing ---------- */
@@ -220,7 +218,7 @@ document.addEventListener("submit", async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { msg.textContent = "Please check the email address."; return; }
   const done = () => {
     f.hidden = true; f.reset(); msg.textContent = "";
-    const s = $("#sent"); $("#sentTo").textContent = "Thank you. I will reply to you by email soon.";
+    const s = $("#sent");
     s.hidden = false; s.focus();
   };
   if (v("website")) { done(); return; } // filled only by spam bots

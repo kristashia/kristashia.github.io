@@ -145,7 +145,7 @@ pre{background:#F2F5F8;border-radius:10px;padding:18px;overflow-x:auto;font-size
 .cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .cform .note{color:var(--mut);font-size:.95rem;margin:0}.cform .note a{color:var(--blue);font-weight:500}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sent{outline:none}.sent h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 10px}.sent p{color:var(--body);margin:0 0 24px}
+.sent{outline:none}.sent h2{font-size:clamp(1.5rem,2.4vw,1.9rem);margin:0 0 24px}.sent p{color:var(--body);margin:0 0 24px}
 .cform button:disabled{opacity:.7;cursor:progress}
 .elsewhere{margin:48px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px}
 
