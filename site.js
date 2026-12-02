@@ -66,14 +66,19 @@ const soon = (c) => (c.soon ? '<span class="soon">Demo coming soon</span>' : "")
 // Short project pages (the games) are not case studies, so their links say so.
 const readLabel = (c) => (c.short ? "See the project" : "Read case study");
 const pageKind = (c) => (c.short ? "project page" : "case study");
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${soon(c)}</p></article>`;
-const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
+// A project's own document (requirements, roadmap), linked from its card and its page.
+const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+const docOf = (c) => { const x = HOME[c.id] && HOME[c.id].doc; return x ? D.docs.find((d) => d.id === x[0]) && x : null; };
+const docLink = (c, cls) => { const x = docOf(c); return x ? `<a class="${cls}" href="#${x[0]}">${esc(x[1])}</a>` : ""; };
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${docLink(c, "tl")}${soon(c)}</p></article>`;
+const docCard = (d) => `<article class="doc rv"><h3>${esc(d.kind)} · ${esc(d.about)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div><p class="acts"><a class="tl" href="#design">View the graphic design page</a></p>`;
-  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id);
+  if (id === "writing") return `<p class="dintro">Working documents I wrote for my projects: requirements, a delivery roadmap and a risk register.</p><div class="docs">${D.docs.map(docCard).join("")}</div>`;
+  const cs = D.cases.filter((c) => c.cat === id);
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
-  return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
+  return grid;
 }
 const INDEX = () => {
   const row = (c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now];
@@ -96,6 +101,7 @@ function casePage(c) {
   return `<article class="page case"><header class="chead ${THEME[c.id] || ""}">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
     ${cta || c.soon ? `<div class="btns top">${cta}${soon(c)}</div>` : ""}
+    ${docOf(c) ? `<p class="rdoc">Related document: <a href="#${docOf(c)[0]}">${esc(cap(D.docs.find((d) => d.id === docOf(c)[0]).n.replace(/^[^:]*:\s*/, "")))}</a></p>` : ""}
     ${c.hero ? `<div class="hero-m">${heroMedia(c.hero)}</div>` : ""}</header>
     ${glance}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

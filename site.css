@@ -148,6 +148,8 @@ footer a{color:var(--mut)}footer a:hover{color:var(--blue)}
 .c-ai{--cc:#E3EEF8;--ct:#0B2A43;--ca:#1F5A94}
 .c-xr{--cc:#DCEFEA;--ct:#0E3B35;--ca:#0F766E}
 .c-design{--cc:#FFF2CC;--ct:#3B2C00;--ca:#C9A227}
+.c-writing{--cc:#E8EAEE;--ct:#1B2230;--ca:#3A4252}.c-writing .docs{margin-top:0}
+.rdoc{margin:18px 0 0;font-size:.98rem;color:var(--pb)}.rdoc a{color:var(--pa);font-weight:600}
 .card.noimg{padding-top:4px}.card.noimg h3{margin-top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,64px) clamp(22px,3vw,36px)}
 .card .cimg{display:block}
