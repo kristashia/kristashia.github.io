@@ -16,7 +16,7 @@ const link = (href, label, ext) => `<a class="tlink" href="${href}"${ext ? ' tar
 
 /* ---------- media ---------- */
 const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab" };
-const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview" };
+const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview", CreatePlan: "Along create a plan", SafetyCheckIn: "Along safety check-in", plans: "Along AI Lab plan suggestions" };
 // Status bar color sampled from the top of each screen, so the bar blends into the app.
 const SB = { "along/Feed": "#FBF6FA", "along/PlanDetails": "#EFE4FC", "along/GroupChat": "#FFFFFF", "along/JoinRequests": "#FBF6FA", "along/Arrival": "#FBF6FA", "along/SafetyCheckIn": "#FBF6FA",
   "along/Verify": "#FBF6FA", "along/VerifyResult": "#FBF6FA", "along/ProfileSetup": "#FBF6FA", "along/CreatePlan": "#FBF6FA", "along/ReportBlock": "#4A3A57", "along/Reminders": "#FBF6FA",
@@ -39,19 +39,18 @@ const heroMedia = (h) => h.kind === "phones"
 
 const liveLink = ([l, u], cls) => { const h = u, ext = /^https?:/.test(h); return `<a class="${cls}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(l)}</a>`; };
 
-/* ---------- home ---------- */
-$("#intro").textContent = P.intro;
-const SHOW = [["along", "phones", "Feed", "Friendship app prototype"], ["tripmate", "phones", "home", "Group trip planner, live"], ["tradewind", "browser", "dashboard", "HR and payroll prototype"]];
-$("#showcase").innerHTML = SHOW.map(([id, kind, shot, k]) => {
-  const c = D.cases.find((x) => x.id === id);
-  const media = kind === "phones" ? phone(c.hero.app, shot) : browser(c.hero.app, shot);
-  return `<a class="sc${kind === "browser" ? " wide" : ""}" href="#${id}">${media}<span class="nm2">${esc(c.n)}</span><span class="kd">${esc(k)}</span></a>`;
-}).join("");
-$("#process").innerHTML = `<h2>My <em>process</em></h2><ol class="steps">${D.process.map(([t, d, ev], i) => `<li><span class="no">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`;
-
 /* ---------- pages ---------- */
 const CAT = Object.fromEntries(D.cats);
 const back = (cat) => `<a class="back" href="#${cat}"><span aria-hidden="true">←</span> All projects</a>`;
+const pad = (n) => String(n).padStart(2, "0");
+// Each project has its own color, used on the home page, the project index and its case study.
+const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ai-lab": "t-lab", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
+const HOME = {
+  along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", meta: ["Product lead", "October 2026 – Present", "Prototype complete"], what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
+  tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", meta: ["Solo build", "2025 – 2026", "Version 2 is live"], what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
+  tradewind: { short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", meta: ["Solo build", "August 2025 – Present", "Working prototype"], what: "HR and payroll for Caribbean employers" },
+  "ai-lab": { short: "AI Lab", txt: "A wrong answer in a safety product does real harm. Three AI features for Along, each with its rules built into the code and checked against example cases before anyone relies on them.", meta: ["Product and AI quality lead", "October 2026 – Present", "Working prototype"], what: "Three AI features, tested before release" },
+};
 
 function aboutPage() {
   return `<article class="page about"><h1 tabindex="-1">About <em>me</em></h1>
@@ -68,9 +67,16 @@ function catBody(id) {
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
   return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
 }
+const INDEX = () => [
+  ...D.cases.map((c) => [c.id, c.n, HOME[c.id].what, CAT[c.cat], HOME[c.id].meta[2]]),
+  ["doc-along-mvp", "Along MVP roadmap", "Delivery roadmap and risk register", CAT.product, "Proposal"],
+  ["doc-tripmate-collab", "TripMate shared editing", "Requirements for a planned feature", CAT.product, "Proposal"],
+  ["design", "Graphic design", "Logos and print pieces", CAT.design, `${D.design.items.length} pieces`],
+];
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
-    <ul class="jump">${D.cats.map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join("")}</ul>
+    <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Category</th><th scope="col">Status</th></tr></thead>
+    <tbody>${INDEX().map(([id, n, w, k, st], i) => `<tr><td class="ino">${pad(i + 1)}</td><td class="inm"><a href="#${id}">${esc(n)}</a></td><td>${esc(w)}</td><td>${esc(k)}</td><td>${esc(st)}</td></tr>`).join("")}</tbody></table></div>
     ${D.cats.map(([id, n]) => `<section class="cat" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
 }
 
@@ -79,20 +85,18 @@ const toc = (secs) => `<nav class="toc" aria-label="On this page"><p>On this pag
 const sections = (secs) => `<div class="body">${toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${html}</section>`).join("")}</div></div>`;
 function casePage(c) {
   const cta = (c.cta || []).map((x, i) => liveLink(x, "btn" + (i ? " o" : ""))).join("");
-  const stats = c.stats ? `<dl class="stats">${c.stats.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl>` : "";
   const glance = c.glance ? `<div class="glance">${c.glance.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}</div>` : "";
-  return `<article class="page case">${back(c.cat)}
+  return `<article class="page case"><header class="chead ${THEME[c.id] || ""}">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
     ${cta ? `<div class="btns top">${cta}</div>` : ""}
+    <div class="hero-m">${heroMedia(c.hero)}</div></header>
     ${glance}
-    <div class="hero-m">${heroMedia(c.hero)}</div>
-    ${stats}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     ${sections(c.secs)}</article>`;
 }
 function docPage(d) {
-  return `<article class="page case">${back(d.cat)}
-    <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p>
+  return `<article class="page case"><header class="chead ${THEME[d.id] || ""}">${back(d.cat)}
+    <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p></header>
     ${sections(d.secs)}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
 }
@@ -117,18 +121,74 @@ function contactPage() {
         <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
         <div><button class="btn" type="submit">Send message</button></div>
         <p class="note" id="cfmsg" role="status"></p></form>
-      <div class="sent" id="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o" type="button" id="again">Send another message</button></div>`;
+      <div class="sent" id="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o again" type="button" id="again">Send another message</button></div>`;
   return `<article class="page"><h1 tabindex="-1">Let’s <em>connect</em>.</h1>
     <div class="cform">${form}</div></article>`;
 }
 
+/* ---------- services (not linked from the site; shared by URL: kristashia.com/services) ---------- */
+const NEEDS = ["Product development and launch", "Product design", "Website", "Graphic design and branding", "Something else"];
+const BUDGETS = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,500", "$7,500 – $15,000", "$15,000 or more", "Not sure yet"];
+const di = (id) => D.design.items.findIndex((x) => x.id === id);
+const SVC = [
+  { id: "launch", t: "Product development and launch", th: "t-tw", d: "For founders and teams with an idea or an early product. I turn it into clear requirements, a working product and a plan for release.", inc: ["Discovery and user research", "Requirements and roadmap", "Build and testing", "Launch plan and pilot"], time: "8 to 16 weeks", rel: [["along", "Along"], ["tradewind", "Tradewind HR"]], media: () => `<div class="wideshot">${browser("tw", "dashboard")}</div>` },
+  { id: "product-design", t: "Product design", th: "t-along", d: "App and web screens designed around how people actually use them, tested as a clickable prototype before anything is built.", inc: ["User research and interviews", "User flows", "Screen design", "Clickable prototype"], time: "4 to 8 weeks", rel: [["along", "Along"], ["tripmate", "TripMate"]], media: () => `<div class="fan two">${phone("along", "CreatePlan")}${phone("along", "SafetyCheckIn")}</div>` },
+  { id: "websites", t: "Websites", th: "t-lab", d: "Clear, fast sites for small businesses and programs that work on every screen and are easy to update.", inc: ["Content structure", "Design", "Build", "Launch and handoff"], time: "3 to 6 weeks", rel: [["tripmate", "TripMate"], ["ai-lab", "Along AI Lab"]], media: () => `<div class="wideshot">${browser("lab", "plans")}</div>` },
+  { id: "branding", t: "Graphic design and branding", th: "t-trip", d: "Logos, brand kits and print pieces that look like your business everywhere you use them.", inc: ["Logo and variations", "Colors and type", "Print pieces", "Social graphics"], time: "2 to 4 weeks", rel: [["design", "Graphic design work"]], media: () => `<div class="gal g2">${["visions", "naomi", "zah-rhynes", "rebellious"].map((id) => tile(D.design.items[di(id)], di(id))).join("")}</div>` },
+];
+function servicesPage() {
+  const band = (x) => `<section class="band ${x.th}" id="${x.id}"><div class="bt"><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p>
+    <ul class="inc">${x.inc.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="bmeta"><div><span>Typical timeline</span><b>${esc(x.time)}</b></div><div><span>Related work</span><b>${x.rel.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join(" · ")}</b></div></div></div>
+    <div class="bmedia">${x.media()}</div></section>`;
+  const steps = [["A short call", "What you need, who it is for and what a good result looks like."], ["A written proposal", "Scope, timeline and price, agreed before work starts."], ["Design and build", "Regular check-ins so you see progress as it happens."], ["Launch and handoff", "Every file and login is yours, with a walkthrough."]];
+  const form = `<form id="pf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Business or organization<input name="org" autocomplete="organization" required></label>
+      <fieldset class="full"><legend>What do you need?</legend><div class="opts">${NEEDS.map((x) => `<label class="ck"><input type="checkbox" name="need" value="${esc(x)}">${esc(x)}</label>`).join("")}</div></fieldset>
+      <fieldset class="full"><legend>Budget range</legend><div class="opts">${BUDGETS.map((x, i) => `<label class="ck"><input type="radio" name="budget" value="${esc(x)}"${i === BUDGETS.length - 1 ? " checked" : ""}>${esc(x)}</label>`).join("")}</div></fieldset>
+      <label class="full">Message<textarea name="msg" required></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div><button class="btn" type="submit">Send</button></div>
+      <p class="note" role="status"></p></form>
+    <div class="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o again" type="button">Send another message</button></div>`;
+  return `<article class="page svc"><header class="shead"><h1 tabindex="-1">From a first logo to a launched <em>product.</em></h1>
+    <p class="lead">I work with small businesses, founders and programs. Every project starts with a conversation and a written proposal, so you know the scope, timeline and price before any work begins.</p>
+    <div class="btns top"><button class="btn" type="button" data-go="start">Tell me about your project</button></div></header>
+    ${SVC.map(band).join("")}
+    <section class="process"><h2>How we work <em>together</em></h2><ol class="steps">${steps.map(([t, d], i) => `<li><span class="no">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol></section>
+    <section class="start" id="start"><h2>Tell me about your <em>project.</em></h2><div class="cform">${form}</div></section></article>`;
+}
+
+/* ---------- home ---------- */
+function renderHome() {
+  $("#intro").textContent = P.intro;
+  const media = (c) => c.hero.kind === "phones"
+    ? `<div class="fan">${c.hero.ids.map((id) => phone(c.hero.app, id)).join("")}</div>`
+    : `<div class="wideshot">${browser(c.hero.app, c.hero.ids[0])}</div>`;
+  const chapter = (c, i) => {
+    const h = HOME[c.id];
+    const links = [`<a href="#${c.id}">Read the ${esc(h.short)} story</a>`, c.live ? liveLink(c.live, "") : "", h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : ""].join("");
+    return `<section class="ch ${THEME[c.id]}" id="ch-${c.id}"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(i + 1)}</span><h2><a href="#${c.id}">${esc(c.n)}</a></h2></div>
+      <div class="chb"><p>${esc(h.txt)}</p><p class="meta">${h.meta.map((m) => `<span>${esc(m)}</span>`).join("")}</p><p class="lk">${links}</p></div></div>${media(c)}</section>`;
+  };
+  const design = `<section class="ch t-design" id="ch-design"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(D.cases.length + 1)}</span><h2><a href="#design">Graphic design</a></h2></div>
+    <div class="chb"><p>${esc(D.design.intro)}</p></div></div><div class="gal">${D.design.items.map(tile).join("")}</div></section>`;
+  $("#chapters").innerHTML = D.cases.map(chapter).join("") + design;
+  $("#process").innerHTML = `<h2>How I <em>work</em></h2><ol class="steps">${D.process.map(([t, d], i) => `<li><span class="no">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`;
+  $("#idx").innerHTML = [...D.cases.map((c) => [c.id, c.n]), ["design", "Graphic design"]].map(([id, n], i) => `<li><a href="#${id}"><span>${pad(i + 1)}</span>${esc(n)}</a></li>`).join("");
+  hydrate($("#home"));
+}
+renderHome();
+
 /* ---------- routing ---------- */
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
-const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage };
+const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage };
 D.cats.forEach(([id]) => (pages[id] = projectsPage));
 D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
 D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
-const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact" };
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services" };
 const view = (h) => (h in CAT ? "projects" : h);
 const section = (h) => {
   if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
@@ -171,10 +231,15 @@ function setNav(h) {
   document.querySelectorAll("#nav a").forEach((a) => {
     if (a.getAttribute("href").slice(1) === s) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  document.querySelectorAll("#idx a").forEach((a) => {
+    if (a.getAttribute("href").slice(1) === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const home = $("#home"), page = $("#page");
+  document.body.dataset.v = pages[h] ? "page" : "home";
+  document.body.dataset.r = pages[h] ? view(h) : "home";
   if (pages[h]) {
     const v = view(h), same = page.dataset.v === v && !page.hidden;
     if (!same) {
@@ -211,31 +276,40 @@ document.addEventListener("click", (e) => {
   if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
 });
 document.addEventListener("submit", async (e) => {
-  if (e.target.id !== "cf") return;
+  const f = e.target;
+  if (f.id !== "cf" && f.id !== "pf") return;
   e.preventDefault();
-  const f = e.target, v = (n) => f.elements[n].value.trim(), msg = $("#cfmsg"), btn = f.querySelector('button[type="submit"]');
-  if (!v("name") || !v("email") || !v("org") || !v("topic") || !v("msg")) { msg.textContent = "Please fill in every field."; return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { msg.textContent = "Please check the email address."; return; }
+  const pf = f.id === "pf", v = (n) => (f.elements[n] ? f.elements[n].value.trim() : ""), note = f.querySelector(".note"), btn = f.querySelector('button[type="submit"]'), label = btn.textContent;
+  const needs = pf ? [...f.querySelectorAll('input[name="need"]:checked')].map((x) => x.value) : [];
+  const budget = pf ? (f.querySelector('input[name="budget"]:checked') || {}).value || "Not sure yet" : "";
+  if (!v("name") || !v("email") || !v("org") || !v("msg") || (!pf && !v("topic"))) { note.textContent = "Please fill in every field."; return; }
+  if (pf && !needs.length) { note.textContent = "Please choose what you need."; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { note.textContent = "Please check the email address."; return; }
+  // Project inquiries go to the same Google Form, with the services and budget at the top of the message.
+  const data = { name: v("name"), email: v("email"), org: v("org"), topic: pf ? "A project" : v("topic"), msg: pf ? `Services: ${needs.join(", ")}\nBudget: ${budget}\n\n${v("msg")}` : v("msg") };
   const done = () => {
-    f.hidden = true; f.reset(); msg.textContent = "";
-    const s = $("#sent");
+    f.hidden = true; f.reset(); note.textContent = "";
+    const s = f.nextElementSibling;
     s.hidden = false; s.focus();
   };
   if (v("website")) { done(); return; } // filled only by spam bots
-  btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = "";
+  btn.disabled = true; btn.textContent = "Sending…"; note.textContent = "";
   try {
     if (!FORM.action) throw new Error("not set up");
     const body = new URLSearchParams();
-    for (const k of Object.keys(FORM.fields)) if (FORM.fields[k]) body.append(FORM.fields[k], v(k));
+    for (const k of Object.keys(FORM.fields)) if (FORM.fields[k]) body.append(FORM.fields[k], data[k]);
     await fetch(FORM.action, { method: "POST", mode: "no-cors", body });
     done();
   } catch (x) {
-    msg.innerHTML = `Your message could not be sent. Please try again, or email me at <a href="mailto:${P.email}">${P.email}</a>.`;
-  } finally { btn.disabled = false; btn.textContent = "Send message"; }
+    note.innerHTML = `Your message could not be sent. Please try again, or email me at <a href="mailto:${P.email}">${P.email}</a>.`;
+  } finally { btn.disabled = false; btn.textContent = label; }
 });
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("#again")) return;
-  $("#sent").hidden = true; const f = $("#cf"); f.hidden = false; f.elements.name.focus();
+  const g = e.target.closest("[data-go]");
+  if (g) { const t = document.getElementById(g.dataset.go); if (t) t.scrollIntoView({ behavior: "smooth" }); return; }
+  const a = e.target.closest(".again");
+  if (!a) return;
+  const s = a.closest(".sent"); s.hidden = true; const f = s.previousElementSibling; f.hidden = false; f.elements.name.focus();
 });
 /* label table cells for the stacked phone layout */
 new MutationObserver(() => {
