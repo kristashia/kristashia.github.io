@@ -64,7 +64,10 @@ function aboutPage() {
 
 const codeLink = (c, cls) => (c.code && !(c.live && c.live[1] === c.code) ? `<a class="${cls}" href="${c.code}" target="_blank" rel="noopener">View the code on GitHub</a>` : "");
 const soon = (c) => (c.soon ? '<span class="soon">Demo coming soon</span>' : "");
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">Read case study</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${soon(c)}</p></article>`;
+// Short project pages (the games) are not case studies, so their links say so.
+const readLabel = (c) => (c.short ? "See the project" : "Read case study");
+const pageKind = (c) => (c.short ? "project page" : "case study");
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${soon(c)}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
 const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p class="acts"><a class="tl" href="#${x.id}">Enter password</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
@@ -205,7 +208,7 @@ function renderHome() {
     : `<div class="wideshot">${browser(c.hero.app, c.hero.ids[0])}</div>`;
   const chapter = (c, i) => {
     const h = HOME[c.id];
-    const links = [`<a href="#${c.id}">Read case study</a>`, c.live ? liveLink(c.live, "") : "", codeLink(c, ""), h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : "", soon(c)].join("");
+    const links = [`<a href="#${c.id}">${readLabel(c)}</a>`, c.live ? liveLink(c.live, "") : "", codeLink(c, ""), h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : "", soon(c)].join("");
     return `<section class="ch ${THEME[c.id]}" id="ch-${c.id}"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(i + 1)}</span><h2><a href="#${c.id}">${esc(c.n)}</a></h2></div>
       <div class="chb"><p>${esc(h.txt)}</p><p class="meta">${esc(h.about)}</p><p class="lk">${links}</p></div></div>${media(c)}</section>`;
   };
