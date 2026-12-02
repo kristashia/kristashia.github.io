@@ -51,6 +51,8 @@ img,video{display:block;max-width:100%}
 .t-design{--pc:var(--bg);--pt:var(--ink);--pb:var(--body);--pa:var(--blue);--pn:#E3D9C8;--sn:#E9C9A1}
 .t-circuit{--pc:#FFF2CC;--pt:#3B2C00;--pb:#5A4712;--pa:#946300;--pn:#F0D68A;--sn:#F5D36B}
 .t-fish{--pc:#DCEFEA;--pt:#0E3B35;--pb:#2D5A53;--pa:#0F766E;--pn:#B4DBD2;--sn:#8FD9CC}
+/* Game screenshots are 16:9 */
+.t-newton .browser img,.browser.r169 img{aspect-ratio:16/9}
 .t-newton{--pc:#FFF0DD;--pt:#4A2300;--pb:#6B4320;--pa:#B23A0A;--pn:#F6CFA0;--sn:#FFB570}
 .t-prep{--pc:#EEF8D6;--pt:#1D2A06;--pb:#3A4A1C;--pa:#4E6B0E;--pn:#D3EBA0;--sn:#C8F25A}
 .t-along{--sn:#C9B6EC}.t-trip{--sn:#F2A98F}.t-tw{--sn:#9FE0C9}.t-lab{--sn:#9CC6EE}

@@ -15,8 +15,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const link = (href, label, ext) => `<a class="tlink" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
 
 /* ---------- media ---------- */
-const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab", prep: "prep" };
-const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview", CreatePlan: "Along create a plan", SafetyCheckIn: "Along safety check-in", plans: "Along AI Lab plan suggestions", practice: "Interview Prep daily plan and a practice question card" };
+const DIR = { along: "along", trip: "trip", tw: "tw", lab: "lab", prep: "prep", newton: "newton" };
+const ALT = { Feed: "Along plan feed", PlanDetails: "Along plan details", GroupChat: "Along group chat", home: "TripMate home", "trip-overview": "TripMate trip overview", "trip-budget": "TripMate budget and settle-up", dashboard: "Tradewind HR dashboard", top: "Along AI Lab overview", CreatePlan: "Along create a plan", SafetyCheckIn: "Along safety check-in", plans: "Along AI Lab plan suggestions", practice: "Interview Prep daily plan and a practice question card", park: "Newton’s Playground park seen through the rainbow archway, with Newt the robot guide and the three zone gates" };
 // Status bar color sampled from the top of each screen, so the bar blends into the app.
 const SB = { "along/Feed": "#FBF6FA", "along/PlanDetails": "#EFE4FC", "along/GroupChat": "#FFFFFF", "along/JoinRequests": "#FBF6FA", "along/Arrival": "#FBF6FA", "along/SafetyCheckIn": "#FBF6FA",
   "along/Verify": "#FBF6FA", "along/VerifyResult": "#FBF6FA", "along/ProfileSetup": "#FBF6FA", "along/CreatePlan": "#FBF6FA", "along/ReportBlock": "#4A3A57", "along/Reminders": "#FBF6FA",
