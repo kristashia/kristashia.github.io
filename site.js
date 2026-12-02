@@ -94,18 +94,37 @@ function projectsPage() {
 
 const slug = (h) => "s-" + h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const toc = (secs) => `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${secs.map(([h]) => `<li><button type="button" data-sec="${slug(h)}">${esc(h)}</button></li>`).join("")}</ol></nav>`;
-const sections = (secs) => `<div class="body">${toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${html}</section>`).join("")}</div></div>`;
+const words = (html) => html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+// Full case studies open in a short version: each section shows its opening and folds the rest.
+function fold(html) {
+  if (words(html) < 110) return html;
+  const box = document.createElement("div"); box.innerHTML = html;
+  const kids = [...box.children]; let n = 0, cut = 0;
+  while (cut < kids.length && (cut === 0 || n < 45)) { n += words(kids[cut].outerHTML); cut++; }
+  const rest = kids.slice(cut).map((k) => k.outerHTML).join("");
+  if (cut >= kids.length || words(rest) < 40) return html;
+  return kids.slice(0, cut).map((k) => k.outerHTML).join("") +
+    `<details class="fold"><summary><span class="sm">Show the rest of this section</span><span class="sl">Show less</span></summary>${rest}</details>`;
+}
+const sections = (secs, short) => `<div class="body">${toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${short ? html : fold(html)}</section>`).join("")}</div></div>`;
+const mins = (n) => Math.max(1, Math.round(n / 230));
+const fullWords = (c) => words(c.secs.map(([, x]) => x).join(" ")) + words((c.glance || []).map(([, x]) => x).join(" "));
+const shortWords = (c) => words(c.secs.map(([, x]) => fold(x).replace(/<details class="fold">[\s\S]*<\/details>/, "")).join(" ")) + words((c.glance || []).map(([, x]) => x).join(" "));
+const folds = (c) => !c.short && c.secs.some(([, x]) => fold(x) !== x);
+const readTime = (c) => !folds(c) ? `${mins(fullWords(c))} minute read` : `${mins(shortWords(c))} minute short version, ${mins(fullWords(c))} minutes in full`;
 function casePage(c) {
   const cta = (c.cta || []).map((x, i) => liveLink(x, "btn" + (i ? " o" : ""))).join("");
   const glance = c.glance ? `<div class="glance">${c.glance.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}</div>` : "";
   return `<article class="page case"><header class="chead ${THEME[c.id] || ""}">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
+    <p class="rtime">${readTime(c)}</p>
     ${cta || c.soon ? `<div class="btns top">${cta}${soon(c)}</div>` : ""}
     ${docOf(c) ? `<p class="rdoc">Related document: <a href="#${docOf(c)[0]}">${esc(cap(D.docs.find((d) => d.id === docOf(c)[0]).n.replace(/^[^:]*:\s*/, "")))}</a></p>` : ""}
     ${c.hero ? `<div class="hero-m">${heroMedia(c.hero)}</div>` : ""}</header>
     ${glance}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    ${sections(c.secs)}</article>`;
+    ${!folds(c) ? "" : `<div class="skim"><p>You are reading the short version. Each section shows its opening.</p><button type="button" class="btn o sm" data-allfold aria-pressed="false">Open every section</button></div>`}
+    ${sections(c.secs, c.short)}</article>`;
 }
 // Graphic design has its own page in the same layout as a case study: one section per piece.
 function designPage() {
@@ -145,6 +164,7 @@ function contactPage() {
         <p class="note" id="cfmsg" role="status"></p></form>
       <div class="sent" id="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o again" type="button" id="again">Send another message</button></div>`;
   return `<article class="page"><h1 tabindex="-1">Let’s <em>connect</em>.</h1>
+    <p class="direct">Email me at <a href="mailto:${esc(P.email)}">${esc(P.email)}</a> or connect on <a href="${P.linkedin}" target="_blank" rel="noopener">LinkedIn</a>. You can also send a message here.</p>
     <div class="cform">${form}</div></article>`;
 }
 
@@ -197,12 +217,40 @@ function renderHome() {
   };
   const design = `<section class="ch t-design" id="ch-design"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(D.cases.length + 1)}</span><h2><a href="#design">Graphic design</a></h2></div>
     <div class="chb"><p>${esc(D.design.intro)}</p></div></div><div class="gal">${D.design.items.map(tile).join("")}</div></section>`;
-  $("#chapters").innerHTML = D.cases.map(chapter).join("") + design;
+  // The main product work gets full chapters; the games and graphic design are compact cards, to keep the page short.
+  const FEATURED = 4;
+  const thumb = (c) => c.hero && c.hero.kind === "browser" ? `<span class="mthumb"><img src="shots/${DIR[c.hero.app]}/${c.hero.ids[0]}.webp" alt="" loading="lazy" decoding="async"></span>` : "";
+  const mcard = (c, i) => { const h = HOME[c.id];
+    const links = [`<a href="#${c.id}">${readLabel(c)}</a>`, c.live ? liveLink(c.live, "") : "", codeLink(c, ""), soon(c)].join("");
+    return `<article class="mcard ${THEME[c.id]}">${thumb(c)}<div class="mtx"><span class="no" aria-hidden="true">${pad(i + 1)}</span><h3><a href="#${c.id}">${esc(c.n)}</a></h3><p>${esc(h.txt)}</p><p class="lk">${links}</p></div></article>`; };
+  const dcard = `<article class="mcard t-design"><span class="mthumb mstrip">${D.design.items.slice(0, 3).map((it) => `<img src="shots/design/${it.p[0]}-t.webp" alt="" loading="lazy" decoding="async">`).join("")}</span><div class="mtx"><span class="no" aria-hidden="true">${pad(D.cases.length + 1)}</span><h3><a href="#design">Graphic design</a></h3><p>${esc(D.design.intro)}</p><p class="lk"><a href="#design">See the work</a></p></div></article>`;
+  const more = `<section class="morep" aria-labelledby="h-more"><h2 id="h-more">More <em>projects</em></h2><p class="msub">Games that teach science, and graphic design.</p>
+    <div class="mgrid">${D.cases.slice(FEATURED).map((c, j) => mcard(c, FEATURED + j)).join("")}${dcard}</div></section>`;
+  void design;
+  $("#chapters").innerHTML = D.cases.slice(0, FEATURED).map(chapter).join("") + more;
   $("#process").innerHTML = `<h2>How I <em>work</em></h2><ol class="steps">${D.process.map(([t, d], i) => `<li><span class="no">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`;
   $("#idx").innerHTML = [...D.cases.map((c) => [c.id, c.n]), ["design", "Graphic design"]].map(([id, n], i) => `<li class="${THEME[id]}"><a href="#${id}"><span>${pad(i + 1)}</span>${esc(n)}</a></li>`).join("");
   hydrate($("#home"));
 }
 renderHome();
+
+/* ---------- visit counts: GoatCounter, free and cookie-free ---------- */
+const STATS = "kristashia"; // the GoatCounter site code; empty turns counting off
+let counted = "";
+function countView() {
+  const path = "/" + (location.hash.slice(1) || "");
+  if (!STATS || path === counted || !window.goatcounter || !window.goatcounter.count) return;
+  counted = path;
+  window.goatcounter.count({ path, title: document.title });
+}
+if (STATS && location.protocol === "https:") {
+  const gc = document.createElement("script");
+  gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+  gc.dataset.goatcounter = `https://${STATS}.goatcounter.com/count`;
+  gc.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
+  gc.onload = countView;
+  document.head.appendChild(gc);
+}
 
 /* ---------- routing ---------- */
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
@@ -286,6 +334,7 @@ function route() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   setNav(h);
+  countView();
   // "Back to top" only on pages long enough to need it
   const tt = $("#toTop"); if (tt) tt.hidden = !pages[h] || document.documentElement.scrollHeight < innerHeight * 1.8;
   side.removeAttribute("data-open"); mb.setAttribute("aria-expanded", "false");
@@ -295,6 +344,10 @@ function route() {
 const side = $("#side"), mb = $("#mb");
 mb.addEventListener("click", () => { const o = side.hasAttribute("data-open"); if (o) side.removeAttribute("data-open"); else side.setAttribute("data-open", ""); mb.setAttribute("aria-expanded", String(!o)); });
 document.addEventListener("click", (e) => {
+  const af = e.target.closest("[data-allfold]");
+  if (af) { const open = af.getAttribute("aria-pressed") !== "true"; document.querySelectorAll("#page details.fold").forEach((d) => (d.open = open));
+    af.setAttribute("aria-pressed", String(open)); af.textContent = open ? "Back to the short version" : "Open every section";
+    af.previousElementSibling.textContent = open ? "You are reading the full case study." : "You are reading the short version. Each section shows its opening."; return; }
   const tb = e.target.closest(".toc button");
   if (tb) { const s = document.getElementById(tb.dataset.sec); if (s) s.scrollIntoView({ behavior: "smooth" }); return; }
   if (e.target.closest("#toTop")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
