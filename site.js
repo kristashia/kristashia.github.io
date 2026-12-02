@@ -68,18 +68,17 @@ const readLabel = (c) => (c.short ? "See the project" : "Read case study");
 const pageKind = (c) => (c.short ? "project page" : "case study");
 const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${soon(c)}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
-const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p class="acts"><a class="tl" href="#${x.id}">Enter password</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div><p class="acts"><a class="tl" href="#design">View the graphic design page</a></p>`;
-  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id), nd = D.nda.cat === id ? [D.nda] : [];
+  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id);
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
-  return grid + (ds.length || nd.length ? `<div class="docs">${nd.map(ndaCard).join("")}${ds.map(docCard).join("")}</div>` : "");
+  return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
 }
 const INDEX = () => {
   const row = (c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now];
   const before = D.cases.filter((c) => c.cat === "product" || c.cat === "fullstack"), after = D.cases.filter((c) => c.cat !== "product" && c.cat !== "fullstack");
-  return [...before.map(row), [D.nda.id, D.nda.n, D.nda.what, D.nda.role, D.nda.now], ...after.map(row)];
+  return [...before.map(row), ...after.map(row)];
 };
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
@@ -115,25 +114,6 @@ function docPage(d) {
     <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p></header>
     ${sections(d.secs)}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
-}
-// The NDA project is encrypted in data.js (PBKDF2 + AES-GCM). Only the right password can decrypt it in the browser.
-function ndaPage() {
-  return `<article class="page case nda"><header class="chead t-nda">${back(D.nda.cat)}
-    <h1 tabindex="-1">${esc(D.nda.n)}</h1><p class="lead" id="ndaLead">This project is under NDA. Enter the password to view it.</p>
-    <form class="cform lockf" id="lockf" novalidate><label>Password<input name="pw" type="password" autocomplete="off" required></label>
-    <div><button class="btn" type="submit">View project</button></div><p class="note" role="status"></p></form></header>
-    <div id="ndaBody"></div></article>`;
-}
-async function unlockNda(pw) {
-  const L = D.nda.lock;
-  if (!L || !pw || !(window.crypto && crypto.subtle)) return null;
-  const b64 = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
-  try {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(L.salt), iterations: L.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-    const out = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(L.iv) }, key, b64(L.data));
-    return JSON.parse(new TextDecoder().decode(out));
-  } catch (x) { return null; }
 }
 function resumePage() {
   const R = D.resume;
@@ -220,17 +200,17 @@ renderHome();
 
 /* ---------- routing ---------- */
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
-const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage, nda: ndaPage };
+const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage };
 D.cats.forEach(([id]) => (pages[id] = projectsPage));
 pages.design = designPage;
 D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
 D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
-const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "NDA", design: "Graphic design" };
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", design: "Graphic design" };
 const isCat = (h) => h in CAT && h !== "design"; // #design is its own page; other category names open Projects
 const view = (h) => (isCat(h) ? "projects" : h);
 const section = (h) => {
   if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
-  const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h) || (h === D.nda.id ? D.nda : null);
+  const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
   return x ? "projects" : "";
 };
 
@@ -274,7 +254,7 @@ function setNav(h) {
   });
 }
 // Pages that became sections of another page. Old links still land in the right place.
-const ALIAS = { "ai-lab": ["along", "s-testing-the-ai-features"] };
+const ALIAS = { "ai-lab": ["along", "s-testing-the-ai-features"], nda: ["projects", null] };
 function route() {
   let h = decodeURIComponent(location.hash.slice(1)), anchor = null;
   if (ALIAS[h]) { [h, anchor] = ALIAS[h]; history.replaceState(null, "", "#" + h); }
@@ -351,21 +331,6 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest(".again");
   if (!a) return;
   const s = a.closest(".sent"); s.hidden = true; const f = s.previousElementSibling; f.hidden = false; f.elements.name.focus();
-});
-document.addEventListener("submit", async (e) => {
-  const f = e.target;
-  if (f.id !== "lockf") return;
-  e.preventDefault();
-  const note = f.querySelector(".note"), btn = f.querySelector("button");
-  btn.disabled = true; note.textContent = "";
-  const c = await unlockNda(f.elements.pw.value);
-  btn.disabled = false;
-  if (!c) { note.textContent = "That password is not right."; f.elements.pw.select(); return; }
-  f.hidden = true;
-  if (c.one) $("#ndaLead").textContent = c.one;
-  const body = $("#ndaBody");
-  body.innerHTML = (c.facts ? `<dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") + (c.secs ? sections(c.secs) : "");
-  hydrate(body); wireVideos(body); reveal(body); wireToc(body);
 });
 /* label table cells for the stacked phone layout */
 new MutationObserver(() => {
