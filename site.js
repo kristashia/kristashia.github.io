@@ -105,11 +105,9 @@ function casePage(c) {
 // Graphic design has its own page in the same layout as a case study: one section per piece.
 function designPage() {
   const DI = D.design.items;
-  const facts = [["My role", "Graphic designer"], ["What I made", "Logos, brand identities and social graphics"], ["For", "Friends, small businesses and a university program"], ["Pieces", String(DI.length)]];
   const secs = DI.map((x, i) => [x.n, `<p class="dk">${esc(x.k)}</p><div class="dshots${x.p.length > 1 ? " two" : ""}">${x.p.map((f, j) => `<button class="dshot" type="button" data-di="${i}" data-pg="${j}" aria-label="${esc(x.n)}${x.p.length > 1 ? `, page ${j + 1}` : ""}: open larger"><img src="shots/design/${f}.webp" alt="${esc(x.n)}, ${esc(x.k)}" width="${x.wh[0]}" height="${x.wh[1]}" loading="lazy" decoding="async"></button>`).join("")}</div>`]);
   return `<article class="page case"><header class="chead t-design">${back("projects")}
     <h1 tabindex="-1">Graphic design</h1><p class="lead">${esc(D.design.intro)}</p></header>
-    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     ${sections(secs)}</article>`;
 }
 function docPage(d) {
