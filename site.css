@@ -373,3 +373,12 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 @media print{@page{size:letter;margin:.55in .6in}.side,footer,.skip,.noprint{display:none!important}.wrap{display:block}.page{padding:0;max-width:none}body{font-size:10pt;line-height:1.45;background:#fff}
  .rs h1{font-size:22pt}.rs .sec{margin-top:12pt}.rs .sec>h2{break-after:avoid;font-size:12.5pt;margin-bottom:3pt;padding-bottom:3pt;border-bottom:1.5px solid var(--ink)}.rs .job{padding:5pt 0;border-top:0;break-inside:avoid}.rs .job:first-of-type{break-before:avoid}.rs .job h3{font-size:10.5pt}.rs .job ul{margin:2pt 0 0}.rs .sec li{margin:2pt 0}.rs .org{margin:0 0 2pt}.rs .sec p{margin:0 0 4pt;max-width:none}.rs .sec li{max-width:none}}
+
+/* graphic design page */
+.dk{margin:0;color:var(--body)}
+.dshots{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px);margin-top:18px;max-width:720px}
+.dshots.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.dshot{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in}
+.dshot img{display:block;width:100%;height:auto;background:var(--pn,#eee)}
+.dshot:hover img{opacity:.9}.dshot:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:560px){.dshots.two{grid-template-columns:minmax(0,1fr)}}

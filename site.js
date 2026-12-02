@@ -67,7 +67,7 @@ const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.o
 const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p class="acts"><a class="tl" href="#${x.id}">Enter password</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
-  if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
+  if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div><p class="acts"><a class="tl" href="#design">View the graphic design page</a></p>`;
   const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id), nd = D.nda.cat === id ? [D.nda] : [];
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
   return grid + (ds.length || nd.length ? `<div class="docs">${nd.map(ndaCard).join("")}${ds.map(docCard).join("")}</div>` : "");
@@ -97,6 +97,16 @@ function casePage(c) {
     ${glance}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     ${sections(c.secs)}</article>`;
+}
+// Graphic design has its own page in the same layout as a case study: one section per piece.
+function designPage() {
+  const DI = D.design.items;
+  const facts = [["My role", "Graphic designer"], ["What I made", "Logos, brand identities and social graphics"], ["For", "Friends, small businesses and a university program"], ["Pieces", String(DI.length)]];
+  const secs = DI.map((x, i) => [x.n, `<p class="dk">${esc(x.k)}</p><div class="dshots${x.p.length > 1 ? " two" : ""}">${x.p.map((f, j) => `<button class="dshot" type="button" data-di="${i}" data-pg="${j}" aria-label="${esc(x.n)}${x.p.length > 1 ? `, page ${j + 1}` : ""}: open larger"><img src="shots/design/${f}.webp" alt="${esc(x.n)}, ${esc(x.k)}" width="${x.wh[0]}" height="${x.wh[1]}" loading="lazy" decoding="async"></button>`).join("")}</div>`]);
+  return `<article class="page case"><header class="chead t-design">${back("projects")}
+    <h1 tabindex="-1">Graphic design</h1><p class="lead">${esc(D.design.intro)}</p></header>
+    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${sections(secs)}</article>`;
 }
 function docPage(d) {
   return `<article class="page case"><header class="chead ${THEME[d.id] || ""}">${back(d.cat)}
@@ -210,10 +220,12 @@ renderHome();
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
 const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage, nda: ndaPage };
 D.cats.forEach(([id]) => (pages[id] = projectsPage));
+pages.design = designPage;
 D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
 D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
-const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "NDA" };
-const view = (h) => (h in CAT ? "projects" : h);
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "NDA", design: "Graphic design" };
+const isCat = (h) => h in CAT && h !== "design"; // #design is its own page; other category names open Projects
+const view = (h) => (isCat(h) ? "projects" : h);
 const section = (h) => {
   if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
   const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h) || (h === D.nda.id ? D.nda : null);
@@ -274,7 +286,7 @@ function route() {
       document.title = (x ? x.n : TITLES[v]) + " – Kristashia Murray";
       hydrate(page); wireVideos(page); reveal(page); wireToc(page);
     }
-    const target = h in CAT ? document.getElementById("cat-" + h) : null;
+    const target = isCat(h) ? document.getElementById("cat-" + h) : null;
     if (target) target.scrollIntoView({ behavior: same ? "smooth" : "instant" }); else window.scrollTo({ top: 0, behavior: same ? "smooth" : "instant" });
     if (!same) { const t = page.querySelector("h1"); if (t) t.focus({ preventScroll: true }); }
   } else {
@@ -369,7 +381,7 @@ const show = () => {
 const step = (d) => { const n = DS.items[cur].p.length; pg = (pg + d + n) % n; show(); };
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-di]");
-  if (t) { opener = t; cur = +t.dataset.di; pg = 0; show(); if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); return; }
+  if (t) { opener = t; cur = +t.dataset.di; pg = +(t.dataset.pg || 0); show(); if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); return; }
   if (!lb.open) return;
   if (e.target.closest("#lbClose") || e.target === lb) lb.close();
   else if (e.target.closest("#lbPrev")) step(-1);
