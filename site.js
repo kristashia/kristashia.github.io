@@ -67,12 +67,7 @@ function catBody(id) {
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
   return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
 }
-const INDEX = () => [
-  ...D.cases.map((c) => [c.id, c.n, HOME[c.id].what, CAT[c.cat], HOME[c.id].meta[2]]),
-  ["doc-along-mvp", "Along MVP roadmap", "Delivery roadmap and risk register", CAT.product, "Proposal"],
-  ["doc-tripmate-collab", "TripMate shared editing", "Requirements for a planned feature", CAT.product, "Proposal"],
-  ["design", "Graphic design", "Logos and print pieces", CAT.design, `${D.design.items.length} pieces`],
-];
+const INDEX = () => D.cases.map((c) => [c.id, c.n, HOME[c.id].what, CAT[c.cat], HOME[c.id].meta[2]]);
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
     <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Category</th><th scope="col">Status</th></tr></thead>
