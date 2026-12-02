@@ -265,6 +265,7 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .cform label,.cform legend{display:grid;gap:8px;font-weight:600;font-size:.98rem}
 .cform input,.cform textarea,.cform select{font:400 17px var(--sans);padding:13px 15px;border:1px solid #D3C9BA;border-radius:4px;background:#fff;color:var(--ink);min-height:50px}
 .cform textarea{min-height:180px;resize:vertical}
+.cform select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%2312151C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.25l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 18px center/14px 14px}
 .cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
 .cform .note{color:var(--mut);font-size:.96rem;margin:0}.cform .note a{color:var(--blue);font-weight:600}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
