@@ -60,14 +60,15 @@ function aboutPage() {
 
 const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">Read case study</a>${c.live ? liveLink(c.live, "tl") : ""}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
+const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p>${esc(x.what)}, across 8 Latin American and Canadian markets.</p><p class="acts"><a class="tl" href="#${x.id}">Read case study</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
-  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id);
+  const cs = D.cases.filter((c) => c.cat === id), ds = D.docs.filter((d) => d.cat === id), nd = D.nda.cat === id ? [D.nda] : [];
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
-  return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
+  return grid + (ds.length || nd.length ? `<div class="docs">${nd.map(ndaCard).join("")}${ds.map(docCard).join("")}</div>` : "");
 }
-const INDEX = () => D.cases.map((c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now]);
+const INDEX = () => [...D.cases.map((c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now]), [D.nda.id, D.nda.n, D.nda.what, D.nda.role, D.nda.now]];
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
     <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">My role</th><th scope="col">Where it is now</th></tr></thead>
@@ -94,6 +95,13 @@ function docPage(d) {
     <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p></header>
     ${sections(d.secs)}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
+}
+function ndaPage() {
+  const x = D.nda;
+  return `<article class="page case"><header class="chead t-nda">${back(x.cat)}
+    <h1 tabindex="-1">${esc(x.n)}</h1><p class="lead">${esc(x.one)}</p></header>
+    <dl class="facts">${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${sections(x.secs)}</article>`;
 }
 function resumePage() {
   const R = D.resume;
@@ -180,15 +188,15 @@ renderHome();
 
 /* ---------- routing ---------- */
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
-const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage };
+const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage, nda: ndaPage };
 D.cats.forEach(([id]) => (pages[id] = projectsPage));
 D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
 D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
-const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services" };
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "Client project under NDA" };
 const view = (h) => (h in CAT ? "projects" : h);
 const section = (h) => {
   if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
-  const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
+  const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h) || (h === D.nda.id ? D.nda : null);
   return x ? "projects" : "";
 };
 

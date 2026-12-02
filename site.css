@@ -47,6 +47,7 @@ img,video{display:block;max-width:100%}
 .t-trip{--pc:#F4ECDF;--pt:#3E2A17;--pb:#5A4430;--pa:#B9502F;--pn:#E6CFAF}
 .t-tw{--pc:#0F5257;--pt:#EAF4F1;--pb:#CFE6E0;--pa:#9FE0C9;--pn:#2E7A78}
 .t-lab{--pc:#E3EEF8;--pt:#0B2A43;--pb:#2A4560;--pa:#1F5A94;--pn:#BBD3EA}
+.t-nda{--pc:#E6E8EC;--pt:#1B2230;--pb:#3A4252;--pa:#1F5A94;--pn:#C9CED8}
 .t-design{--pc:var(--bg);--pt:var(--ink);--pb:var(--body);--pa:var(--blue);--pn:#E3D9C8}
 .t-tw .btn{background:#9FE0C9;border-color:#9FE0C9;color:#0B2A43}.t-tw .btn:hover{background:#B8EAD8;border-color:#B8EAD8}
 .t-tw .btn.o{background:transparent;color:#EAF4F1;border-color:rgba(234,244,241,.65)}.t-tw .btn.o:hover{background:rgba(255,255,255,.08)}
