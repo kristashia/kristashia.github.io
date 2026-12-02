@@ -102,6 +102,7 @@ function resumePage() {
     <div class="noprint"><a class="btn o" href="${PDF}" target="_blank" rel="noopener" download>Download PDF</a></div></div>
     <section class="sec"><h2>Experience</h2>${R.xp.map(([t, o, loc, d, b]) => `<div class="job"><div class="jh"><h3>${esc(t)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(o)}, ${esc(loc)}</p><ul>${b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</section>
     <section class="sec"><h2>Projects</h2>${R.proj.map(([n, k, d, t]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(k)}</p><p>${esc(t)}</p></div>`).join("")}</section>
+    <section class="sec"><h2>Awards</h2>${R.awards.map(([t, o, w, d]) => `<div class="job"><div class="jh"><h3>${esc(t)}</h3><span class="dt">${esc(d)}</span></div><p class="org">${esc(o)}</p><p>${esc(w)}</p></div>`).join("")}</section>
     <section class="sec"><h2>Skills</h2>${R.skills.map(([k, v]) => `<div class="job"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join("")}</section>
     <section class="sec"><h2>Education</h2><div class="job"><div class="jh"><h3>${esc(R.edu[0])}</h3><span class="dt">${esc(R.edu[1])}</span></div><p class="org">${esc(R.edu[2])}</p><p>${esc(R.edu[3])}</p></div></section>
     <section class="sec"><h2>Certification</h2>${R.certs.map(([n, d]) => `<div class="job"><div class="jh"><h3>${esc(n)}</h3><span class="dt">${esc(d)}</span></div></div>`).join("")}</section></article>`;
