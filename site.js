@@ -6,7 +6,7 @@ const FORM = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLScNsXYGZmJvkIlGITt8xinxs74t4k1vPffB7t_2OFwxa2Uhxg/formResponse",
   fields: { name: "entry.499329936", email: "entry.487332401", org: "entry.1518878511", topic: "entry.563377145", msg: "entry.2132367441" },
 };
-// The résumé PDF sits next to the page on kristashia.com; anywhere else, link to it there.
+// The resume PDF sits next to the page on kristashia.com; anywhere else, link to it there.
 const OWN_DOMAIN = /(^|\.)kristashia\.(com|github\.io)$/.test(location.hostname);
 const PDF = (OWN_DOMAIN ? "" : "https://kristashia.com/") + "Kristashia_Murray_Resume.pdf";
 
