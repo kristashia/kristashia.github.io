@@ -44,7 +44,7 @@ const CAT = Object.fromEntries(D.cats);
 const back = (cat) => `<a class="back" href="#${cat}"><span aria-hidden="true">←</span> All projects</a>`;
 const pad = (n) => String(n).padStart(2, "0");
 // Each project has its own color, used on the home page, the project index and its case study.
-const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ai-lab": "t-lab", "ar-circuit-builder": "t-circuit", "fishing-voyage": "t-fish", "newtons-playground": "t-newton", "interview-prep": "t-prep", design: "t-design", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
+const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ar-circuit-builder": "t-circuit", "fishing-voyage": "t-fish", "newtons-playground": "t-newton", "interview-prep": "t-prep", design: "t-design", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
 const HOME = {
   along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", about: "Product lead since October 2026. The clickable prototype is finished, and the first release is being planned.", role: "Product lead", now: "Clickable prototype finished", what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
   tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", about: "Designed and built on my own. Version 1 came out in 2025, and version 2 is live today.", role: "Designed and built it", now: "Live app", what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
@@ -53,7 +53,6 @@ const HOME = {
   "newtons-playground": { short: "Newton’s Playground", txt: "A cartoon 3D game that teaches kids Newton’s three laws of motion. Push sled buddies across ice, race rocket cars and launch balloon rockets, with quizzes, stars and badges along the way.", about: "Built in Unity with C# for phones, computers and Cardboard viewers. In progress.", role: "Design and development", now: "In progress", what: "3D game that teaches Newton’s laws of motion" },
   "fishing-voyage": { short: "VR Fishing Voyage", txt: "A sailing and fishing game you can play in virtual reality with a Cardboard viewer. Sail to glowing fishing spots, catch fish and learn real facts about each of ten species.", about: "Built in Unity with C# for computers, phones and Cardboard viewers. In progress.", role: "Design and development", now: "In progress, demo coming soon", what: "Sailing and fishing game with real fish facts" },
   "interview-prep": { short: "Interview Prep", txt: "Interview advice is generic, and most AI tools write the answers for you. This app researches the real interview and lets you practice out loud, with tips instead of scripts.", about: "Defined, designed and built on my own. A working app anyone can try.", role: "Designed and built it", now: "Working app you can try", what: "Interview research and practice" },
-  "ai-lab": { short: "AI Lab", txt: "A wrong answer in a safety product does real harm. Three AI features for Along, each with its rules built into the code and checked against example cases before anyone relies on them.", about: "Product and AI quality lead since October 2026. The lab is ready to try.", role: "Product and AI quality lead", now: "Working prototype you can try", what: "Three AI features, tested before release" },
 };
 
 function aboutPage() {
@@ -276,8 +275,11 @@ function setNav(h) {
     if (a.getAttribute("href").slice(1) === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
+// Pages that became sections of another page. Old links still land in the right place.
+const ALIAS = { "ai-lab": ["along", "s-testing-the-ai-features"] };
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1)), anchor = null;
+  if (ALIAS[h]) { [h, anchor] = ALIAS[h]; history.replaceState(null, "", "#" + h); }
   const home = $("#home"), page = $("#page");
   document.body.dataset.v = pages[h] ? "page" : "home";
   document.body.dataset.r = pages[h] ? view(h) : "home";
@@ -291,7 +293,7 @@ function route() {
       document.title = (x ? x.n : TITLES[v]) + " – Kristashia Murray";
       hydrate(page); wireVideos(page); reveal(page); wireToc(page);
     }
-    const target = isCat(h) ? document.getElementById("cat-" + h) : null;
+    const target = isCat(h) ? document.getElementById("cat-" + h) : anchor ? document.getElementById(anchor) : null;
     if (target) target.scrollIntoView({ behavior: same ? "smooth" : "instant" }); else window.scrollTo({ top: 0, behavior: same ? "smooth" : "instant" });
     if (!same) { const t = page.querySelector("h1"); if (t) t.focus({ preventScroll: true }); }
   } else {
