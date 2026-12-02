@@ -46,10 +46,10 @@ const pad = (n) => String(n).padStart(2, "0");
 // Each project has its own color, used on the home page, the project index and its case study.
 const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ai-lab": "t-lab", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
 const HOME = {
-  along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", meta: ["Product lead", "October 2026 – Present", "Prototype complete"], what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
-  tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", meta: ["Solo build", "2025 – 2026", "Version 2 is live"], what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
-  tradewind: { short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", meta: ["Solo build", "August 2025 – Present", "Working prototype"], what: "HR and payroll for Caribbean employers" },
-  "ai-lab": { short: "AI Lab", txt: "A wrong answer in a safety product does real harm. Three AI features for Along, each with its rules built into the code and checked against example cases before anyone relies on them.", meta: ["Product and AI quality lead", "October 2026 – Present", "Working prototype"], what: "Three AI features, tested before release" },
+  along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", about: "Product lead since October 2026. The clickable prototype is finished, and the first release is being planned.", role: "Product lead", now: "Clickable prototype finished", what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
+  tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", about: "Designed and built on my own. Version 1 came out in 2025, and version 2 is live today.", role: "Designed and built it", now: "Live app", what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
+  tradewind: { short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", about: "Designed and built on my own since August 2025. The prototype is ready to try.", role: "Designed and built it", now: "Working prototype you can try", what: "HR and payroll for Caribbean employers" },
+  "ai-lab": { short: "AI Lab", txt: "A wrong answer in a safety product does real harm. Three AI features for Along, each with its rules built into the code and checked against example cases before anyone relies on them.", about: "Product and AI quality lead since October 2026. The lab is ready to try.", role: "Product and AI quality lead", now: "Working prototype you can try", what: "Three AI features, tested before release" },
 };
 
 function aboutPage() {
@@ -58,7 +58,7 @@ function aboutPage() {
     <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t) => `<span class="ti">${esc(t)}</span>`).join(' <span class="dot" aria-hidden="true">·</span> ')}</p></div>`).join("")}</section></article>`;
 }
 
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">View case study</a>${c.live ? liveLink(c.live, "tl") : ""}</p></article>`;
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">Read case study</a>${c.live ? liveLink(c.live, "tl") : ""}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
@@ -67,10 +67,10 @@ function catBody(id) {
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
   return grid + (ds.length ? `<div class="docs">${ds.map(docCard).join("")}</div>` : "");
 }
-const INDEX = () => D.cases.map((c) => [c.id, c.n, HOME[c.id].what, CAT[c.cat], HOME[c.id].meta[2]]);
+const INDEX = () => D.cases.map((c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now]);
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
-    <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Category</th><th scope="col">Status</th></tr></thead>
+    <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">My role</th><th scope="col">Where it is now</th></tr></thead>
     <tbody>${INDEX().map(([id, n, w, k, st], i) => `<tr><td class="ino">${pad(i + 1)}</td><td class="inm"><a href="#${id}">${esc(n)}</a></td><td>${esc(w)}</td><td>${esc(k)}</td><td>${esc(st)}</td></tr>`).join("")}</tbody></table></div>
     ${D.cats.map(([id, n]) => `<section class="cat" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
 }
@@ -164,9 +164,9 @@ function renderHome() {
     : `<div class="wideshot">${browser(c.hero.app, c.hero.ids[0])}</div>`;
   const chapter = (c, i) => {
     const h = HOME[c.id];
-    const links = [`<a href="#${c.id}">Read the ${esc(h.short)} story</a>`, c.live ? liveLink(c.live, "") : "", h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : ""].join("");
+    const links = [`<a href="#${c.id}">Read case study</a>`, c.live ? liveLink(c.live, "") : "", h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : ""].join("");
     return `<section class="ch ${THEME[c.id]}" id="ch-${c.id}"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(i + 1)}</span><h2><a href="#${c.id}">${esc(c.n)}</a></h2></div>
-      <div class="chb"><p>${esc(h.txt)}</p><p class="meta">${h.meta.map((m) => `<span>${esc(m)}</span>`).join("")}</p><p class="lk">${links}</p></div></div>${media(c)}</section>`;
+      <div class="chb"><p>${esc(h.txt)}</p><p class="meta">${esc(h.about)}</p><p class="lk">${links}</p></div></div>${media(c)}</section>`;
   };
   const design = `<section class="ch t-design" id="ch-design"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(D.cases.length + 1)}</span><h2><a href="#design">Graphic design</a></h2></div>
     <div class="chb"><p>${esc(D.design.intro)}</p></div></div><div class="gal">${D.design.items.map(tile).join("")}</div></section>`;
