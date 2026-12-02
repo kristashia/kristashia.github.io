@@ -44,23 +44,27 @@ const CAT = Object.fromEntries(D.cats);
 const back = (cat) => `<a class="back" href="#${cat}"><span aria-hidden="true">←</span> All projects</a>`;
 const pad = (n) => String(n).padStart(2, "0");
 // Each project has its own color, used on the home page, the project index and its case study.
-const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ai-lab": "t-lab", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
+const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ai-lab": "t-lab", "ar-circuit-builder": "t-circuit", "fishing-voyage": "t-fish", design: "t-design", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
 const HOME = {
   along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", about: "Product lead since October 2026. The clickable prototype is finished, and the first release is being planned.", role: "Product lead", now: "Clickable prototype finished", what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
   tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", about: "Designed and built on my own. Version 1 came out in 2025, and version 2 is live today.", role: "Designed and built it", now: "Live app", what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
   tradewind: { short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", about: "Designed and built on my own since August 2025. The prototype is ready to try.", role: "Designed and built it", now: "Working prototype you can try", what: "HR and payroll for Caribbean employers" },
+  "ar-circuit-builder": { short: "AR Circuit Builder", txt: "An augmented reality learning game. Build working electrical circuits on a real table and watch the physics happen, from glowing bulbs to burnt-out LEDs.", about: "Built in Unity with C# for Android phones and iPhones. In progress.", role: "Design and development", now: "In progress, demo coming soon", what: "Augmented reality game for learning circuits" },
+  "fishing-voyage": { short: "Fishing Voyage", txt: "A sailing and fishing game. Sail to glowing fishing spots, catch fish and learn real facts about each of ten species.", about: "Built in Unity with C# for computers, phones and Cardboard viewers. In progress.", role: "Design and development", now: "In progress, demo coming soon", what: "Sailing and fishing game with real fish facts" },
   "ai-lab": { short: "AI Lab", txt: "A wrong answer in a safety product does real harm. Three AI features for Along, each with its rules built into the code and checked against example cases before anyone relies on them.", about: "Product and AI quality lead since October 2026. The lab is ready to try.", role: "Product and AI quality lead", now: "Working prototype you can try", what: "Three AI features, tested before release" },
 };
 
 function aboutPage() {
   return `<article class="page about"><h1 tabindex="-1">About <em>me</em></h1>
     <div class="ab"><div class="prose">${D.about.map((x) => `<p>${x}</p>`).join("")}</div></div>
-    <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t) => `<span class="ti">${esc(t)}</span>`).join(' <span class="dot" aria-hidden="true">·</span> ')}</p></div>`).join("")}</section></article>`;
+    <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t, i) => `<span class="ti">${esc(t)}${i < v.length - 1 ? '<span class="dot" aria-hidden="true">·</span>' : ""}</span>`).join(" ")}</p></div>`).join("")}</section></article>`;
 }
 
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""} rv"><a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a><h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">Read case study</a>${c.live ? liveLink(c.live, "tl") : ""}</p></article>`;
+const codeLink = (c, cls) => (c.code && !(c.live && c.live[1] === c.code) ? `<a class="${cls}" href="${c.code}" target="_blank" rel="noopener">View the code on GitHub</a>` : "");
+const soon = (c) => (c.soon ? '<span class="soon">Demo coming soon</span>' : "");
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} case study">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">Read case study</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${soon(c)}</p></article>`;
 const docCard = (d) => `<article class="doc rv"><h3>${esc(d.n)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
-const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p>${esc(x.one)}</p><p class="acts"><a class="tl" href="#${x.id}">Read case study</a></p></article>`;
+const ndaCard = (x) => `<article class="doc rv"><h3>${esc(x.n)}</h3><p class="acts"><a class="tl" href="#${x.id}">Enter password</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div>`;
@@ -70,14 +74,14 @@ function catBody(id) {
 }
 const INDEX = () => {
   const row = (c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now];
-  const lab = D.cases.filter((c) => c.id === "ai-lab"), rest = D.cases.filter((c) => c.id !== "ai-lab");
-  return [...rest.map(row), [D.nda.id, D.nda.n, D.nda.what, D.nda.role, D.nda.now], ...lab.map(row)];
+  const before = D.cases.filter((c) => c.cat === "product" || c.cat === "fullstack"), after = D.cases.filter((c) => c.cat !== "product" && c.cat !== "fullstack");
+  return [...before.map(row), [D.nda.id, D.nda.n, D.nda.what, D.nda.role, D.nda.now], ...after.map(row)];
 };
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
     <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">My role</th><th scope="col">Where it is now</th></tr></thead>
     <tbody>${INDEX().map(([id, n, w, k, st], i) => `<tr><td class="ino">${pad(i + 1)}</td><td class="inm"><a href="#${id}">${esc(n)}</a></td><td>${esc(w)}</td><td>${esc(k)}</td><td>${esc(st)}</td></tr>`).join("")}</tbody></table></div>
-    ${D.cats.map(([id, n]) => `<section class="cat" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
+    ${D.cats.map(([id, n]) => `<section class="cat c-${id}" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
 }
 
 const slug = (h) => "s-" + h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -88,8 +92,8 @@ function casePage(c) {
   const glance = c.glance ? `<div class="glance">${c.glance.map(([h, t]) => `<div><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}</div>` : "";
   return `<article class="page case"><header class="chead ${THEME[c.id] || ""}">${back(c.cat)}
     <h1 tabindex="-1">${esc(c.n)}</h1><p class="lead">${esc(c.one)}</p>
-    ${cta ? `<div class="btns top">${cta}</div>` : ""}
-    <div class="hero-m">${heroMedia(c.hero)}</div></header>
+    ${cta || c.soon ? `<div class="btns top">${cta}${soon(c)}</div>` : ""}
+    ${c.hero ? `<div class="hero-m">${heroMedia(c.hero)}</div>` : ""}</header>
     ${glance}
     <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     ${sections(c.secs)}</article>`;
@@ -100,12 +104,24 @@ function docPage(d) {
     ${sections(d.secs)}
     <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
 }
+// The NDA project is encrypted in data.js (PBKDF2 + AES-GCM). Only the right password can decrypt it in the browser.
 function ndaPage() {
-  const x = D.nda;
-  return `<article class="page case"><header class="chead t-nda">${back(x.cat)}
-    <h1 tabindex="-1">${esc(x.n)}</h1><p class="lead">${esc(x.one)}</p></header>
-    <dl class="facts">${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    ${sections(x.secs)}</article>`;
+  return `<article class="page case nda"><header class="chead t-nda">${back(D.nda.cat)}
+    <h1 tabindex="-1">${esc(D.nda.n)}</h1><p class="lead" id="ndaLead">This project is under NDA. Enter the password to view it.</p>
+    <form class="cform lockf" id="lockf" novalidate><label>Password<input name="pw" type="password" autocomplete="off" required></label>
+    <div><button class="btn" type="submit">View project</button></div><p class="note" role="status"></p></form></header>
+    <div id="ndaBody"></div></article>`;
+}
+async function unlockNda(pw) {
+  const L = D.nda.lock;
+  if (!L || !pw || !(window.crypto && crypto.subtle)) return null;
+  const b64 = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+  try {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(L.salt), iterations: L.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const out = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(L.iv) }, key, b64(L.data));
+    return JSON.parse(new TextDecoder().decode(out));
+  } catch (x) { return null; }
 }
 function resumePage() {
   const R = D.resume;
@@ -172,12 +188,12 @@ function servicesPage() {
 /* ---------- home ---------- */
 function renderHome() {
   $("#intro").textContent = P.intro;
-  const media = (c) => c.hero.kind === "phones"
+  const media = (c) => !c.hero ? "" : c.hero.kind === "phones"
     ? `<div class="fan">${c.hero.ids.map((id) => phone(c.hero.app, id)).join("")}</div>`
     : `<div class="wideshot">${browser(c.hero.app, c.hero.ids[0])}</div>`;
   const chapter = (c, i) => {
     const h = HOME[c.id];
-    const links = [`<a href="#${c.id}">Read case study</a>`, c.live ? liveLink(c.live, "") : "", h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : ""].join("");
+    const links = [`<a href="#${c.id}">Read case study</a>`, c.live ? liveLink(c.live, "") : "", codeLink(c, ""), h.doc ? `<a href="#${h.doc[0]}">${esc(h.doc[1])}</a>` : "", soon(c)].join("");
     return `<section class="ch ${THEME[c.id]}" id="ch-${c.id}"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(i + 1)}</span><h2><a href="#${c.id}">${esc(c.n)}</a></h2></div>
       <div class="chb"><p>${esc(h.txt)}</p><p class="meta">${esc(h.about)}</p><p class="lk">${links}</p></div></div>${media(c)}</section>`;
   };
@@ -185,7 +201,7 @@ function renderHome() {
     <div class="chb"><p>${esc(D.design.intro)}</p></div></div><div class="gal">${D.design.items.map(tile).join("")}</div></section>`;
   $("#chapters").innerHTML = D.cases.map(chapter).join("") + design;
   $("#process").innerHTML = `<h2>How I <em>work</em></h2><ol class="steps">${D.process.map(([t, d], i) => `<li><span class="no">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`;
-  $("#idx").innerHTML = [...D.cases.map((c) => [c.id, c.n]), ["design", "Graphic design"]].map(([id, n], i) => `<li><a href="#${id}"><span>${pad(i + 1)}</span>${esc(n)}</a></li>`).join("");
+  $("#idx").innerHTML = [...D.cases.map((c) => [c.id, c.n]), ["design", "Graphic design"]].map(([id, n], i) => `<li class="${THEME[id]}"><a href="#${id}"><span>${pad(i + 1)}</span>${esc(n)}</a></li>`).join("");
   hydrate($("#home"));
 }
 renderHome();
@@ -196,7 +212,7 @@ const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, co
 D.cats.forEach(([id]) => (pages[id] = projectsPage));
 D.cases.forEach((c) => (pages[c.id] = () => casePage(c)));
 D.docs.forEach((d) => (pages[d.id] = () => docPage(d)));
-const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "Listed Caribbean" };
+const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact: "Contact", services: "Services", nda: "NDA" };
 const view = (h) => (h in CAT ? "projects" : h);
 const section = (h) => {
   if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
@@ -318,6 +334,21 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest(".again");
   if (!a) return;
   const s = a.closest(".sent"); s.hidden = true; const f = s.previousElementSibling; f.hidden = false; f.elements.name.focus();
+});
+document.addEventListener("submit", async (e) => {
+  const f = e.target;
+  if (f.id !== "lockf") return;
+  e.preventDefault();
+  const note = f.querySelector(".note"), btn = f.querySelector("button");
+  btn.disabled = true; note.textContent = "";
+  const c = await unlockNda(f.elements.pw.value);
+  btn.disabled = false;
+  if (!c) { note.textContent = "That password is not right."; f.elements.pw.select(); return; }
+  f.hidden = true;
+  if (c.one) $("#ndaLead").textContent = c.one;
+  const body = $("#ndaBody");
+  body.innerHTML = (c.facts ? `<dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "") + (c.secs ? sections(c.secs) : "");
+  hydrate(body); wireVideos(body); reveal(body); wireToc(body);
 });
 /* label table cells for the stacked phone layout */
 new MutationObserver(() => {
