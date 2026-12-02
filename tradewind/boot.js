@@ -4,3 +4,4 @@ st = load() || blank();
 (st.employees || []).forEach((e) => { if (e.nextPay && e.nextPay.from <= iso(today())) { e.salary = e.nextPay.salary; e.rate = e.nextPay.rate; delete e.nextPay; } });
 if (!st.onboarded) ui.onb = 0;
 render();
+if (typeof TWC !== "undefined") TWC.boot();
