@@ -425,3 +425,4 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .skim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:clamp(28px,3.5vw,40px) 0 0;padding:16px 20px;background:#fff;border:1px solid var(--line)}
 .skim p{margin:0;color:var(--body)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:.95rem}
+.bmedia .gal.g1{columns:1;max-width:440px;margin-inline:auto}
