@@ -55,9 +55,17 @@ const HOME = {
   "interview-prep": { when: "December 2026 – Present", short: "Interview Prep", txt: "Interview advice is generic, and most AI tools write the answers for you. This app researches the real interview and lets you practice out loud, with tips instead of scripts.", about: "Defined, designed and built on my own in December 2026. A working app anyone can try.", role: "Designed and built it", now: "Working app you can try", what: "Interview research and practice" },
 };
 
+// "Beyond work": a short personal section on the About page, from D.beyond.
+function beyondSection() {
+  const B = D.beyond;
+  if (!B) return "";
+  return `<section class="tools beyond"><h2>Beyond <em>work</em></h2><p class="bintro">${esc(B.intro)}</p>${B.items.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v}</p></div>`).join("")}</section>`;
+}
+
 function aboutPage() {
   return `<article class="page about"><h1 tabindex="-1">About <em>me</em></h1>
     <div class="ab"><div class="prose">${D.about.map((x) => `<p>${x}</p>`).join("")}</div></div>
+    ${beyondSection()}
     <section class="tools"><h2>Tools I use</h2>${D.tools.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v.map((t, i) => `<span class="ti">${esc(t)}${i < v.length - 1 ? '<span class="dot" aria-hidden="true">·</span>' : ""}</span>`).join(" ")}</p></div>`).join("")}</section></article>`;
 }
 

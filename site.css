@@ -444,3 +444,7 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .band.words h2{margin:0}
 .band.words .bt>p{margin-top:0;max-width:36em}
 @media (max-width:900px){.band.words{grid-template-columns:1fr;gap:20px}}
+
+.beyond .bintro{font-size:1.15rem;line-height:1.75;color:var(--body);max-width:36em;margin:0 0 8px}
+.beyond .trow p{max-width:40em}
+.beyond .trow a{color:var(--blue);font-weight:600}
