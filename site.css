@@ -440,3 +440,7 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .plan b{display:block;margin-top:2px;font-weight:600;color:var(--pa)}
 .plan p{margin:6px 0 0;color:var(--pb);font-size:.98rem;line-height:1.5}
 @media (max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
+.band.words{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.band.words h2{margin:0}
+.band.words .bt>p{margin-top:0;max-width:36em}
+@media (max-width:900px){.band.words{grid-template-columns:1fr;gap:20px}}
