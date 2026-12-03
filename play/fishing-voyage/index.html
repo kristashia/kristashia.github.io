@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Play VR Fishing Voyage – Kristashia Murray</title>
+<meta name="description" content="Sail to glowing fishing spots, catch fish and learn real facts about each of ten species.">
+<meta property="og:title" content="Play VR Fishing Voyage">
+<meta property="og:description" content="Sail to glowing fishing spots, catch fish and learn real facts about each of ten species.">
+<meta property="og:image" content="https://kristashia.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#0B2A43;--mint:#9FE0C9;--paper:#EEF4FA;--mut:#A9BDD0;--sans:"Inter Tight",system-ui,sans-serif;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--navy);color:var(--paper);font:400 15px/1.5 var(--sans);overflow:hidden}
+.bar{display:flex;align-items:center;gap:16px;min-height:54px;padding:8px 18px;border-bottom:1px solid rgba(238,244,250,.14)}
+.bar a,.bar button{color:var(--paper);font:500 .95rem var(--sans);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.back:hover{color:var(--mint)}
+.bar h1{flex:1;margin:0;text-align:center;font:400 1.25rem/1.2 var(--serif);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs{border:1.5px solid rgba(238,244,250,.6);background:none;border-radius:4px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.fs:hover{border-color:var(--mint);color:var(--mint)}
+.fs[hidden]{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+main{position:relative;flex:1;min-height:0;background:#000}
+canvas{display:block;width:100%;height:100%;outline:none}
+.load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:var(--navy);text-align:center}
+.load[hidden]{display:none}
+.load h2{margin:0;font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif);letter-spacing:-.02em}
+.load p{margin:0;max-width:34em;color:var(--mut)}
+.track{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(238,244,250,.16);overflow:hidden}
+.fill{width:0;height:100%;background:var(--mint);transition:width .2s}
+.load.err .track{display:none}
+.load.err p.msg{color:var(--paper)}
+.load .tip{font-size:.92rem}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);max-width:90%;padding:10px 16px;border-radius:4px;background:rgba(11,42,67,.92);color:var(--paper);font-size:.92rem}
+.toast[hidden]{display:none}
+.rotate{display:none;margin:0;padding:6px 12px;background:var(--mint);color:var(--navy);font:500 .88rem var(--sans);text-align:center}
+@media (orientation:portrait) and (max-width:700px){.rotate{display:block}}
+@media (max-width:600px){.bar{gap:10px;padding:6px 12px;min-height:48px}.bar h1{font-size:1.05rem}.back span{display:none}}
+@media (max-height:500px){.bar{min-height:40px;padding:4px 12px}.bar h1{font-size:1rem}.fs{padding:4px 10px}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="/#fishing-voyage" aria-label="Back to the VR Fishing Voyage project">&larr; <span>Back to the project</span></a>
+  <h1>VR Fishing Voyage</h1>
+  <button class="fs" type="button" hidden>Full screen</button>
+</header>
+<p class="rotate">Turn your phone sideways for the best view.</p>
+<main>
+  <canvas id="game" tabindex="-1" aria-label="VR Fishing Voyage game"></canvas>
+  <div class="load" role="status" aria-live="polite">
+    <h2>VR Fishing Voyage</h2>
+    <div class="track" aria-hidden="true"><div class="fill"></div></div>
+    <p class="msg">Loading the game</p>
+    <p class="tip">Use the keyboard and mouse on a computer, or the on-screen controls on a phone.</p>
+  </div>
+  <div class="toast" hidden></div>
+</main>
+<script>
+(function () {
+  var NAME = "VR Fishing Voyage", BUILD = "Build/FishingVoyage";
+  var canvas = document.getElementById("game"), load = document.querySelector(".load");
+  var fill = document.querySelector(".fill"), msg = document.querySelector(".msg"), fs = document.querySelector(".fs");
+  var toast = document.querySelector(".toast"), toastTimer;
+  var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+  function count(path, event) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: path, event: !!event });
+  }
+  function fail(text) {
+    load.hidden = false; load.classList.add("err");
+    msg.innerHTML = text + ' <a href="/#fishing-voyage" style="color:var(--mint)">Back to the project</a>';
+  }
+  function banner(text, type) {
+    if (type === "error") { fail("The game stopped because of an error."); return; }
+    toast.textContent = String(text).replace(/<[^>]*>/g, ""); toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.hidden = true; }, 5000);
+  }
+
+  var gl2 = (function () { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+  if (!gl2) { fail("This game needs a browser with WebGL 2, such as a recent version of Chrome, Edge, Firefox or Safari."); return; }
+
+  var config = {
+    dataUrl: BUILD + ".data.unityweb",
+    frameworkUrl: BUILD + ".framework.js.unityweb",
+    codeUrl: BUILD + ".wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Kristashia",
+    productName: NAME,
+    productVersion: "1.0",
+    showBanner: banner
+  };
+  if (phone) config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+  var script = document.createElement("script");
+  script.src = BUILD + ".loader.js";
+  script.onerror = function () { fail("The game could not be downloaded. Check your connection and try again."); };
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      fill.style.width = Math.round(p * 100) + "%";
+      msg.textContent = p < 0.9 ? "Loading the game, " + Math.round(p * 100) + "%" : "Starting the game";
+    }).then(function (game) {
+      load.hidden = true;
+      canvas.focus();
+      count("Game started: " + NAME, true);
+      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+        fs.hidden = false;
+        fs.onclick = function () { game.SetFullscreen(1); };
+      }
+    }).catch(function () {
+      fail("This game could not start in this browser. Try a recent version of Chrome, Edge, Firefox or Safari on a computer.");
+    });
+  };
+  document.body.appendChild(script);
+  canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+})();
+</script>
+<script data-goatcounter="https://kristashia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
