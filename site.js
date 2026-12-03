@@ -46,13 +46,13 @@ const pad = (n) => String(n).padStart(2, "0");
 // Each project has its own color, used on the home page, the project index and its case study.
 const THEME = { along: "t-along", tripmate: "t-trip", tradewind: "t-tw", "ar-circuit-builder": "t-circuit", "fishing-voyage": "t-fish", "newtons-playground": "t-newton", "interview-prep": "t-prep", design: "t-design", "doc-along-mvp": "t-along", "doc-tripmate-collab": "t-trip" };
 const HOME = {
-  along: { short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", about: "Product lead since October 2026. The clickable prototype is finished, and development of the MVP is in progress.", role: "Product lead", now: "Prototype finished, MVP in development", what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
-  tripmate: { short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", about: "Designed and built on my own. Version 1 came out in 2025, and version 2 is live today.", role: "Designed and built it", now: "Live app", what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
-  tradewind: { short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", about: "Designed and built on my own since August 2025. The prototype is ready to try.", role: "Designed and built it", now: "Working prototype you can try", what: "HR and payroll for Caribbean employers" },
+  along: { when: "October 2026 – Present", short: "Along", txt: "Adults in South Florida skip everyday plans because they have no one to go with. I led the research, strategy and UX for a friendship app with safety designed in.", about: "Product lead since October 2026. The clickable prototype is finished, and development of the MVP is in progress.", role: "Product lead", now: "Prototype finished, MVP in development", what: "Friendship app for everyday plans", doc: ["doc-along-mvp", "Read the delivery roadmap"] },
+  tripmate: { when: "May – August 2025, version 2 in 2026", short: "TripMate", txt: "Group trips get split across documents, spreadsheets and chats. TripMate keeps the plan and the shared costs in one place. Version 2 is live.", about: "Designed and built on my own. Version 1 came out in 2025, and version 2 is live today.", role: "Designed and built it", now: "Live app", what: "Group trip planner", doc: ["doc-tripmate-collab", "Read the shared editing requirements"] },
+  tradewind: { when: "August 2025 – Present", short: "Tradewind", txt: "Jamaican employers juggle an HR system, a payroll bureau and an accountant. I researched seven countries’ payroll rules and built a working prototype around them.", about: "Designed and built on my own since August 2025. The prototype is ready to try.", role: "Designed and built it", now: "Working prototype you can try", what: "HR and payroll for Caribbean employers" },
   "ar-circuit-builder": { short: "AR Circuit Builder", txt: "An augmented reality learning game. Build working electrical circuits on a real table and watch the physics happen, from glowing bulbs to burnt-out LEDs.", about: "Built in Unity with C# for Android phones and iPhones. In progress.", role: "Design and development", now: "In progress, demo coming soon", what: "Augmented reality game for learning circuits" },
   "newtons-playground": { short: "Newton’s Playground", txt: "A cartoon 3D game that teaches kids Newton’s three laws of motion. Push sled buddies across ice, race rocket cars and launch balloon rockets, with quizzes, stars and badges along the way.", about: "Built in Unity with C# for phones, computers and Cardboard viewers. In progress.", role: "Design and development", now: "In progress", what: "3D game that teaches Newton’s laws of motion" },
   "fishing-voyage": { short: "VR Fishing Voyage", txt: "A sailing and fishing game you can play in virtual reality with a Cardboard viewer. Sail to glowing fishing spots, catch fish and learn real facts about each of ten species.", about: "Built in Unity with C# for computers, phones and Cardboard viewers. In progress.", role: "Design and development", now: "In progress, demo coming soon", what: "Sailing and fishing game with real fish facts" },
-  "interview-prep": { short: "Interview Prep", txt: "Interview advice is generic, and most AI tools write the answers for you. This app researches the real interview and lets you practice out loud, with tips instead of scripts.", about: "Defined, designed and built on my own. A working app anyone can try.", role: "Designed and built it", now: "Working app you can try", what: "Interview research and practice" },
+  "interview-prep": { when: "December 2026 – Present", short: "Interview Prep", txt: "Interview advice is generic, and most AI tools write the answers for you. This app researches the real interview and lets you practice out loud, with tips instead of scripts.", about: "Defined, designed and built on my own in December 2026. A working app anyone can try.", role: "Designed and built it", now: "Working app you can try", what: "Interview research and practice" },
 };
 
 function aboutPage() {
@@ -70,25 +70,25 @@ const pageKind = (c) => (c.short ? "project page" : "case study");
 const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const docOf = (c) => { const x = HOME[c.id] && HOME[c.id].doc; return x ? D.docs.find((d) => d.id === x[0]) && x : null; };
 const docLink = (c, cls) => { const x = docOf(c); return x ? `<a class="${cls}" href="#${x[0]}">${esc(x[1])}</a>` : ""; };
-const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3><p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${docLink(c, "tl")}${soon(c)}</p></article>`;
-const docCard = (d) => `<article class="doc rv"><h3>${esc(d.kind)} · ${esc(d.about)}</h3><p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
+const card = (c, wide) => `<article class="card${wide ? " wide" : ""}${c.hero ? "" : " noimg"} rv">${c.hero ? `<a class="cimg" href="#${c.id}" aria-label="${esc(c.n)} ${pageKind(c)}">${heroMedia(c.hero)}</a>` : ""}<h3>${esc(c.n)}</h3>${HOME[c.id].when ? `<p class="when">${esc(HOME[c.id].when)}</p>` : ""}<p>${esc(c.one)}</p><p class="acts"><a class="tl" href="#${c.id}">${readLabel(c)}</a>${c.live ? liveLink(c.live, "tl") : ""}${codeLink(c, "tl")}${docLink(c, "tl")}${soon(c)}</p></article>`;
+const docCard = (d) => `<article class="doc rv"><h3>${esc(d.kind)} · ${esc(d.about)}</h3>${d.when ? `<p class="when">${esc(d.when)}</p>` : ""}<p>${esc(d.one)}</p><p class="acts"><a class="tl" href="#${d.id}">Read the document</a></p></article>`;
 const tile = (it, i) => `<button class="tile rv" type="button" data-di="${i}" aria-label="${esc(it.n)}, ${esc(it.k)}: open larger"><span class="timg"><img src="shots/design/${it.p[0]}-t.webp" alt="" width="${it.wh[0]}" height="${it.wh[1]}" loading="lazy" decoding="async"></span><span class="tn">${esc(it.n)}</span><span class="tk">${esc(it.k)}</span></button>`;
 function catBody(id) {
   if (id === "design") return `<p class="dintro">${esc(D.design.intro)}</p><div class="gal">${D.design.items.map(tile).join("")}</div><p class="acts"><a class="tl" href="#design">View the graphic design page</a></p>`;
-  if (id === "writing") return `<p class="dintro">Working documents I wrote for my projects: requirements, a delivery roadmap and a risk register.</p><div class="docs">${D.docs.map(docCard).join("")}</div>`;
+  if (id === "writing") return `<p class="dintro">Working documents I wrote for my projects and for a software engineering class: requirements, architecture, a delivery roadmap and a risk register.</p><div class="docs">${D.docs.map(docCard).join("")}</div>`;
   const cs = D.cases.filter((c) => c.cat === id);
   const grid = cs.length ? `<div class="grid">${cs.map((c) => card(c, cs.length === 1)).join("")}</div>` : "";
   return grid;
 }
 const INDEX = () => {
-  const row = (c) => [c.id, c.n, HOME[c.id].what, HOME[c.id].role, HOME[c.id].now];
+  const row = (c) => [c.id, c.n, HOME[c.id].when || "", HOME[c.id].what, HOME[c.id].role, HOME[c.id].now];
   const before = D.cases.filter((c) => c.cat === "product" || c.cat === "fullstack"), after = D.cases.filter((c) => c.cat !== "product" && c.cat !== "fullstack");
   return [...before.map(row), ...after.map(row)];
 };
 function projectsPage() {
   return `<article class="page pj"><h1 tabindex="-1">Projects</h1>
-    <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">My role</th><th scope="col">Where it is now</th></tr></thead>
-    <tbody>${INDEX().map(([id, n, w, k, st], i) => `<tr><td class="ino">${pad(i + 1)}</td><td class="inm"><a href="#${id}">${esc(n)}</a></td><td>${esc(w)}</td><td>${esc(k)}</td><td>${esc(st)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tblw ix"><table><thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">When</th><th scope="col">What it is</th><th scope="col">My role</th><th scope="col">Where it is now</th></tr></thead>
+    <tbody>${INDEX().map(([id, n, d, w, k, st], i) => `<tr><td class="ino">${pad(i + 1)}</td><td class="inm"><a href="#${id}">${esc(n)}</a></td><td class="iwhen">${esc(d)}</td><td>${esc(w)}</td><td>${esc(k)}</td><td>${esc(st)}</td></tr>`).join("")}</tbody></table></div>
     ${D.cats.map(([id, n]) => `<section class="cat c-${id}" id="cat-${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(n)}</h2>${catBody(id)}</section>`).join("")}</article>`;
 }
 
@@ -135,10 +135,11 @@ function designPage() {
     ${sections(secs)}</article>`;
 }
 function docPage(d) {
+  const cs = D.cases.find((c) => c.n === d.about);
   return `<article class="page case"><header class="chead ${THEME[d.id] || ""}">${back(d.cat)}
-    <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p></header>
+    <h1 tabindex="-1">${esc(d.n)}</h1><p class="lead">${esc(d.one)}</p>${d.when ? `<p class="rtime">${esc(d.when)}</p>` : ""}</header>
     ${sections(d.secs)}
-    <div class="cta"><a class="btn o" href="#${d.about === "Along" ? "along" : "tripmate"}">Read the ${esc(d.about)} case study</a></div></article>`;
+    ${cs ? `<div class="cta"><a class="btn o" href="#${cs.id}">Read the ${esc(d.about)} case study</a></div>` : ""}</article>`;
 }
 function resumePage() {
   const R = D.resume;
