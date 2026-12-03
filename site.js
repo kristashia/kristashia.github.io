@@ -168,19 +168,16 @@ function contactPage() {
     <div class="cform">${form}</div></article>`;
 }
 
-/* ---------- services (not linked from the site; shared by URL: kristashia.com/services) ---------- */
-const NEEDS = ["Product management", "Product design or usability testing", "Website or web app", "AI features", "Learning game or experience", "Logo and brand identity", "Social media and content", "Something else"];
+/* ---------- services ---------- */
+const NEEDS = ["Logo and brand identity", "Social media and content", "Website or web app", "Product management and design", "Something else"];
 const BUDGETS = ["Under $1,000", "$1,000 – $3,000", "$3,000 – $7,500", "$7,500 – $15,000", "$15,000 or more", "Monthly plan", "Not sure yet"];
 const di = (id) => D.design.items.findIndex((x) => x.id === id);
 const gtiles = (ids) => `<div class="gal g2">${ids.map((id) => tile(D.design.items[di(id)], di(id))).join("")}</div>`;
 const SVC = [
-  { id: "product", t: "Product management and launch", th: "t-tw", d: "For founders and teams with an idea or an early product. I own the product from discovery to launch: clear requirements, a prioritized roadmap, a working product and a plan for release. Available by project or as a part-time product manager or product owner.", inc: ["Discovery and user research", "Requirements and roadmap", "Backlog and sprint planning", "Build, testing and launch"], time: "8 to 16 weeks, or part time ongoing", rel: [["along", "Along"], ["tradewind", "Tradewind HR"]], media: () => `<div class="wideshot">${browser("tw", "dashboard")}</div>` },
-  { id: "product-design", t: "Product design and usability testing", th: "t-along", d: "App and web screens designed around how people actually use them, tested as a clickable prototype before anything is built. Already have a product? I test it with real users and send a short report with the fixes that matter most.", inc: ["User research and interviews", "User flows and screen design", "Clickable prototype", "Usability testing and report"], time: "1 to 8 weeks", rel: [["along", "Along"], ["tripmate", "TripMate"]], media: () => `<div class="fan two">${phone("along", "CreatePlan")}${phone("along", "SafetyCheckIn")}</div>` },
-  { id: "websites", t: "Websites and web apps", th: "t-prep", d: "Clear, fast sites and web apps for small businesses and programs that work on every screen and are easy to update.", inc: ["Content structure", "Design", "Build", "Launch and handoff"], time: "3 to 8 weeks", rel: [["tripmate", "TripMate"], ["interview-prep", "Interview Prep AI assistant"]], media: () => `<div class="wideshot">${browser("prep", "practice")}</div>` },
-  { id: "ai", t: "AI features people can trust", th: "t-lab", d: "Assistants and smart features that help without making things up. I decide with you what each feature may and may never do, build those rules into the code and test it against real examples before anyone relies on it.", inc: ["Use cases and limits", "Prototype", "Guardrails and safety checks", "Test cases and evaluation"], time: "4 to 10 weeks", rel: [["interview-prep", "Interview Prep AI assistant"], ["ai-lab", "Along AI Lab"]], media: () => `<div class="wideshot">${browser("lab", "plans")}</div>` },
-  { id: "learning", t: "Interactive learning, games and experiences", th: "t-newton", d: "3D, AR and VR experiences that teach through play, built to run on the phones and computers people already have.", inc: ["Game design", "3D, AR or VR build", "Testing with learners"], time: "6 to 12 weeks", rel: [["newtons-playground", "Newton’s Playground"], ["ar-circuit-builder", "AR Circuit Builder"], ["fishing-voyage", "VR Fishing Voyage"]], media: () => `<div class="wideshot">${browser("newton", "ice-push")}</div>` },
   { id: "branding", t: "Logos and brand identity", th: "t-design", d: "Logos, colors and type that make your business look the same everywhere, from your sign to your social posts.", inc: ["Logo and variations", "Colors and type", "Brand guidelines", "Business cards, flyers and print"], time: "2 to 4 weeks", rel: [["design", "Graphic design work"]], media: () => gtiles(["visions", "naomi", "zah-rhynes", "rebellious"]) },
   { id: "social", t: "Social media management and content", th: "t-trip", d: "Planned, on-brand posts for your accounts, so your business shows up consistently without you doing it all yourself.", inc: ["Content plan and calendar", "Post graphics and carousels", "Captions, scheduling and replies", "Monthly report on what worked"], time: "Monthly, starting with a 3-month plan", rel: [["design", "Social graphics"]], media: () => `<div class="gal g1">${tile(D.design.items[di("iep")], di("iep"))}</div>` },
+  { id: "websites", t: "Websites and web apps", th: "t-prep", d: "Clear, fast sites and web apps that work on every screen and are easy to update. Need something smarter, like an assistant? I can add AI features with clear limits and test them before anyone relies on them.", inc: ["Content structure", "Design and build", "AI features, if you need them", "Launch and handoff"], time: "3 to 8 weeks", rel: [["tripmate", "TripMate"], ["interview-prep", "Interview Prep AI assistant"]], media: () => `<div class="wideshot">${browser("prep", "practice")}</div>` },
+  { id: "product", t: "Product management and design", th: "t-tw", d: "For founders and teams with an idea or an early product. I take it from discovery to launch, with screens tested as a clickable prototype before anything is built. Available by project or as a part-time product manager or product owner.", inc: ["Discovery and user research", "Requirements and roadmap", "Screen design and clickable prototype", "Usability testing", "Build, testing and launch"], time: "8 to 16 weeks, or part time ongoing", rel: [["along", "Along"], ["tradewind", "Tradewind HR"]], media: () => `<div class="fan two">${phone("along", "CreatePlan")}${phone("along", "SafetyCheckIn")}</div>` },
 ];
 function servicesPage() {
   const band = (x) => `<section class="band ${x.th}" id="${x.id}"><div class="bt"><h2>${esc(x.t)}</h2><p>${esc(x.d)}</p>
@@ -200,7 +197,7 @@ function servicesPage() {
       <p class="note" role="status"></p></form>
     <div class="sent" hidden tabindex="-1"><h2>Thank you, your message has been sent.</h2><button class="btn o again" type="button">Send another message</button></div>`;
   return `<article class="page svc"><header class="shead"><h1 tabindex="-1">From a first logo to a launched <em>product.</em></h1>
-    <p class="lead">I work with small businesses, founders, schools and programs. Every project starts with a conversation and a written proposal, so you know the scope, timeline and price before any work begins.</p>
+    <p class="lead">I work with small businesses, founders and programs. Every project starts with a conversation and a written proposal, so you know the scope, timeline and price before any work begins.</p>
     <div class="btns top"><button class="btn" type="button" data-go="start">Tell me about your project</button></div></header>
     ${SVC.map(band).join("")}
     <section class="process"><h2>How we work <em>together</em></h2><ol class="steps">${steps.map(([t, d], i) => `<li><span class="no">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol></section>
@@ -309,7 +306,7 @@ const TITLES = { about: "About", projects: "Projects", resume: "Resume", contact
 const isCat = (h) => h in CAT && h !== "design"; // #design is its own page; other category names open Projects
 const view = (h) => (isCat(h) ? "projects" : h);
 const section = (h) => {
-  if (h === "about" || h === "resume" || h === "contact" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
+  if (h === "about" || h === "resume" || h === "contact" || h === "services" || h === "projects" || h in CAT) return h in CAT ? "projects" : h;
   const x = D.cases.find((c) => c.id === h) || D.docs.find((d) => d.id === h);
   return x ? "projects" : "";
 };
