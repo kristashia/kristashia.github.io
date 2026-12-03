@@ -58,7 +58,7 @@ const HOME = {
 // "Beyond work": a short personal section on the About page, from D.beyond.
 function beyondSection() {
   const B = D.beyond;
-  if (!B) return "";
+  if (!B || B.hidden) return ""; // set "hidden": false in data.js to show it
   return `<section class="tools beyond"><h2>Beyond <em>work</em></h2><p class="bintro">${esc(B.intro)}</p>${B.items.map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><p>${v}</p></div>`).join("")}</section>`;
 }
 
