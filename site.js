@@ -252,6 +252,48 @@ if (STATS && location.protocol === "https:") {
   document.head.appendChild(gc);
 }
 
+/* ---------- engagement: time on each page, how far people scroll and key clicks ----------
+   Sent to GoatCounter as events (not page views). Time only counts while the page is on screen. */
+const BANDS = [[10, "under 10 seconds"], [30, "10 to 30 seconds"], [60, "30 seconds to 1 minute"], [180, "1 to 3 minutes"], [600, "3 to 10 minutes"], [Infinity, "over 10 minutes"]];
+const seen = { key: "", name: "", since: 0, ms: 0, depth: 0 };
+function track(name) {
+  if (STATS && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+}
+const pageName = () => document.title.replace(/ – Kristashia Murray$/, "").replace(/^Kristashia Murray – .*/, "Home");
+function startView() {
+  seen.key = location.hash.slice(1) || "home"; seen.name = pageName();
+  seen.ms = 0; seen.depth = 0; seen.since = document.visibilityState === "visible" ? Date.now() : 0;
+  measureDepth();
+}
+function endView() {
+  if (!seen.key) return;
+  if (seen.since) seen.ms += Date.now() - seen.since;
+  const sec = seen.ms / 1000;
+  if (sec >= 2) {
+    track(`Time on ${seen.name}: ${BANDS.find(([max]) => sec < max)[1]}`);
+    if (seen.depth) track(`Scrolled on ${seen.name}: ${seen.depth === 100 ? "to the end" : seen.depth + "%"}`);
+  }
+  seen.key = ""; seen.since = 0;
+}
+function measureDepth() {
+  const h = document.documentElement.scrollHeight;
+  const pct = h <= innerHeight ? 100 : Math.floor(((scrollY + innerHeight) / h) * 100);
+  const step = pct >= 98 ? 100 : pct >= 75 ? 75 : pct >= 50 ? 50 : pct >= 25 ? 25 : 0;
+  if (step > seen.depth) seen.depth = step;
+}
+let depthTick = 0;
+addEventListener("scroll", () => { if (!depthTick) depthTick = requestAnimationFrame(() => { depthTick = 0; measureDepth(); }); }, { passive: true });
+// Leaving the tab or closing it ends the view; coming back starts a new one.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") endView(); else if (!seen.key) startView(); });
+addEventListener("pagehide", endView);
+// Key clicks: opening a live app, prototype, code or game, and opening a full case study.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="http"]');
+  if (a && !a.href.startsWith(location.origin)) track(`Opened from ${pageName()}: ${a.textContent.trim().slice(0, 60)}`);
+  const af = e.target.closest("[data-allfold]");
+  if (af && af.getAttribute("aria-pressed") !== "true") track(`Opened every section: ${pageName()}`);
+}, true);
+
 /* ---------- routing ---------- */
 // Each menu item is its own page. Category names (#product, #design…) open Projects at that category.
 const pages = { about: aboutPage, projects: projectsPage, resume: resumePage, contact: contactPage, services: servicesPage };
@@ -311,6 +353,7 @@ function setNav(h) {
 const ALIAS = { "ai-lab": ["along", "s-testing-the-ai-features"], nda: ["projects", null] };
 function route() {
   let h = decodeURIComponent(location.hash.slice(1)), anchor = null;
+  const prev = seen.key;
   if (ALIAS[h]) { [h, anchor] = ALIAS[h]; history.replaceState(null, "", "#" + h); }
   const home = $("#home"), page = $("#page");
   document.body.dataset.v = pages[h] ? "page" : "home";
@@ -335,6 +378,7 @@ function route() {
   }
   setNav(h);
   countView();
+  if (prev !== (location.hash.slice(1) || "home")) { if (prev) endView(); startView(); }
   // "Back to top" only on pages long enough to need it
   const tt = $("#toTop"); if (tt) tt.hidden = !pages[h] || document.documentElement.scrollHeight < innerHeight * 1.8;
   side.removeAttribute("data-open"); mb.setAttribute("aria-expanded", "false");
