@@ -11,6 +11,15 @@ const OWN_DOMAIN = /(^|\.)kristashia\.(com|github\.io)$/.test(location.hostname)
 const PDF = (OWN_DOMAIN ? "" : "https://kristashia.com/") + "Kristashia_Murray_Resume.pdf";
 
 const D = window.PF, P = D.person, $ = (s) => document.querySelector(s);
+/* Projects marked hidden in data.js stay out of every list, link and page until the flag is removed. */
+const ALL_CASES = D.cases;
+const HIDE = new Set(D.cases.filter((c) => c.hidden).map((c) => c.id));
+if (HIDE.size) {
+  const names = new Set(D.cases.filter((c) => HIDE.has(c.id)).map((c) => c.n));
+  D.cases = D.cases.filter((c) => !HIDE.has(c.id));
+  if (D.resume && D.resume.proj) D.resume.proj = D.resume.proj.filter((p) => !names.has(p[0]));
+  (D.process || []).forEach((step) => { if (Array.isArray(step[2])) step[2] = step[2].filter((l) => !HIDE.has(l[1])); });
+}
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const link = (href, label, ext) => `<a class="tlink" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
 
@@ -189,7 +198,7 @@ const SVC = [
 function servicesPage() {
   const band = (x) => `<section class="band words ${x.th}" id="${x.id}"><h2>${esc(x.t)}</h2><div class="bt"><p>${esc(x.d)}</p>
     ${x.plans ? `<div class="plans">${x.plans.map(([n, p, d]) => `<div class="plan"><h3>${esc(n)}</h3><b>${esc(p)}</b><p>${esc(d)}</p></div>`).join("")}</div>` : `<ul class="inc">${x.inc.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`}
-    <div class="bmeta">${x.price ? `<div class="bprice"><span>Price</span><b>${esc(x.price)}</b></div>` : ""}<div><span>Typical timeline</span><b>${esc(x.time)}</b></div><div><span>Related work</span><b>${x.rel.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join(" · ")}</b></div></div></div></section>`;
+    <div class="bmeta">${x.price ? `<div class="bprice"><span>Price</span><b>${esc(x.price)}</b></div>` : ""}<div><span>Typical timeline</span><b>${esc(x.time)}</b></div><div><span>Related work</span><b>${x.rel.filter(([id]) => !HIDE.has(id)).map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join(" · ")}</b></div></div></div></section>`;
   const steps = [["A short call", "What you need, who it is for and what a good result looks like."], ["A written proposal", "Scope, timeline and price, agreed before work starts."], ["Design and build", "Regular check-ins so you see progress as it happens."], ["Launch and handoff", "Every file and login is yours, with a walkthrough."]];
   const form = `<form id="pf" novalidate>
       <label>Name<input name="name" autocomplete="name" required></label>
@@ -225,7 +234,7 @@ function renderHome() {
   const design = `<section class="ch t-design" id="ch-design"><div class="chh"><div class="cht"><span class="no" aria-hidden="true">${pad(D.cases.length + 1)}</span><h2><a href="#design">Graphic design</a></h2></div>
     <div class="chb"><p>${esc(D.design.intro)}</p></div></div><div class="gal">${D.design.items.map(tile).join("")}</div></section>`;
   // The main product work gets full chapters; the games and graphic design are compact cards, to keep the page short.
-  const FEATURED = 4;
+  const FEATURED = 4 - ALL_CASES.slice(0, 4).filter((c) => HIDE.has(c.id)).length;
   const thumb = (c) => c.hero && c.hero.kind === "browser" ? `<span class="mthumb"><img src="shots/${DIR[c.hero.app]}/${c.hero.ids[0]}.webp" alt="" loading="lazy" decoding="async"></span>` : "";
   const mcard = (c, i) => { const h = HOME[c.id];
     const links = [`<a href="#${c.id}">${readLabel(c)}</a>`, c.live ? liveLink(c.live, "") : "", codeLink(c, ""), soon(c)].join("");
@@ -358,6 +367,7 @@ function setNav(h) {
 }
 // Pages that became sections of another page. Old links still land in the right place.
 const ALIAS = { "ai-lab": ["along", "s-testing-the-ai-features"], nda: ["projects", null] };
+HIDE.forEach((id) => { ALIAS[id] = ["projects", null]; });
 function route() {
   let h = decodeURIComponent(location.hash.slice(1)), anchor = null;
   const prev = seen.key;

@@ -7,6 +7,7 @@ const root = path.join(__dirname, "..");
 const w = {};
 new Function("window", fs.readFileSync(path.join(root, "data.js"), "utf8"))(w);
 const D = w.PF, P = D.person;
+D.cases = D.cases.filter((c) => !c.hidden);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const blocks = {
