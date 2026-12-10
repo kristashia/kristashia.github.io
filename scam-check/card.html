@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam warning signs – large-print card</title>
+<meta name="description" content="A one-page, large-print card of scam warning signs and who to call in Florida. English, Spanish and Haitian Creole.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--ink:#14213D;--red:#A51C1C;--blue:#0B57D0;--line:#9AA6BC;--font:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#E9ECF2;color:var(--ink);font:400 19px/1.4 var(--font)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px}
+.bar a,.bar button{min-height:48px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 16px var(--font);text-decoration:none;cursor:pointer}
+.bar [aria-current="true"]{background:var(--ink);color:#fff}
+.bar .print{background:var(--blue);border-color:var(--blue);color:#fff}
+.sheet{width:8.5in;height:11in;overflow:hidden;margin:0 auto 30px;padding:.5in .55in;background:#fff;box-shadow:0 2px 14px rgba(20,33,61,.18);display:flex;flex-direction:column}
+h1{margin:0;font-size:46px;line-height:1.05}
+.sub{margin:8px 0 0;font-size:25px}
+.signs{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.signs li{border:3px solid var(--ink);border-radius:12px;padding:10px 16px}
+.signs b{display:block;font-size:29px;line-height:1.15}
+.signs span{display:block;margin-top:2px;font-size:23px;line-height:1.3}
+.never{margin-top:16px;padding:12px 18px;border:4px solid var(--red);border-radius:12px}
+.never h2,.do h2,.call h2{margin:0;font-size:30px}
+.never h2{color:var(--red)}
+.never ul,.do ul{margin:6px 0 0;padding-left:1.1em;font-size:23px;line-height:1.3}
+.never li+li,.do li+li{margin-top:4px}
+.do ul{font-size:23px;margin-top:8px}.do li+li{margin-top:6px}
+.call table{width:100%;border-collapse:collapse;margin-top:8px;font-size:22px;line-height:1.28}
+.call td{padding:10px 0;border-bottom:2px solid var(--line);vertical-align:top}
+.call td:last-child{text-align:right;font-weight:700;font-size:28px;white-space:nowrap;padding-left:16px}
+.side{margin:0 0 6px;font-size:18px;font-weight:700;color:#3D4A63}
+.foot{margin-top:auto;padding-top:12px;font-size:17px;color:#3D4A63}
+@media screen and (max-width:8.6in){.sheet{width:auto;min-height:0;margin:0 10px 20px;padding:22px}.signs{grid-template-columns:1fr}.call td:last-child{white-space:normal;font-size:26px}.sheet{height:auto}}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  .bar{display:none}
+  .sheet{box-shadow:none;margin:0;height:10.96in;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Language and print">
+  <a href="?lang=en" data-l="en" lang="en">English</a><a href="?lang=es" data-l="es" lang="es">Español</a><a href="?lang=ht" data-l="ht" lang="ht">Kreyòl</a>
+  <button class="print" type="button" id="pr"></button>
+</nav>
+<article class="sheet" id="front"></article>
+<article class="sheet" id="back"></article>
+<script>
+(function () {
+const T = {
+en: { print: "Print this card", side1: "Front", side2: "Back", turn: "Turn over for what to do and who to call.", callSub: "Call someone you trust first: a family member, friend or neighbor.", title: "Is it a scam?", sub: "Scammers do at least one of these four things.",
+  signs: [["They pretend", "to be the government, Medicare, your bank, a company or a family member."], ["They talk about a problem or a prize", "you owe money, someone is in trouble, or you won something."], ["They pressure you", "act now, do not hang up, or you will be arrested."], ["They tell you how to pay", "gift cards, wire transfers, cryptocurrency or a payment app."]],
+  neverH: "Never", never: ["Pay with gift cards, wire transfers or cryptocurrency because someone asked.", "Share your Social Security number, bank details, passwords or codes sent to your phone.", "Tap links or call numbers in texts, emails or pop-ups you did not expect."],
+  doH: "Always", dos: ["Hang up. It is not rude.", "Call back on a number you already know, like the one on your card or bill.", "Talk to someone you trust before you pay or share anything."],
+  callH: "Who can help", calls: [["Forward scam texts", "7726"], ["Report to the Federal Trade Commission", "ReportFraud.ftc.gov"], ["Florida Attorney General Fraud Hotline", "1-866-966-7226"], ["AARP Fraud Watch Network Helpline, free for anyone, Mon to Fri, 8 a.m. to 8 p.m. ET", "877-908-3360"], ["National Elder Fraud Hotline, ages 60 and older, Mon to Fri, 10 a.m. to 6 p.m. ET", "833-372-8311"]],
+  foot: "Based on Federal Trade Commission advice. Phone numbers checked December 2026. Check a message for free at kristashia.com/scam-check" },
+es: { print: "Imprimir esta tarjeta", side1: "Frente", side2: "Reverso", turn: "Dele la vuelta para ver qué hacer y a quién llamar.", callSub: "Primero llame a alguien de confianza: un familiar, un amigo o un vecino.", title: "¿Es una estafa?", sub: "Los estafadores hacen al menos una de estas cuatro cosas.",
+  signs: [["Se hacen pasar por otros", "por el gobierno, Medicare, su banco, una empresa o un familiar."], ["Hablan de un problema o de un premio", "debe dinero, alguien está en problemas o ganó algo."], ["Le presionan", "actúe ya, no cuelgue o le van a arrestar."], ["Le dicen cómo pagar", "tarjetas de regalo, transferencias, criptomonedas o una app de pago."]],
+  neverH: "Nunca", never: ["Pague con tarjetas de regalo, transferencias o criptomonedas porque alguien se lo pidió.", "Comparta su número de Seguro Social, datos bancarios, contraseñas o códigos que le llegan al teléfono.", "Toque enlaces ni llame a números de mensajes, correos o ventanas que no esperaba."],
+  doH: "Siempre", dos: ["Cuelgue. No es de mala educación.", "Devuelva la llamada a un número que ya conoce, como el de su tarjeta o su factura.", "Hable con alguien de confianza antes de pagar o compartir algo."],
+  callH: "Quién puede ayudar", calls: [["Reenvíe los mensajes de estafa al", "7726"], ["Repórtelo a la Comisión Federal de Comercio", "ReportFraud.ftc.gov"], ["Línea contra el fraude del Fiscal General de Florida", "1-866-966-7226"], ["Red contra el Fraude de AARP, gratis para todos, lun. a vie., 8 a. m. a 8 p. m., hora del Este", "877-908-3360"], ["Línea Nacional contra el Fraude a Personas Mayores, 60 años o más, lun. a vie., 10 a. m. a 6 p. m., hora del Este", "833-372-8311"]],
+  foot: "Basado en los consejos de la Comisión Federal de Comercio. Números revisados en diciembre de 2026. Revise un mensaje gratis en kristashia.com/scam-check" },
+ht: { print: "Enprime kat sa a", side1: "Devan", side2: "Dèyè", turn: "Vire l pou w wè sa pou w fè ak kiyès pou w rele.", callSub: "Rele yon moun ou fè konfyans anvan: yon fanmi, yon zanmi oswa yon vwazen.", title: "Èske se yon eskwokri?", sub: "Eskwò yo fè omwen youn nan kat bagay sa yo.",
+  signs: [["Yo fè kòmsi yo se yon lòt moun", "gouvènman an, Medicare, bank ou, yon konpayi oswa yon fanmi."], ["Yo pale de yon pwoblèm oswa yon pri", "ou dwe lajan, yon moun gen pwoblèm, oswa ou genyen yon bagay."], ["Yo prese w", "aji kounye a, pa rakwoche, oswa y ap arete w."], ["Yo di w ki jan pou w peye", "kat kado, transfè lajan, kriptomonnen oswa yon aplikasyon pou peye."]],
+  neverH: "Pa janm", never: ["Peye ak kat kado, transfè lajan oswa kriptomonnen paske yon moun mande w sa.", "Pataje nimewo Sekirite Sosyal ou, enfòmasyon labank ou, modpas ou oswa kòd yo voye sou telefòn ou.", "Peze lyen oswa rele nimewo ki nan mesaj, imèl oswa fenèt ou pa t ap tann."],
+  doH: "Toujou", dos: ["Rakwoche. Se pa malelve.", "Rele ankò nan yon nimewo ou deja konnen, tankou sa ki sou kat ou oswa bòdwo ou.", "Pale ak yon moun ou fè konfyans anvan ou peye oswa pataje anyen."],
+  callH: "Kiyès ki ka ede", calls: [["Voye mesaj eskwokri yo bay", "7726"], ["Rapòte sa bay Komisyon Federal Komès la", "ReportFraud.ftc.gov"], ["Liy kont fwod Pwokirè Jeneral Florid", "1-866-966-7226"], ["Liy èd AARP Fraud Watch Network, gratis pou tout moun, lendi rive vandredi, 8 a.m. rive 8 p.m., lè Lès", "877-908-3360"], ["Liy Nasyonal kont Fwod sou Granmoun, 60 an oswa plis, lendi rive vandredi, 10 a.m. rive 6 p.m., lè Lès", "833-372-8311"]],
+  foot: "Dapre konsèy Komisyon Federal Komès la. Nou te tcheke nimewo yo an desanm 2026. Tcheke yon mesaj gratis sou kristashia.com/scam-check" }
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const q = new URLSearchParams(location.search).get("lang");
+const lang = T[q] ? q : "en", t = T[lang];
+document.documentElement.lang = lang;
+document.title = t.title;
+document.querySelectorAll(".bar a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.l === lang)));
+const pr = document.getElementById("pr"); pr.textContent = t.print; pr.onclick = () => window.print();
+document.getElementById("front").innerHTML = `<p class="side">${esc(t.side1)}</p><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p>
+  <ol class="signs">${t.signs.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ol>
+  <section class="never"><h2>${esc(t.neverH)}</h2><ul>${t.never.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
+  <p class="foot">${esc(t.turn)}</p>`;
+document.getElementById("back").innerHTML = `<p class="side">${esc(t.side2)}</p><section class="do"><h1>${esc(t.doH)}</h1><ul>${t.dos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section><section class="call"><h2 style="margin-top:18px;font-size:34px">${esc(t.callH)}</h2><p class="sub">${esc(t.callSub)}</p>
+  <table>${t.calls.map(([w, n]) => `<tr><td>${esc(w)}</td><td>${esc(n)}</td></tr>`).join("")}</table></section>
+  <p class="foot">${esc(t.foot)}</p>`;
+})();
+</script>
+</body>
+</html>

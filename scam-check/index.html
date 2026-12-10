@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this a scam? – a private scam checker</title>
+<meta name="description" content="Check a text, email, phone call or pop-up for common scam warning signs. Large text, in English, Spanish and Haitian Creole. Nothing you type leaves your device.">
+<meta property="og:title" content="Is this a scam?">
+<meta property="og:description" content="A private scam checker with large text, in English, Spanish and Haitian Creole.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#FFFDF8; --ink:#14213D; --ink2:#3D4A63; --line:#C9D2E0;
+  --blue:#0B57D0; --blue2:#E8F0FD; --red:#A51C1C; --red2:#FCEAEA; --amb:#7A4A00; --amb2:#FFF3D6;
+  --font:"Atkinson Hyperlegible", Verdana, Tahoma, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:21px;-webkit-text-size-adjust:100%}
+html.big{font-size:26px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--font)}
+button,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:4px solid #F5A623;outline-offset:3px;border-radius:6px}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{border-bottom:2px solid var(--line);background:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-top:12px;padding-bottom:12px}
+.top .back{font-weight:700;margin-right:auto;text-decoration:none;color:var(--ink);font-size:.86rem}
+.top .back:hover{color:var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 14px;min-height:48px;font-weight:700;font-size:.82rem;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tbtn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 14px;min-height:48px;font-weight:700;font-size:.82rem;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+main{padding:34px 0 70px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
+h1{font-size:2.3rem;letter-spacing:-.01em}
+h2{font-size:1.65rem}
+h3{font-size:1.2rem}
+p{margin:.6em 0}
+.lead{font-size:1.15rem;margin-top:14px}
+.private{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--blue2)}
+.private svg{flex:none;width:28px;height:28px;margin-top:2px}
+
+/* big choices */
+.pick{margin:34px 0 0}
+.big{display:grid;gap:14px;margin:14px 0 0;padding:0;list-style:none}
+.bigbtn{width:100%;display:flex;align-items:center;gap:18px;min-height:88px;padding:16px 20px;border:3px solid var(--ink);border-radius:16px;background:#fff;text-align:left;font-weight:700;font-size:1.1rem;cursor:pointer}
+.bigbtn:hover{background:var(--blue2)}
+.bigbtn svg{flex:none;width:44px;height:44px}
+.bigbtn .go{margin-left:auto;font-size:1.4rem}
+.after-pick{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.after-pick a{font-weight:700}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:12px 28px;border:3px solid var(--blue);border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn:hover{background:#0842A0}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue2)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
+.backlink{background:none;border:0;padding:10px 0;font-weight:700;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.95rem}
+
+/* message box */
+label.big-label{display:block;font-weight:700;margin-top:20px}
+textarea{width:100%;min-height:220px;margin-top:8px;padding:16px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:1rem;line-height:1.5;resize:vertical}
+.err{color:var(--red);font-weight:700}
+
+/* call questions */
+.qs{margin:20px 0 0;padding:0;list-style:none;border-top:2px solid var(--line)}
+.qs li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 0;border-bottom:2px solid var(--line)}
+.qs .qt{flex:1 1 360px;margin:0}
+.yn{display:flex;gap:10px}
+.yn button{min-width:96px;min-height:56px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
+.yn button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* result */
+.verdict{display:flex;gap:20px;align-items:flex-start;padding:24px;border-radius:18px;border:4px solid}
+.verdict svg{flex:none;width:76px;height:76px}
+.verdict.stop{background:var(--red2);border-color:var(--red)}
+.verdict.stop h2{color:var(--red)}
+.verdict.care{background:var(--amb2);border-color:var(--amb)}
+.verdict.care h2{color:var(--amb)}
+.verdict.none{background:var(--blue2);border-color:var(--blue)}
+.verdict p{margin:.5em 0 0;font-size:1.05rem}
+section.part{margin-top:34px}
+.signs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.signs li{padding:16px 18px 16px 20px;border-left:6px solid var(--red);background:#fff;border-radius:0 12px 12px 0;box-shadow:0 0 0 2px var(--line) inset}
+.signs li.care{border-left-color:var(--amb)}
+.signs h3{font-size:1.1rem}
+.signs p{margin:.3em 0 0}
+ol.steps{margin:14px 0 0;padding-left:1.4em}
+ol.steps li{margin:.5em 0;padding-left:.2em}
+.contacts{margin:14px 0 0;padding:0;list-style:none;border-top:2px solid var(--line)}
+.contacts li{padding:14px 0;border-bottom:2px solid var(--line)}
+.contacts b{display:block}
+.contacts a{font-weight:700;font-size:1.1rem}
+.note{margin-top:34px;font-size:.86rem;color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:640px){
+  html{font-size:19px} html.big{font-size:23px}
+  h1{font-size:2rem}
+  .verdict{flex-direction:column;gap:12px}
+  .verdict svg{width:60px;height:60px}
+  .btn{width:100%}
+}
+@media print{
+  .top,.row,.backlink,.after-pick{display:none!important}
+  html{font-size:15pt} main{padding:0}
+  .verdict,.signs li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" id="back" href="/#scam-check">&larr; <span></span></a>
+  <div class="tools">
+    <div class="seg" role="group" id="langs">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="es" lang="es">Español</button>
+      <button type="button" data-lang="ht" lang="ht">Kreyòl</button>
+    </div>
+    <button type="button" class="tbtn" id="size" aria-pressed="false"></button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app" tabindex="-1"></div></main>
+
+<script>
+(function () {
+"use strict";
+
+/* ---------- warning signs ----------
+   Each sign lists words to look for. Messages are compared without accents and in lower case,
+   so one list covers English, Spanish and Haitian Creole messages whatever language the page is in. */
+const SIGNS = [
+  { id: "pay", strong: true, words: ["gift card*", "giftcard*", "itunes card*", "google play card*", "steam card*", "western union", "moneygram", "wire transfer*", "wire the money", "wire money", "bitcoin*", "btc", "crypto*", "tarjeta* de regalo", "giro postal", "giro de dinero", "criptomoneda*", "kat kado", "kriptomone*"] },
+  { id: "app", words: ["zelle", "cash app", "cashapp", "venmo", "transferencia*", "transfe lajan", "voye lajan"] },
+  { id: "family", strong: true, words: ["grandma", "grandpa", "grandmother", "grandfather", "it's me", "its me", "it is me", "in jail", "bail", "i had an accident", "car accident", "kidnap*", "ransom", "abuela", "abuelo", "soy yo", "carcel", "fianza", "accidente", "secuestr*", "rescate", "grann", "granpapa", "granmanman", "se mwen", "prizon", "kosyon", "aksidan", "kidnape"] },
+  { id: "remote", strong: true, words: ["anydesk", "teamviewer", "ultraviewer", "remote access", "remote desktop", "screen share", "share your screen", "acceso remoto", "compartir pantalla", "akse a distans"] },
+  { id: "info", words: ["social security number", "social security #", "ssn", "medicare number", "medicare card", "bank account", "account number", "routing number", "pin", "password", "verification code", "one-time code", "one time code", "security code", "credit card number", "card number", "date of birth", "numero de seguro social", "numero de cuenta", "contrasena", "codigo de verificacion", "codigo de seguridad", "el codigo", "tarjeta de credito", "fecha de nacimiento", "nimewo sekirite sosyal", "nimewo sosyal", "modpas", "kod verifikasyon", "kod sekirite", "nimewo kont", "kat kredi"] },
+  { id: "threat", words: ["arrest*", "warrant", "police", "lawsuit", "legal action", "sue you", "deport*", "jail", "suspend*", "will be closed", "locked", "penalty", "late fee", "a fine", "fined", "orden de arresto", "policia", "demanda", "accion legal", "bloquead*", "multa*", "recargo*", "arete", "lapolis", "lajistis", "depote", "sispann", "bloke", "amann", "penalite"] },
+  { id: "urgent", words: ["urgent", "immediately", "right away", "act now", "within 24 hours", "within 48 hours", "within 24 hrs", "today only", "final notice", "last chance", "last warning", "expires today", "asap", "urgente", "inmediatamente", "de inmediato", "ahora mismo", "hoy mismo", "ultimo aviso", "en 24 horas", "ijan", "kounye a menm", "touswit", "denye avi", "jodi a menm", "rapidman"] },
+  { id: "prize", words: ["you won", "you have won", "you've won", "winner", "prize", "lottery", "sweepstakes", "jackpot", "free gift", "claim your", "reward", "inheritance", "refund", "ganaste", "ha ganado", "ganador", "premio", "loteria", "sorteo", "herencia", "reembolso", "regalo gratis", "ou genyen", "gayan", "lotri", "eritaj", "ranbousman", "kado gratis"] },
+  { id: "secret", words: ["don't tell", "dont tell", "do not tell", "between us", "keep it secret", "keep this secret", "secret", "confidential", "don't hang up", "do not hang up", "no le digas", "no se lo digas", "no le diga", "secreto", "confidencial", "no cuelgue", "pa di pesonn", "sekre", "konfidansyel", "pa rakwoche"] },
+  { id: "toll", weak: true, words: ["toll", "sunpass", "e-zpass", "ezpass", "package", "parcel", "delivery", "redelivery", "shipment", "tracking", "peaje", "paquete", "envio", "entrega", "peyaj", "pake", "livrezon"] },
+  { id: "invest", words: ["guaranteed return", "guaranteed profit", "double your money", "investment opportunity", "work from home", "easy money", "per day from home", "ganancia garantizada", "duplicar su dinero", "trabajo desde casa", "dinero facil", "lajan fasil", "travay lakay", "benefis garanti"] },
+  { id: "pretend", weak: true, words: [] },
+  { id: "link", weak: true, words: [] },
+  { id: "look", strong: true, words: [] },
+  { id: "callnum", words: [] }
+];
+const NAMES = [["irs", "IRS"], ["social security administration", "Social Security"], ["seguro social", "Seguro Social"], ["sekirite sosyal", "Sekirite Sosyal"], ["medicare", "Medicare"], ["fbi", "FBI"], ["ftc", "FTC"], ["sheriff", "Sheriff"], ["bank of america", "Bank of America"], ["wells fargo", "Wells Fargo"], ["chase", "Chase"], ["citibank", "Citibank"], ["amazon", "Amazon"], ["apple", "Apple"], ["microsoft", "Microsoft"], ["paypal", "PayPal"], ["netflix", "Netflix"], ["usps", "USPS"], ["fedex", "FedEx"], ["dhl", "DHL"], ["ups", "UPS"], ["sunpass", "SunPass"], ["e-zpass", "E-ZPass"], ["ezpass", "E-ZPass"], ["geek squad", "Geek Squad"], ["norton", "Norton"], ["mcafee", "McAfee"]];
+const OFFICIAL = { sunpass: ["sunpass.com"], amazon: ["amazon.com"], paypal: ["paypal.com"], apple: ["apple.com"], microsoft: ["microsoft.com"], usps: ["usps.com"], irs: ["irs.gov"], chase: ["chase.com"], wellsfargo: ["wellsfargo.com"], bankofamerica: ["bankofamerica.com"], netflix: ["netflix.com"], fedex: ["fedex.com"], medicare: ["medicare.gov"], ssa: ["ssa.gov"], ezpass: ["e-zpassiag.com"] };
+
+/* ---------- words ---------- */
+const T = {
+en: {
+  back: "Back to the project", langs: "Language", bigger: "Bigger text", normal: "Normal text",
+  title: "Is this a scam?",
+  lead: "Check a text, email, phone call or pop-up for common warning signs. It takes about a minute.",
+  privacy: "What you type stays on this device. Nothing is sent anywhere.",
+  pick: "What happened?",
+  kinds: { msg: "I got a text message or email", call: "I got a phone call", pop: "I see a pop-up on my screen" },
+  card: "Print the warning signs card", help: "Who to call for help",
+  startOver: "Start over",
+  msgTitle: "Paste or type the message",
+  msgHelp: "Copy the message and paste it in the box. Or type what it says, word for word if you can.",
+  msgLabel: "The message", check: "Check this message", empty: "Please paste or type the message first.",
+  callTitle: "Tell us about the call", callHelp: "Answer each question. If you are not sure, choose No.",
+  yes: "Yes", no: "No", see: "See what this means",
+  callQs: [
+    ["pretend", "Did they say they were from the government, Medicare, the police, your bank or a big company?"],
+    ["family", "Did they say a family member or friend is in trouble and needs money?"],
+    ["pay", "Did they ask you to pay with gift cards, a wire transfer, cryptocurrency, a payment app or cash?"],
+    ["threat", "Did they say you would be arrested or fined, or would lose your account or benefits?"],
+    ["urgent", "Did they rush you, or tell you not to hang up?"],
+    ["secret", "Did they ask you to keep the call a secret?"],
+    ["info", "Did they ask for your Social Security number, Medicare number, bank information or a code sent to your phone?"],
+    ["prize", "Did they say you won a prize, but must pay a fee first?"],
+    ["remote", "Did they ask you to install an app or let them into your computer?"] ],
+  popTitle: "A pop-up says something is wrong with your computer",
+  stopT: "Stop. This looks like a scam.", careT: "Be careful.", noneT: "We did not find the usual warning signs.",
+  found: (n) => n === 1 ? "We found 1 warning sign." : `We found ${n} warning signs.`,
+  careBody: "Real messages can look like this too. Do not use the links or numbers in it. Check with the company or person yourself.",
+  noneBody: "That does not mean it is safe. Scammers change their words all the time. Before you click, pay or share anything, check with the company or person using a number you already know.",
+  popBody: "Real security warnings never ask you to call a phone number. Your computer is almost certainly fine.",
+  noticed: "What we noticed", todo: "What to do now",
+  steps: {
+    msg: ["Do not reply, tap links or call numbers in the message.", "Do not pay anything or share any codes or personal information.", "If you are worried it might be real, contact the company or person yourself, using a number you already know, like the one on your card or bill.", "Talk it over with someone you trust.", "Forward scam texts to 7726, then delete them. Report scams at ReportFraud.ftc.gov."],
+    call: ["Hang up. It is not rude.", "Do not call back the number that called you.", "If they said a family member is in trouble, call that person on a number you know is theirs.", "Talk to someone you trust before you pay or share anything.", "Report the call at ReportFraud.ftc.gov."],
+    pop: ["Do not call the number on the screen.", "Do not click anything inside the pop-up.", "Close the web browser. If it will not close, turn the device off and on again.", "If you already called or let someone into your computer, call your bank and change your passwords from a different device.", "Report it at ReportFraud.ftc.gov."] },
+  paidT: "Already paid or shared information?",
+  paid: ["Call your bank or card company right away. Use the number on the back of your card.", "If you shared your Social Security number, go to IdentityTheft.gov for a recovery plan.", "Call one of the helplines below. They will not judge you."],
+  helpT: "Who can help",
+  contacts: [
+    ["Someone you trust", "A family member, friend or neighbor. Talking it over helps.", ""],
+    ["Forward scam texts to 7726", "Free. It helps your phone company block the sender.", ""],
+    ["Report it to the FTC", "ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"],
+    ["Florida Attorney General Fraud Hotline", "1-866-966-7226 (1-866-9-NO-SCAM)", "tel:+18669667226"],
+    ["AARP Fraud Watch Network Helpline", "877-908-3360. Free for anyone, Monday to Friday, 8 a.m. to 8 p.m. Eastern. Translation is available.", "tel:+18779083360"],
+    ["National Elder Fraud Hotline", "833-372-8311 (833-FRAUD-11). For people 60 and older, Monday to Friday, 10 a.m. to 6 p.m. Eastern. English, Spanish and other languages.", "tel:+18333728311"] ],
+  again: "Check something else", read: "Read this out loud", stopRead: "Stop reading", print: "Print this page",
+  note: "This checker looks for common warning signs. It cannot promise that something is safe or a scam. The advice follows guidance from the Federal Trade Commission. Phone numbers were checked in December 2026.",
+  signs: {
+    app: ["Mentions a payment app or a money transfer", "Payment apps work like cash. Only send money to people you know and trust, and never to someone who contacted you first."],
+    pay: ["Asks you to pay in a way that is hard to undo", "Gift cards, wire transfers, cryptocurrency and payment apps are hard to get back. Anyone who says you must pay this way is almost always a scammer."],
+    family: ["Says someone you love is in trouble", "Scammers pretend to be a grandchild or relative who needs money fast. Voices and videos can be faked. Hang up and call that person on a number you know."],
+    remote: ["Wants to get into your computer or phone", "Never install an app or give control of your computer or phone to someone who contacted you."],
+    info: ["Asks for private information", "Honest organizations do not text, email or call to ask for your Social Security number, bank details, passwords or codes."],
+    threat: ["Threatens you", "Threats of arrest, fines, lawsuits or a closed account are meant to scare you into acting fast."],
+    urgent: ["Rushes you", "Scammers want you to act before you have time to think. Real companies give you time."],
+    prize: ["Promises a prize or money", "If you have to pay or share information to get a prize, it is not a prize. It is a scam."],
+    secret: ["Asks you to keep it secret", "Scammers do not want you to talk to anyone who could warn you. Real organizations never ask you to keep a payment secret."],
+    toll: ["Talks about a toll or a package", "Fake toll and delivery texts are very common in Florida. SunPass says it only texts from 786727. Check your account by typing sunpass.com yourself, or check a delivery in the shipper’s own app."],
+    invest: ["Promises easy money", "Guaranteed profits and easy jobs that pay a lot are common scams. Real investments never guarantee returns."],
+    pretendCall: ["Said they were from the government or a company you know", "Caller ID can be faked, and scammers often pretend to be the government or a company. Hang up and call the real number on your card, bill or the official website."],
+    pretend: ["Uses the name of {names}", "Scammers often pretend to be the government or a company you know. If you are worried, contact them yourself using a number or website you already know."],
+    link: ["Has a link", "Do not tap links in messages you did not expect. Go to the website yourself by typing the address you know."],
+    look: ["The link only looks like {names}", "The web address uses a company’s name, but it is not the company’s real website. Scammers build sites that look real to steal card numbers."],
+    callnum: ["Gives you a number to call", "Do not call numbers in messages you did not expect. Look up the real number on your card, your bill or the company’s website."] },
+  and: "and"
+},
+
+es: {
+  back: "Volver al proyecto", langs: "Idioma", bigger: "Letra más grande", normal: "Letra normal",
+  title: "¿Es una estafa?",
+  lead: "Revise un mensaje de texto, un correo, una llamada o una ventana emergente para ver si tiene señales comunes de estafa. Toma como un minuto.",
+  privacy: "Lo que escriba se queda en este dispositivo. No se envía a ningún lado.",
+  pick: "¿Qué pasó?",
+  kinds: { msg: "Recibí un mensaje de texto o un correo", call: "Recibí una llamada", pop: "Veo una ventana emergente en mi pantalla" },
+  card: "Imprimir la tarjeta de señales de alerta", help: "A quién llamar para pedir ayuda",
+  startOver: "Empezar de nuevo",
+  msgTitle: "Pegue o escriba el mensaje",
+  msgHelp: "Copie el mensaje y péguelo en el cuadro. O escriba lo que dice, palabra por palabra si puede.",
+  msgLabel: "El mensaje", check: "Revisar este mensaje", empty: "Primero pegue o escriba el mensaje.",
+  callTitle: "Cuéntenos sobre la llamada", callHelp: "Responda cada pregunta. Si no está seguro, elija No.",
+  yes: "Sí", no: "No", see: "Ver qué significa",
+  callQs: [
+    ["pretend", "¿Dijeron que llamaban del gobierno, de Medicare, de la policía, de su banco o de una empresa grande?"],
+    ["family", "¿Dijeron que un familiar o un amigo está en problemas y necesita dinero?"],
+    ["pay", "¿Le pidieron pagar con tarjetas de regalo, una transferencia de dinero, criptomonedas, una app de pago o efectivo?"],
+    ["threat", "¿Dijeron que le arrestarían, le pondrían una multa o perdería su cuenta o sus beneficios?"],
+    ["urgent", "¿Le apuraron o le dijeron que no colgara?"],
+    ["secret", "¿Le pidieron que mantuviera la llamada en secreto?"],
+    ["info", "¿Le pidieron su número de Seguro Social, su número de Medicare, datos de su banco o un código enviado a su teléfono?"],
+    ["prize", "¿Dijeron que ganó un premio, pero que primero debe pagar algo?"],
+    ["remote", "¿Le pidieron instalar una app o dejarles entrar a su computadora?"] ],
+  popTitle: "Una ventana emergente dice que algo anda mal con su computadora",
+  stopT: "Alto. Esto parece una estafa.", careT: "Tenga cuidado.", noneT: "No encontramos las señales de alerta comunes.",
+  found: (n) => n === 1 ? "Encontramos 1 señal de alerta." : `Encontramos ${n} señales de alerta.`,
+  careBody: "Los mensajes reales también pueden verse así. No use los enlaces ni los números que trae. Confirme usted mismo con la empresa o la persona.",
+  noneBody: "Eso no significa que sea seguro. Los estafadores cambian sus palabras todo el tiempo. Antes de hacer clic, pagar o compartir algo, confirme con la empresa o la persona usando un número que usted ya conozca.",
+  popBody: "Las alertas de seguridad de verdad nunca le piden llamar a un número de teléfono. Lo más seguro es que su computadora esté bien.",
+  noticed: "Lo que notamos", todo: "Qué hacer ahora",
+  steps: {
+    msg: ["No responda, no toque enlaces y no llame a números del mensaje.", "No pague nada ni comparta códigos o información personal.", "Si le preocupa que sea real, comuníquese usted mismo con la empresa o la persona, usando un número que ya conozca, como el de su tarjeta o su factura.", "Hable del tema con alguien de confianza.", "Reenvíe los mensajes de estafa al 7726 y luego bórrelos. Reporte las estafas en ReportFraud.ftc.gov."],
+    call: ["Cuelgue. No es de mala educación.", "No devuelva la llamada al número que le llamó.", "Si dijeron que un familiar está en problemas, llame a esa persona a un número que sepa que es suyo.", "Hable con alguien de confianza antes de pagar o compartir algo.", "Reporte la llamada en ReportFraud.ftc.gov."],
+    pop: ["No llame al número que aparece en la pantalla.", "No haga clic en nada dentro de la ventana.", "Cierre el navegador. Si no se cierra, apague el dispositivo y vuelva a encenderlo.", "Si ya llamó o dejó que alguien entrara a su computadora, llame a su banco y cambie sus contraseñas desde otro dispositivo.", "Repórtelo en ReportFraud.ftc.gov."] },
+  paidT: "¿Ya pagó o compartió información?",
+  paid: ["Llame a su banco o a la compañía de su tarjeta de inmediato. Use el número que está detrás de su tarjeta.", "Si compartió su número de Seguro Social, vaya a IdentityTheft.gov para un plan de recuperación.", "Llame a una de las líneas de ayuda de abajo. No le van a juzgar."],
+  helpT: "Quién puede ayudar",
+  contacts: [
+    ["Alguien de confianza", "Un familiar, un amigo o un vecino. Hablarlo ayuda.", ""],
+    ["Reenvíe los mensajes de estafa al 7726", "Es gratis. Ayuda a su compañía de teléfono a bloquear al remitente.", ""],
+    ["Repórtelo a la FTC", "ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"],
+    ["Línea contra el fraude del Fiscal General de Florida", "1-866-966-7226 (1-866-9-NO-SCAM)", "tel:+18669667226"],
+    ["Línea de ayuda de la Red contra el Fraude de AARP", "877-908-3360. Gratis para todos, de lunes a viernes, de 8 a. m. a 8 p. m., hora del Este. Hay servicio de traducción.", "tel:+18779083360"],
+    ["Línea Nacional contra el Fraude a Personas Mayores", "833-372-8311 (833-FRAUD-11). Para personas de 60 años o más, de lunes a viernes, de 10 a. m. a 6 p. m., hora del Este. En inglés, español y otros idiomas.", "tel:+18333728311"] ],
+  again: "Revisar otra cosa", read: "Leer en voz alta", stopRead: "Dejar de leer", print: "Imprimir esta página",
+  note: "Esta herramienta busca señales de alerta comunes. No puede prometer que algo sea seguro o una estafa. Los consejos siguen las guías de la Comisión Federal de Comercio. Los números de teléfono se revisaron en diciembre de 2026.",
+  signs: {
+    app: ["Menciona una app de pago o una transferencia", "Las apps de pago funcionan como dinero en efectivo. Envíe dinero solo a personas que conoce y en las que confía, y nunca a alguien que le contactó primero."],
+    pay: ["Le pide pagar de una forma difícil de recuperar", "Las tarjetas de regalo, las transferencias de dinero, las criptomonedas y las apps de pago son difíciles de recuperar. Quien le dice que pague así casi siempre es un estafador."],
+    family: ["Dice que un ser querido está en problemas", "Los estafadores se hacen pasar por un nieto o un familiar que necesita dinero rápido. Las voces y los videos se pueden falsificar. Cuelgue y llame a esa persona a un número que usted conozca."],
+    remote: ["Quiere entrar a su computadora o teléfono", "Nunca instale una app ni le dé el control de su computadora o teléfono a alguien que se comunicó con usted."],
+    info: ["Le pide información privada", "Las organizaciones honestas no le escriben ni le llaman para pedirle su número de Seguro Social, datos bancarios, contraseñas o códigos."],
+    threat: ["Le amenaza", "Las amenazas de arresto, multas, demandas o una cuenta cerrada buscan asustarle para que actúe rápido."],
+    urgent: ["Le apura", "Los estafadores quieren que actúe antes de pensarlo. Las empresas de verdad le dan tiempo."],
+    prize: ["Le promete un premio o dinero", "Si tiene que pagar o dar información para recibir un premio, no es un premio. Es una estafa."],
+    secret: ["Le pide que lo mantenga en secreto", "Los estafadores no quieren que hable con nadie que pueda advertirle. Las organizaciones de verdad nunca le piden que mantenga un pago en secreto."],
+    toll: ["Habla de un peaje o de un paquete", "Los mensajes falsos de peajes y entregas son muy comunes en Florida. SunPass dice que solo envía mensajes desde el 786727. Revise su cuenta escribiendo usted mismo sunpass.com, o revise una entrega en la app de la empresa de envíos."],
+    invest: ["Promete dinero fácil", "Las ganancias garantizadas y los trabajos fáciles que pagan mucho son estafas comunes. Las inversiones de verdad nunca garantizan ganancias."],
+    pretendCall: ["Dijeron que llamaban del gobierno o de una empresa que usted conoce", "El identificador de llamadas se puede falsificar, y los estafadores suelen hacerse pasar por el gobierno o por una empresa. Cuelgue y llame al número real que aparece en su tarjeta, su factura o el sitio web oficial."],
+    pretend: ["Usa el nombre de {names}", "Los estafadores suelen hacerse pasar por el gobierno o por una empresa que usted conoce. Si le preocupa, comuníquese usted mismo con un número o sitio web que ya conozca."],
+    link: ["Tiene un enlace", "No toque enlaces en mensajes que no esperaba. Vaya usted mismo al sitio web escribiendo la dirección que conoce."],
+    look: ["El enlace solo se parece a {names}", "La dirección web usa el nombre de una empresa, pero no es su sitio web real. Los estafadores crean sitios que parecen reales para robar números de tarjeta."],
+    callnum: ["Le da un número para llamar", "No llame a números que vienen en mensajes inesperados. Busque el número real en su tarjeta, su factura o el sitio web de la empresa."] },
+  and: "y"
+},
+
+ht: {
+  back: "Retounen nan pwojè a", langs: "Lang", bigger: "Pi gwo lèt", normal: "Lèt nòmal",
+  title: "Èske se yon eskwokri?",
+  lead: "Tcheke yon mesaj, yon imèl, yon apèl oswa yon fenèt ki parèt sou ekran an pou siy danje ki komen. Sa pran anviwon yon minit.",
+  privacy: "Sa ou ekri rete sou aparèy sa a. Pa gen anyen ki voye okenn kote.",
+  pick: "Kisa k te pase?",
+  kinds: { msg: "Mwen resevwa yon mesaj tèks oswa yon imèl", call: "Mwen resevwa yon apèl", pop: "Mwen wè yon fenèt ki parèt sou ekran mwen" },
+  card: "Enprime kat siy danje yo", help: "Kiyès pou rele pou jwenn èd",
+  startOver: "Rekòmanse",
+  msgTitle: "Kole oswa ekri mesaj la",
+  msgHelp: "Kopye mesaj la epi kole l nan bwat la. Oswa ekri sa l di, mo pou mo si ou kapab.",
+  msgLabel: "Mesaj la", check: "Tcheke mesaj sa a", empty: "Tanpri kole oswa ekri mesaj la anvan.",
+  callTitle: "Pale nou de apèl la", callHelp: "Reponn chak kesyon. Si ou pa sèten, chwazi Non.",
+  yes: "Wi", no: "Non", see: "Wè sa sa vle di",
+  callQs: [
+    ["pretend", "Èske yo te di yo soti nan gouvènman an, Medicare, lapolis, bank ou oswa yon gwo konpayi?"],
+    ["family", "Èske yo te di yon fanmi oswa yon zanmi gen pwoblèm epi li bezwen lajan?"],
+    ["pay", "Èske yo te mande w peye ak kat kado, transfè lajan, kriptomonnen, yon aplikasyon pou peye oswa lajan kach?"],
+    ["threat", "Èske yo te di yo t ap arete w, ba w amann, oswa ou t ap pèdi kont ou oswa benefis ou?"],
+    ["urgent", "Èske yo te prese w, oswa di w pa rakwoche?"],
+    ["secret", "Èske yo te mande w kenbe apèl la sekrè?"],
+    ["info", "Èske yo te mande nimewo Sekirite Sosyal ou, nimewo Medicare ou, enfòmasyon labank ou oswa yon kòd yo voye sou telefòn ou?"],
+    ["prize", "Èske yo te di ou genyen yon pri, men fòk ou peye yon frè anvan?"],
+    ["remote", "Èske yo te mande w enstale yon aplikasyon oswa kite yo antre nan òdinatè w?"] ],
+  popTitle: "Yon fenèt di gen yon bagay ki pa bon ak òdinatè w",
+  stopT: "Rete. Sa sanble yon eskwokri.", careT: "Fè atansyon.", noneT: "Nou pa jwenn siy danje yo konn wè yo.",
+  found: (n) => n === 1 ? "Nou jwenn 1 siy danje." : `Nou jwenn ${n} siy danje.`,
+  careBody: "Vrè mesaj ka sanble konsa tou. Pa sèvi ak lyen oswa nimewo ki ladan l. Tcheke ak konpayi a oswa moun nan ou menm.",
+  noneBody: "Sa pa vle di li an sekirite. Eskwò yo chanje mo yo tout tan. Anvan ou klike, peye oswa pataje anyen, tcheke ak konpayi a oswa moun nan avèk yon nimewo ou deja konnen.",
+  popBody: "Vrè avètisman sekirite pa janm mande w rele yon nimewo telefòn. Òdinatè w gen anpil chans pa gen okenn pwoblèm.",
+  noticed: "Sa nou remake", todo: "Kisa pou w fè kounye a",
+  steps: {
+    msg: ["Pa reponn, pa peze lyen epi pa rele nimewo ki nan mesaj la.", "Pa peye anyen epi pa pataje okenn kòd ni enfòmasyon pèsonèl.", "Si w pè li ka vre, kontakte konpayi a oswa moun nan ou menm, ak yon nimewo ou deja konnen, tankou sa ki sou kat ou oswa bòdwo ou.", "Pale sa ak yon moun ou fè konfyans.", "Voye mesaj eskwokri yo bay 7726, epi efase yo. Rapòte eskwokri nan ReportFraud.ftc.gov."],
+    call: ["Rakwoche. Se pa malelve.", "Pa rele nimewo ki te rele w la.", "Si yo te di yon fanmi gen pwoblèm, rele moun sa a nan yon nimewo ou konnen ki pou li.", "Pale ak yon moun ou fè konfyans anvan ou peye oswa pataje anyen.", "Rapòte apèl la nan ReportFraud.ftc.gov."],
+    pop: ["Pa rele nimewo ki sou ekran an.", "Pa klike sou anyen nan fenèt la.", "Fèmen navigatè entènèt la. Si li pa vle fèmen, etenn aparèy la epi limen l ankò.", "Si ou te deja rele oswa kite yon moun antre nan òdinatè w, rele bank ou epi chanje modpas ou yo sou yon lòt aparèy.", "Rapòte sa nan ReportFraud.ftc.gov."] },
+  paidT: "Ou deja peye oswa pataje enfòmasyon?",
+  paid: ["Rele bank ou oswa konpayi kat ou touswit. Sèvi ak nimewo ki dèyè kat ou.", "Si ou te pataje nimewo Sekirite Sosyal ou, ale sou IdentityTheft.gov pou jwenn yon plan pou rekipere.", "Rele youn nan liy èd ki anba yo. Yo p ap jije w."],
+  helpT: "Kiyès ki ka ede",
+  contacts: [
+    ["Yon moun ou fè konfyans", "Yon fanmi, yon zanmi oswa yon vwazen. Pale sou sa ede.", ""],
+    ["Voye mesaj eskwokri yo bay 7726", "Li gratis. Li ede konpayi telefòn ou bloke moun ki voye l la.", ""],
+    ["Rapòte sa bay FTC", "ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"],
+    ["Liy kont fwod Pwokirè Jeneral Florid", "1-866-966-7226 (1-866-9-NO-SCAM)", "tel:+18669667226"],
+    ["Liy èd AARP Fraud Watch Network", "877-908-3360. Gratis pou tout moun, lendi rive vandredi, 8 a.m. rive 8 p.m., lè Lès. Gen sèvis tradiksyon.", "tel:+18779083360"],
+    ["Liy Nasyonal kont Fwod sou Granmoun", "833-372-8311 (833-FRAUD-11). Pou moun ki gen 60 an oswa plis, lendi rive vandredi, 10 a.m. rive 6 p.m., lè Lès. Angle, panyòl ak lòt lang.", "tel:+18333728311"] ],
+  again: "Tcheke yon lòt bagay", read: "Li sa a fò", stopRead: "Sispann li", print: "Enprime paj sa a",
+  note: "Zouti sa a chèche siy danje ki komen. Li pa ka pwomèt yon bagay an sekirite oswa se yon eskwokri. Konsèy yo swiv gid Komisyon Federal Komès la. Nou te tcheke nimewo telefòn yo an desanm 2026.",
+  signs: {
+    app: ["Li pale de yon aplikasyon pou peye oswa yon transfè lajan", "Aplikasyon pou peye yo tankou lajan kach. Voye lajan sèlman bay moun ou konnen epi ou fè konfyans, epi pa janm bay yon moun ki kontakte w anvan."],
+    pay: ["Li mande w peye yon fason ki difisil pou anile", "Kat kado, transfè lajan, kriptomonnen ak aplikasyon pou peye difisil pou rekipere. Moun ki di ou fòk ou peye konsa prèske toujou se yon eskwò."],
+    family: ["Li di yon moun ou renmen gen pwoblèm", "Eskwò yo fè kòmsi yo se yon pitit pitit oswa yon fanmi ki bezwen lajan vit. Yo ka fè fo vwa ak fo videyo. Rakwoche epi rele moun nan nan yon nimewo ou konnen."],
+    remote: ["Li vle antre nan òdinatè oswa telefòn ou", "Pa janm enstale yon aplikasyon ni bay kontwòl òdinatè oswa telefòn ou bay yon moun ki kontakte w."],
+    info: ["Li mande enfòmasyon prive", "Òganizasyon onèt pa voye mesaj, imèl oswa rele pou mande nimewo Sekirite Sosyal ou, enfòmasyon labank ou, modpas oswa kòd ou."],
+    threat: ["Li menase w", "Menas arestasyon, amann, pwosè oswa yon kont ki fèmen se pou fè w pè pou w aji vit."],
+    urgent: ["Li prese w", "Eskwò yo vle ou aji anvan ou gen tan reflechi. Vrè konpayi ba ou tan."],
+    prize: ["Li pwomèt yon pri oswa lajan", "Si ou dwe peye oswa bay enfòmasyon pou w resevwa yon pri, se pa yon pri. Se yon eskwokri."],
+    secret: ["Li mande w kenbe sa sekrè", "Eskwò yo pa vle ou pale ak pèsonn ki ta ka avèti w. Vrè òganizasyon pa janm mande w kenbe yon peman sekrè."],
+    toll: ["Li pale de yon peyaj oswa yon pakè", "Fo mesaj peyaj ak livrezon komen anpil nan Florid. SunPass di li voye mesaj sèlman soti nan 786727. Tcheke kont ou lè w tape sunpass.com ou menm, oswa tcheke yon livrezon nan aplikasyon konpayi livrezon an."],
+    invest: ["Li pwomèt lajan fasil", "Benefis garanti ak travay fasil ki peye anpil se eskwokri ki komen. Vrè envestisman pa janm garanti benefis."],
+    pretendCall: ["Yo te di yo soti nan gouvènman an oswa yon konpayi ou konnen", "Yo ka fè fo nimewo parèt sou telefòn ou, epi eskwò yo souvan fè kòmsi yo se gouvènman an oswa yon konpayi. Rakwoche epi rele vrè nimewo ki sou kat ou, bòdwo ou oswa sit ofisyèl la."],
+    pretend: ["Li sèvi ak non {names}", "Eskwò yo souvan fè kòmsi yo se gouvènman an oswa yon konpayi ou konnen. Si sa enkyete w, kontakte yo ou menm ak yon nimewo oswa sit entènèt ou deja konnen."],
+    link: ["Li gen yon lyen", "Pa peze lyen nan mesaj ou pa t ap tann. Ale sou sit entènèt la ou menm lè w tape adrès ou konnen an."],
+    look: ["Lyen an sèlman sanble ak {names}", "Adrès sit la sèvi ak non yon konpayi, men se pa vrè sit konpayi an. Eskwò yo fè sit ki sanble vre pou yo vòlè nimewo kat."],
+    callnum: ["Li ba w yon nimewo pou rele", "Pa rele nimewo ki nan mesaj ou pa t ap tann. Chèche vrè nimewo a sou kat ou, bòdwo ou oswa sit entènèt konpayi an."] },
+  and: "ak"
+}
+};
+
+/* ---------- checking a message ---------- */
+const plain = (s) => (" " + s + " ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+const hasWord = (text, w) => {
+  let k = plain(w).trim(); const prefix = k.endsWith("*"); if (prefix) k = k.slice(0, -1);
+  const re = new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (prefix ? "" : "(?=$|[^a-z0-9])"));
+  return re.test(text);
+};
+const URL_RE = /\b((?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|net|org|info|top|xyz|io|co|us|ly|site|online|live|click|link|app|me|gov|icu|vip|shop|cc)(?:\/[^\s]*)?)/gi;
+const PHONE_RE = /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/;
+
+function checkMessage(raw) {
+  const text = plain(raw), found = new Map();
+  for (const s of SIGNS) if (s.words.length && s.words.some((w) => hasWord(text, w))) found.set(s.id, {});
+  if (/(code|codigo|kod)\s*(is|es|se|:)?\s*\d{4,8}/.test(text) && !/(send|reply|give|share it with|read|envie|enviar|responda|dele|voye|bay)\b[^.]{0,30}(code|codigo|kod)/.test(text)) found.delete("info");
+  const names = NAMES.filter(([k]) => hasWord(text, k)).map(([, n]) => n);
+  if (names.length) found.set("pretend", { names: [...new Set(names)] });
+  const urls = (raw.match(URL_RE) || []).filter((u) => !/^\d+(\.\d+)+$/.test(u));
+  if (urls.length || /\bbit\.ly|tinyurl|t\.co\//i.test(raw)) found.set("link", {});
+  const fakes = [];
+  for (const u of urls) {
+    const host = u.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+    const flat = host.replace(/-/g, "");
+    for (const [brand, real] of Object.entries(OFFICIAL)) {
+      if (!flat.includes(brand)) continue;
+      const ok = real.some((r) => host === r || host.endsWith("." + r));
+      if (!ok) fakes.push(NAMES.find(([k]) => k.replace(/[- ]/g, "") === brand || k === brand)?.[1] || brand);
+    }
+  }
+  if (fakes.length) found.set("look", { names: [...new Set(fakes)] });
+  if (PHONE_RE.test(raw) && /\b(call|llame|llamar|rele|contact|contacte)\b/i.test(plain(raw))) found.set("callnum", {});
+  return found;
+}
+
+/* ---------- state ---------- */
+const S = { lang: "en", view: "home", msg: "", answers: {}, found: null, kind: "", reading: false };
+const app = document.getElementById("app");
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const L = () => T[S.lang];
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+const listJoin = (arr) => arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " " + L().and + " " + arr[arr.length - 1];
+
+const ICONS = {
+  msg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="6" fill="#E8F0FD" stroke="#14213D" stroke-width="3"/><path d="M14 36 L12 44 L22 36" fill="#E8F0FD" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><path d="M13 18 H35 M13 26 H28" stroke="#0B57D0" stroke-width="3" stroke-linecap="round"/></svg>',
+  call: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5 L20 5 L23 15 L18 19 C20 25 23 28 29 30 L33 25 L43 28 L43 34 C43 39 39 43 34 43 C17 42 6 31 5 14 C5 9 9 5 14 5 Z" fill="#E8F0FD" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/></svg>',
+  pop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="28" rx="4" fill="#fff" stroke="#14213D" stroke-width="3"/><path d="M17 41 H31 M24 35 V41" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><rect x="13" y="13" width="22" height="15" rx="2" fill="#FCEAEA" stroke="#A51C1C" stroke-width="3"/><path d="M24 16 V22 M24 25 V25.5" stroke="#A51C1C" stroke-width="3" stroke-linecap="round"/></svg>',
+  lock: '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="3" fill="#0B57D0"/><path d="M9 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="#0B57D0" stroke-width="3"/></svg>',
+  stop: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M24 4 H52 L72 24 V52 L52 72 H24 L4 52 V24 Z" fill="#A51C1C"/><path d="M38 20 V42 M38 52 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>',
+  care: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 6 L72 68 H4 Z" fill="#F5B02E" stroke="#7A4A00" stroke-width="4" stroke-linejoin="round"/><path d="M38 28 V48 M38 57 V58" stroke="#14213D" stroke-width="7" stroke-linecap="round"/></svg>',
+  none: '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="#0B57D0"/><path d="M38 22 V24 M38 34 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>'
+};
+
+function setLang(lang) {
+  if (!T[lang]) return;
+  S.lang = lang; store("scam-check-lang", lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll("#langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("#langs").setAttribute("aria-label", L().langs);
+  $("#back span").textContent = L().back;
+  document.title = L().title;
+  sizeLabel(); stopReading(); render();
+}
+function sizeLabel() { const big = document.documentElement.classList.contains("big"); $("#size").textContent = big ? L().normal : L().bigger; $("#size").setAttribute("aria-pressed", String(big)); }
+$("#size").onclick = () => { document.documentElement.classList.toggle("big"); store("scam-check-big", document.documentElement.classList.contains("big") ? "1" : ""); sizeLabel(); };
+
+function go(view) { S.view = view; stopReading(); render(); app.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+
+/* ---------- screens ---------- */
+function render() {
+  const t = L();
+  if (S.view === "home") {
+    app.innerHTML = `<h1>${esc(t.title)}</h1><p class="lead">${esc(t.lead)}</p>
+      <p class="private">${ICONS.lock}<span>${esc(t.privacy)}</span></p>
+      <section class="pick" aria-labelledby="ph"><h2 id="ph">${esc(t.pick)}</h2>
+      <ul class="big">${["msg", "call", "pop"].map((k) => `<li><button class="bigbtn" data-k="${k}">${ICONS[k]}<span>${esc(t.kinds[k])}</span><span class="go" aria-hidden="true">&rarr;</span></button></li>`).join("")}</ul></section>
+      <p class="after-pick"><a href="card.html?lang=${S.lang}">${esc(t.card)}</a><a href="#help" id="tohelp">${esc(t.help)}</a></p>
+      ${helpBlock()}<p class="note">${esc(t.note)}</p>`;
+    app.querySelectorAll(".bigbtn").forEach((b) => b.onclick = () => {
+      S.kind = b.dataset.k;
+      if (S.kind === "pop") { S.found = new Map([["remote", {}], ["callnum", {}]]); go("result"); }
+      else go(S.kind);
+    });
+    $("#tohelp").onclick = (e) => { e.preventDefault(); $("#help").scrollIntoView(); $("#help h2").focus(); };
+    return;
+  }
+  if (S.view === "msg") {
+    app.innerHTML = `<button class="backlink" id="bk">&larr; ${esc(t.startOver)}</button>
+      <h1>${esc(t.msgTitle)}</h1><p class="lead">${esc(t.msgHelp)}</p>
+      <label class="big-label" for="m">${esc(t.msgLabel)}</label><textarea id="m" spellcheck="false" autocomplete="off">${esc(S.msg)}</textarea>
+      <p class="err" id="er" role="alert"></p>
+      <p class="private">${ICONS.lock}<span>${esc(t.privacy)}</span></p>
+      <div class="row"><button class="btn" id="ck">${esc(t.check)}</button></div>`;
+    $("#bk").onclick = () => go("home");
+    $("#m").oninput = (e) => { S.msg = e.target.value; };
+    $("#ck").onclick = () => {
+      if (!S.msg.trim()) { $("#er").textContent = t.empty; $("#m").focus(); return; }
+      S.found = checkMessage(S.msg); go("result");
+    };
+    return;
+  }
+  if (S.view === "call") {
+    app.innerHTML = `<button class="backlink" id="bk">&larr; ${esc(t.startOver)}</button>
+      <h1>${esc(t.callTitle)}</h1><p class="lead">${esc(t.callHelp)}</p>
+      <ul class="qs">${t.callQs.map(([id, q], i) => `<li><p class="qt" id="q${i}">${esc(q)}</p><div class="yn" role="group" aria-labelledby="q${i}">
+        <button type="button" data-id="${id}" data-v="1" aria-pressed="${S.answers[id] === true}">${esc(t.yes)}</button>
+        <button type="button" data-id="${id}" data-v="0" aria-pressed="${S.answers[id] === false}">${esc(t.no)}</button></div></li>`).join("")}</ul>
+      <div class="row"><button class="btn" id="see">${esc(t.see)}</button></div>`;
+    $("#bk").onclick = () => go("home");
+    app.querySelectorAll(".yn button").forEach((b) => b.onclick = () => {
+      S.answers[b.dataset.id] = b.dataset.v === "1";
+      b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    });
+    $("#see").onclick = () => { S.found = new Map(Object.entries(S.answers).filter(([, v]) => v).map(([k]) => [k, {}])); go("result"); };
+    return;
+  }
+  if (S.view === "result") result();
+}
+
+function result() {
+  const t = L(), f = S.found || new Map(), n = f.size;
+  const kindOf = (k) => SIGNS.find((s) => s.id === k) || {};
+  const strong = [...f.keys()].some((k) => kindOf(k).strong);
+  const medium = [...f.keys()].filter((k) => !kindOf(k).strong && !kindOf(k).weak).length;
+  const weak = [...f.keys()].filter((k) => kindOf(k).weak).length;
+  const level = S.kind === "pop" || strong || medium >= 2 || (medium && weak) || (S.kind === "call" && medium) ? "stop" : medium || weak ? "care" : "none";
+  const head = S.kind === "pop" ? t.popTitle : level === "stop" ? t.stopT : level === "care" ? t.careT : t.noneT;
+  const body = S.kind === "pop" ? t.popBody : level === "none" ? t.noneBody : level === "care" ? t.found(n) + " " + t.careBody : t.found(n);
+  const order = ["pay", "family", "remote", "look", "app", "info", "threat", "urgent", "secret", "prize", "invest", "toll", "callnum", "pretend", "link"];
+  const items = order.filter((k) => f.has(k)).map((k) => {
+    const [h, p] = k === "pretend" && S.kind === "call" ? t.signs.pretendCall : t.signs[k], names = (f.get(k).names || []);
+    return `<li class="${level === "care" ? "care" : ""}"><h3>${esc(h.replace("{names}", listJoin(names) || "…"))}</h3><p>${esc(p)}</p></li>`;
+  }).join("");
+  const steps = t.steps[S.kind === "call" ? "call" : S.kind === "pop" ? "pop" : "msg"];
+  app.innerHTML = `<button class="backlink" id="bk">&larr; ${esc(t.startOver)}</button>
+    <div id="readme">
+    <div class="verdict ${level}" role="status">${ICONS[level]}<div><h1 tabindex="-1" id="vh" style="font-size:1.65rem">${esc(head)}</h1><p>${esc(body)}</p></div></div>
+    ${items && S.kind !== "pop" ? `<section class="part"><h2>${esc(t.noticed)}</h2><ul class="signs">${items}</ul></section>` : ""}
+    <section class="part"><h2>${esc(t.todo)}</h2><ol class="steps">${steps.map((s) => `<li>${linkify(s)}</li>`).join("")}</ol></section>
+    <section class="part"><h2>${esc(t.paidT)}</h2><ul class="steps">${t.paid.map((s) => `<li>${linkify(s)}</li>`).join("")}</ul></section>
+    </div>
+    <div class="row"><button class="btn" id="again">${esc(t.again)}</button><button class="btn ghost" id="rd" ${"speechSynthesis" in window && voiceFor(S.lang) ? "" : "hidden"}>${esc(t.read)}</button><button class="btn ghost" id="pr">${esc(t.print)}</button></div>
+    ${helpBlock()}<p class="note">${esc(t.note)}</p>`;
+  $("#bk").onclick = () => go("home");
+  $("#again").onclick = () => { S.msg = ""; S.answers = {}; S.found = null; go("home"); };
+  $("#pr").onclick = () => window.print();
+  $("#rd").onclick = () => S.reading ? stopReading() : speak($("#readme").innerText);
+  setTimeout(() => { const h = $("#vh"); if (h) h.focus(); }, 30);
+}
+
+function linkify(s) {
+  return esc(s).replace(/ReportFraud\.ftc\.gov/g, '<a href="https://reportfraud.ftc.gov/" rel="noopener" target="_blank">ReportFraud.ftc.gov</a>')
+    .replace(/IdentityTheft\.gov/g, '<a href="https://www.identitytheft.gov/" rel="noopener" target="_blank">IdentityTheft.gov</a>');
+}
+
+function helpBlock() {
+  const t = L();
+  return `<section class="part" id="help" aria-labelledby="hh"><h2 id="hh" tabindex="-1">${esc(t.helpT)}</h2><ul class="contacts">${t.contacts.map(([n, d, href]) => {
+    const main = href ? `<a href="${href}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(d.split(". ")[0])}</a>${d.includes(". ") ? `<span> ${esc(d.slice(d.indexOf(". ") + 1))}</span>` : ""}` : esc(d);
+    return `<li><b>${esc(n)}</b>${main}</li>`; }).join("")}</ul></section>`;
+}
+
+/* ---------- read aloud ---------- */
+function voiceFor(lang) {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  return vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang));
+}
+function speak(text) {
+  const v = voiceFor(S.lang); if (!v) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.9;
+  u.onend = stopReading; S.reading = true; $("#rd").textContent = L().stopRead;
+  speechSynthesis.speak(u);
+}
+function stopReading() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  S.reading = false; const b = $("#rd"); if (b) b.textContent = L().read;
+}
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { if (S.view === "result") { const b = $("#rd"); if (b) b.hidden = !voiceFor(S.lang); } };
+
+document.querySelectorAll("#langs button").forEach((b) => b.onclick = () => setLang(b.dataset.lang));
+if (read("scam-check-big")) document.documentElement.classList.add("big");
+const urlLang = new URLSearchParams(location.search).get("lang");
+const nav = (navigator.language || "en").slice(0, 2);
+setLang(T[urlLang] ? urlLang : T[read("scam-check-lang")] ? read("scam-check-lang") : T[nav] ? nav : "en");
+window.__checkMessage = checkMessage;
+})();
+</script>
+</body>
+</html>
