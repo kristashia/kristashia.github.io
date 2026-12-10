@@ -8,33 +8,34 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#123B4A;--sea:#13958F;--hib:#D93D72;--sand:#FFF4DE;--line:#E9D6B0;--head:"Baloo 2","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif}
+:root{--ink:#12151C;--body:#3A3F4A;--mut:#5F646D;--line:#DFD7CB;--blue:#1F5A94;--navy:#0B2A43;--coral:#F2765A;--coraltx:#B4432A;--serif:Fraunces,Georgia,serif;--sans:"Inter Tight","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#EFE6D3;color:var(--ink);font:400 17px/1.45 var(--body)}
+body{margin:0;background:#EFE9DF;color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px}
-.bar a,.bar button{min-height:46px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 16px var(--body);text-decoration:none;cursor:pointer}
+.bar a,.bar button{min-height:46px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
 .bar [aria-current="true"]{background:var(--ink);color:#fff}
-.bar .print{background:var(--sea);border-color:var(--sea);color:#fff}
-.doc{width:8.5in;margin:0 auto 30px;padding:.55in .6in;background:#fff;box-shadow:0 2px 14px rgba(18,59,74,.18)}
-header{display:flex;gap:18px;align-items:center;padding-bottom:14px;border-bottom:4px solid var(--sea)}
-header svg{flex:none;width:92px}
-h1{margin:0;font:800 40px/1.02 var(--head);letter-spacing:-.01em}
-.sub{margin:6px 0 0;font-size:19px}
-.grid{columns:2;column-gap:28px;margin-top:16px}
+.bar .print{background:var(--navy);border-color:var(--navy);color:#F6F3EE}
+.doc{width:8.5in;margin:0 auto 30px;padding:.55in .6in;background:#fff;box-shadow:0 2px 14px rgba(11,42,67,.14)}
+header{display:flex;gap:18px;align-items:center;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+header svg{flex:none;width:88px}
+h1{margin:0;font:400 42px/1.04 var(--serif);letter-spacing:-.03em}
+.sub{margin:6px 0 0;font-size:18px;color:var(--body)}
+.grid{columns:2;column-gap:30px;margin-top:16px}
 section{break-inside:avoid;margin:0 0 14px}
-h2{margin:0;font:800 21px/1.15 var(--head);color:var(--sea)}
-section p{margin:4px 0 0}
-section.urgent{padding:12px 14px;border:3px solid var(--hib);border-radius:12px;background:#FDF0F4}
-section.urgent h2{color:var(--hib)}
-footer{margin-top:6px;padding-top:12px;border-top:2px solid var(--line);font-size:14px}
-footer b{font-size:16px}
+h2{margin:0;font:600 17px/1.25 var(--sans);letter-spacing:-.01em;color:var(--blue)}
+section p{margin:3px 0 0;color:var(--body)}
+section.urgent{padding:12px 14px;border-left:5px solid var(--coral);background:#FCE6DF}
+section.urgent h2{color:var(--coraltx)}
+section.urgent p{color:var(--ink)}
+footer{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer b{font-size:16px;color:var(--ink)}
 @media screen and (max-width:8.6in){.doc{width:auto;margin:0 10px 20px;padding:22px}.grid{columns:1}header svg{width:70px}}
 @media print{
   @page{size:letter;margin:.45in .5in}
   body{background:#fff;font-size:15px;line-height:1.4}
-  h1{font-size:36px}
+  h1{font-size:38px}
   section{margin-bottom:11px}
   header{padding-bottom:10px}
   .grid{margin-top:12px}
@@ -92,7 +93,7 @@ ht: { print: "Enprime gid sa a", title: "Sekirite sou entènèt lakay", sub: "Yo
   play: "Jwe Kokiy Sekirite Pixel ansanm", playUrl: "Gratis an angle, panyòl ak kreyòl ayisyen sou kristashia.com/play/safe-shell",
   src: "Dapre gid Komisyon Federal Komès la (ftc.gov/KidsOnline) ak Sant Nasyonal pou Timoun ki Disparèt ak Timoun yo Eksplwate. Nou te tcheke l an desanm 2026." }
 };
-const PIXEL = '<svg viewBox="0 0 240 200" aria-hidden="true"><path d="M86 176 C62 120 96 46 160 44 C214 44 236 108 212 160 C204 176 190 180 176 180 Z" fill="#13958F" stroke="#123B4A" stroke-width="5"/><path d="M118 168 C108 124 132 84 168 86 C196 88 204 122 190 146 C180 162 158 162 152 146 C146 132 156 120 168 122" fill="none" stroke="#BFEDE8" stroke-width="8" stroke-linecap="round"/><ellipse cx="88" cy="146" rx="46" ry="34" fill="#FF7A4D" stroke="#123B4A" stroke-width="5"/><path d="M70 150 Q86 164 104 150" fill="none" stroke="#123B4A" stroke-width="5" stroke-linecap="round"/><path d="M78 118 L70 82 M100 118 L108 82" stroke="#FF7A4D" stroke-width="8" stroke-linecap="round"/><circle cx="68" cy="72" r="15" fill="#fff" stroke="#123B4A" stroke-width="5"/><circle cx="72" cy="74" r="6.5" fill="#123B4A"/><circle cx="110" cy="72" r="15" fill="#fff" stroke="#123B4A" stroke-width="5"/><circle cx="114" cy="74" r="6.5" fill="#123B4A"/></svg>';
+const PIXEL = '<svg viewBox="0 0 240 200" aria-hidden="true"><path d="M86 176 C62 120 96 46 160 44 C214 44 236 108 212 160 C204 176 190 180 176 180 Z" fill="#0B2A43" stroke="#12151C" stroke-width="5"/><path d="M118 168 C108 124 132 84 168 86 C196 88 204 122 190 146 C180 162 158 162 152 146 C146 132 156 120 168 122" fill="none" stroke="#E3EEF8" stroke-width="8" stroke-linecap="round"/><ellipse cx="88" cy="146" rx="46" ry="34" fill="#F2765A" stroke="#12151C" stroke-width="5"/><path d="M70 150 Q86 164 104 150" fill="none" stroke="#12151C" stroke-width="5" stroke-linecap="round"/><path d="M78 118 L70 82 M100 118 L108 82" stroke="#F2765A" stroke-width="8" stroke-linecap="round"/><circle cx="68" cy="72" r="15" fill="#fff" stroke="#12151C" stroke-width="5"/><circle cx="72" cy="74" r="6.5" fill="#12151C"/><circle cx="110" cy="72" r="15" fill="#fff" stroke="#12151C" stroke-width="5"/><circle cx="114" cy="74" r="6.5" fill="#12151C"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const q = new URLSearchParams(location.search).get("lang");
 const lang = T[q] ? q : "en", t = T[lang];

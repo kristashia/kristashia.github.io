@@ -8,33 +8,33 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#14213D;--red:#A51C1C;--blue:#0B57D0;--line:#9AA6BC;--font:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+:root{--ink:#12151C;--red:#B3261E;--blue:#1F5A94;--navy:#0B2A43;--line:#DFD7CB;--font:"Inter Tight","Helvetica Neue",Arial,sans-serif;--serif:Fraunces,Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:#E9ECF2;color:var(--ink);font:400 19px/1.4 var(--font)}
+body{margin:0;background:#EFE9DF;color:var(--ink);font:400 19px/1.4 var(--font)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px}
-.bar a,.bar button{min-height:48px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 16px var(--font);text-decoration:none;cursor:pointer}
+.bar a,.bar button{min-height:48px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 16px var(--font);text-decoration:none;cursor:pointer}
 .bar [aria-current="true"]{background:var(--ink);color:#fff}
-.bar .print{background:var(--blue);border-color:var(--blue);color:#fff}
-.sheet{width:8.5in;height:11in;overflow:hidden;margin:0 auto 30px;padding:.5in .55in;background:#fff;box-shadow:0 2px 14px rgba(20,33,61,.18);display:flex;flex-direction:column}
-h1{margin:0;font-size:46px;line-height:1.05}
+.bar .print{background:var(--navy);border-color:var(--navy);color:#F6F3EE}
+.sheet{width:8.5in;height:11in;overflow:hidden;margin:0 auto 30px;padding:.5in .55in;background:#fff;box-shadow:0 2px 14px rgba(11,42,67,.14);display:flex;flex-direction:column}
+h1{margin:0;font:400 50px/1.04 var(--serif);letter-spacing:-.03em}
 .sub{margin:8px 0 0;font-size:25px}
 .signs{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0;padding:0;list-style:none}
-.signs li{border:3px solid var(--ink);border-radius:12px;padding:10px 16px}
-.signs b{display:block;font-size:29px;line-height:1.15}
+.signs li{border-top:1.5px solid var(--ink);padding:10px 2px 4px}
+.signs b{display:block;font:400 32px/1.12 var(--serif);letter-spacing:-.02em}
 .signs span{display:block;margin-top:2px;font-size:23px;line-height:1.3}
-.never{margin-top:16px;padding:12px 18px;border:4px solid var(--red);border-radius:12px}
-.never h2,.do h2,.call h2{margin:0;font-size:30px}
+.never{margin-top:18px;padding:12px 18px;border-left:8px solid var(--red);background:#FBE9E7}
+.never h2,.do h2,.call h2{margin:0;font:400 32px/1.1 var(--serif);letter-spacing:-.02em}
 .never h2{color:var(--red)}
 .never ul,.do ul{margin:6px 0 0;padding-left:1.1em;font-size:23px;line-height:1.3}
 .never li+li,.do li+li{margin-top:4px}
 .do ul{font-size:23px;margin-top:8px}.do li+li{margin-top:6px}
 .call table{width:100%;border-collapse:collapse;margin-top:8px;font-size:22px;line-height:1.28}
-.call td{padding:10px 0;border-bottom:2px solid var(--line);vertical-align:top}
+.call td{padding:10px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
 .call td:last-child{text-align:right;font-weight:700;font-size:28px;white-space:nowrap;padding-left:16px}
-.side{margin:0 0 6px;font-size:18px;font-weight:700;color:#3D4A63}
-.foot{margin-top:auto;padding-top:12px;font-size:17px;color:#3D4A63}
+.side{margin:0 0 6px;font-size:18px;font-weight:600;color:#5F646D}
+.foot{margin-top:auto;padding-top:12px;font-size:17px;color:#5F646D}
 @media screen and (max-width:8.6in){.sheet{width:auto;min-height:0;margin:0 10px 20px;padding:22px}.signs{grid-template-columns:1fr}.call td:last-child{white-space:normal;font-size:26px}.sheet{height:auto}}
 @media print{
   @page{size:letter;margin:0}
@@ -85,7 +85,7 @@ document.getElementById("front").innerHTML = `<p class="side">${esc(t.side1)}</p
   <ol class="signs">${t.signs.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ol>
   <section class="never"><h2>${esc(t.neverH)}</h2><ul>${t.never.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
   <p class="foot">${esc(t.turn)}</p>`;
-document.getElementById("back").innerHTML = `<p class="side">${esc(t.side2)}</p><section class="do"><h1>${esc(t.doH)}</h1><ul>${t.dos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section><section class="call"><h2 style="margin-top:18px;font-size:34px">${esc(t.callH)}</h2><p class="sub">${esc(t.callSub)}</p>
+document.getElementById("back").innerHTML = `<p class="side">${esc(t.side2)}</p><section class="do"><h1>${esc(t.doH)}</h1><ul>${t.dos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section><section class="call"><h2 style="margin-top:22px;font-size:38px">${esc(t.callH)}</h2><p class="sub">${esc(t.callSub)}</p>
   <table>${t.calls.map(([w, n]) => `<tr><td>${esc(w)}</td><td>${esc(n)}</td></tr>`).join("")}</table></section>
   <p class="foot">${esc(t.foot)}</p>`;
 })();

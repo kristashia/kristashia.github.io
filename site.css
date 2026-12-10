@@ -448,6 +448,6 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .beyond .bintro{font-size:1.15rem;line-height:1.75;color:var(--body);max-width:36em;margin:0 0 8px}
 .beyond .trow p{max-width:40em}
 .beyond .trow a{color:var(--blue);font-weight:600}
-.c-teach{--cc:#FFF1DA;--ct:#123B4A;--ca:#0E7C77}
-.t-shell{--pc:#FFF4DE;--pt:#123B4A;--pb:#3C5F6C;--pa:#0E7C77;--pn:#F3D9A8;--sn:#FFC43D}
-.t-scam{--pc:#EEF3FB;--pt:#14213D;--pb:#3D4A63;--pa:#0B57D0;--pn:#C9D6EE;--sn:#9DB8E8}
+.c-teach{--cc:#FBEDE6;--ct:#12151C;--ca:#B4432A}
+.t-shell{--pc:#FBEDE6;--pt:#12151C;--pb:#3A3F4A;--pa:#B4432A;--pn:#F4C9B9;--sn:#F2765A}
+.t-scam{--pc:#E3EEF8;--pt:#0B2A43;--pb:#3A3F4A;--pa:#1F5A94;--pn:#C5D8EC;--sn:#9CC6EE}

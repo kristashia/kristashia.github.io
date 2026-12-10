@@ -10,105 +10,109 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --paper:#FFFDF8; --ink:#14213D; --ink2:#3D4A63; --line:#C9D2E0;
-  --blue:#0B57D0; --blue2:#E8F0FD; --red:#A51C1C; --red2:#FCEAEA; --amb:#7A4A00; --amb2:#FFF3D6;
-  --font:"Atkinson Hyperlegible", Verdana, Tahoma, system-ui, sans-serif;
+  --bg:#F6F3EE; --panel:#EFE9DF; --ink:#12151C; --body:#3A3F4A; --mut:#5F646D; --line:#DFD7CB;
+  --blue:#1F5A94; --navy:#0B2A43; --sky:#E3EEF8; --coral:#F2765A;
+  --red:#B3261E; --red2:#FBE9E7; --amb:#7A4A00; --amb2:#FFF3D9;
+  --serif:Fraunces, Georgia, "Times New Roman", serif;
+  --sans:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
 }
 *{box-sizing:border-box}
 html{font-size:21px;-webkit-text-size-adjust:100%}
 html.big{font-size:26px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--font)}
-button,textarea{font:inherit;color:inherit}
-a{color:var(--blue);text-underline-offset:3px}
-:focus-visible{outline:4px solid #F5A623;outline-offset:3px;border-radius:6px}
-.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.wrap{max-width:800px;margin:0 auto;padding:0 24px}
 
-/* top bar */
-.top{border-bottom:2px solid var(--line);background:#fff}
+/* top bar, like the rest of kristashia.com */
+.top{background:var(--navy);color:#EEF4FA}
+.top :focus-visible{outline-color:#9CC6EE}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-top:12px;padding-bottom:12px}
-.top .back{font-weight:700;margin-right:auto;text-decoration:none;color:var(--ink);font-size:.86rem}
-.top .back:hover{color:var(--blue)}
+.top .back{font-weight:500;margin-right:auto;text-decoration:none;color:#EEF4FA;font-size:.82rem}
+.top .back:hover{color:#9CC6EE}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
-.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:8px 14px;min-height:48px;font-weight:700;font-size:.82rem;cursor:pointer}
-.seg button+button{border-left:2px solid var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.tbtn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 14px;min-height:48px;font-weight:700;font-size:.82rem;cursor:pointer}
-.tbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg{display:flex;border:1.5px solid rgba(238,244,250,.55);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;color:#EEF4FA;padding:8px 14px;min-height:48px;font-weight:600;font-size:.8rem;cursor:pointer}
+.seg button+button{border-left:1.5px solid rgba(238,244,250,.55)}
+.seg button[aria-pressed="true"]{background:#EEF4FA;color:var(--navy)}
+.tbtn{border:1.5px solid rgba(238,244,250,.55);background:none;color:#EEF4FA;border-radius:4px;padding:8px 14px;min-height:48px;font-weight:600;font-size:.8rem;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:#EEF4FA;color:var(--navy)}
 
-main{padding:34px 0 70px}
-h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
-h1{font-size:2.3rem;letter-spacing:-.01em}
-h2{font-size:1.65rem}
-h3{font-size:1.2rem}
+main{padding:40px 0 80px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin:0}
+h3{font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0}
+h1{font-size:2.6rem}
+h2{font-size:1.75rem}
+h3{font-size:1.1rem}
 p{margin:.6em 0}
-.lead{font-size:1.15rem;margin-top:14px}
-.private{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--blue2)}
-.private svg{flex:none;width:28px;height:28px;margin-top:2px}
+.lead{font-size:1.12rem;color:var(--body);margin-top:16px}
+.private{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:14px 18px;border-left:4px solid var(--blue);background:var(--sky)}
+.private svg{flex:none;width:26px;height:26px;margin-top:2px}
 
 /* big choices */
-.pick{margin:34px 0 0}
-.big{display:grid;gap:14px;margin:14px 0 0;padding:0;list-style:none}
-.bigbtn{width:100%;display:flex;align-items:center;gap:18px;min-height:88px;padding:16px 20px;border:3px solid var(--ink);border-radius:16px;background:#fff;text-align:left;font-weight:700;font-size:1.1rem;cursor:pointer}
-.bigbtn:hover{background:var(--blue2)}
+.pick{margin:40px 0 0;padding-top:22px;border-top:1.5px solid var(--ink)}
+.big{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.bigbtn{width:100%;display:flex;align-items:center;gap:18px;min-height:86px;padding:16px 20px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;text-align:left;font-weight:600;font-size:1.08rem;cursor:pointer}
+.bigbtn:hover{background:var(--panel)}
 .bigbtn svg{flex:none;width:44px;height:44px}
-.bigbtn .go{margin-left:auto;font-size:1.4rem}
-.after-pick{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
-.after-pick a{font-weight:700}
+.bigbtn .go{margin-left:auto;font-size:1.3rem}
+.after-pick{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+.after-pick a{font-weight:600}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:12px 28px;border:3px solid var(--blue);border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:1.05rem;cursor:pointer}
-.btn:hover{background:#0842A0}
-.btn.ghost{background:#fff;color:var(--blue)}
-.btn.ghost:hover{background:var(--blue2)}
-.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center}
-.backlink{background:none;border:0;padding:10px 0;font-weight:700;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:12px 30px;border:1.5px solid var(--navy);border-radius:4px;background:var(--navy);color:#F6F3EE;font-weight:600;font-size:1.02rem;cursor:pointer}
+.btn:hover{background:#163E5E;border-color:#163E5E}
+.btn.ghost{background:transparent;color:var(--ink);border-color:currentColor}
+.btn.ghost:hover{background:rgba(11,42,67,.06)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;align-items:center}
+.backlink{background:none;border:0;padding:10px 0;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:.92rem}
 
 /* message box */
-label.big-label{display:block;font-weight:700;margin-top:20px}
-textarea{width:100%;min-height:220px;margin-top:8px;padding:16px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:1rem;line-height:1.5;resize:vertical}
-.err{color:var(--red);font-weight:700}
+label.big-label{display:block;font-weight:600;margin-top:22px}
+textarea{width:100%;min-height:220px;margin-top:8px;padding:16px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;font-size:1rem;line-height:1.5;resize:vertical}
+.err{color:var(--red);font-weight:600}
 
 /* call questions */
-.qs{margin:20px 0 0;padding:0;list-style:none;border-top:2px solid var(--line)}
-.qs li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 0;border-bottom:2px solid var(--line)}
+.qs{margin:22px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.qs li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .qs .qt{flex:1 1 360px;margin:0}
 .yn{display:flex;gap:10px}
-.yn button{min-width:96px;min-height:56px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
-.yn button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.yn button{min-width:96px;min-height:56px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-weight:600;cursor:pointer}
+.yn button:hover{background:var(--panel)}
+.yn button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#F6F3EE}
 
 /* result */
-.verdict{display:flex;gap:20px;align-items:flex-start;padding:24px;border-radius:18px;border:4px solid}
-.verdict svg{flex:none;width:76px;height:76px}
+.verdict{display:flex;gap:20px;align-items:flex-start;padding:24px 26px;border-left:6px solid}
+.verdict svg{flex:none;width:68px;height:68px}
 .verdict.stop{background:var(--red2);border-color:var(--red)}
-.verdict.stop h2{color:var(--red)}
+.verdict.stop h1{color:var(--red)}
 .verdict.care{background:var(--amb2);border-color:var(--amb)}
-.verdict.care h2{color:var(--amb)}
-.verdict.none{background:var(--blue2);border-color:var(--blue)}
-.verdict p{margin:.5em 0 0;font-size:1.05rem}
-section.part{margin-top:34px}
-.signs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-.signs li{padding:16px 18px 16px 20px;border-left:6px solid var(--red);background:#fff;border-radius:0 12px 12px 0;box-shadow:0 0 0 2px var(--line) inset}
+.verdict.care h1{color:var(--amb)}
+.verdict.none{background:var(--sky);border-color:var(--blue)}
+.verdict p{margin:.5em 0 0;font-size:1.05rem;color:var(--body)}
+section.part{margin-top:40px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.signs{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.signs li{padding:16px 18px 16px 20px;border-left:4px solid var(--red);background:#fff;border-radius:0 6px 6px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .signs li.care{border-left-color:var(--amb)}
-.signs h3{font-size:1.1rem}
-.signs p{margin:.3em 0 0}
-ol.steps{margin:14px 0 0;padding-left:1.4em}
-ol.steps li{margin:.5em 0;padding-left:.2em}
-.contacts{margin:14px 0 0;padding:0;list-style:none;border-top:2px solid var(--line)}
-.contacts li{padding:14px 0;border-bottom:2px solid var(--line)}
-.contacts b{display:block}
-.contacts a{font-weight:700;font-size:1.1rem}
-.note{margin-top:34px;font-size:.86rem;color:var(--ink2)}
+.signs p{margin:.3em 0 0;color:var(--body)}
+ol.steps,ul.steps{margin:14px 0 0;padding-left:1.4em}
+.steps li{margin:.5em 0;padding-left:.2em}
+.contacts{margin:14px 0 0;padding:0;list-style:none}
+.contacts li{padding:14px 0;border-bottom:1px solid var(--line)}
+.contacts b{display:block;font-weight:600}
+.contacts a{font-weight:600;font-size:1.08rem}
+.note{margin-top:36px;font-size:.84rem;color:var(--mut)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (max-width:640px){
   html{font-size:19px} html.big{font-size:23px}
-  h1{font-size:2rem}
+  h1{font-size:2.1rem}
   .verdict{flex-direction:column;gap:12px}
-  .verdict svg{width:60px;height:60px}
+  .verdict svg{width:56px;height:56px}
   .btn{width:100%}
 }
 @media print{
@@ -407,13 +411,13 @@ function read(k) { try { return localStorage.getItem(k); } catch (e) { return nu
 const listJoin = (arr) => arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " " + L().and + " " + arr[arr.length - 1];
 
 const ICONS = {
-  msg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="6" fill="#E8F0FD" stroke="#14213D" stroke-width="3"/><path d="M14 36 L12 44 L22 36" fill="#E8F0FD" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><path d="M13 18 H35 M13 26 H28" stroke="#0B57D0" stroke-width="3" stroke-linecap="round"/></svg>',
-  call: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5 L20 5 L23 15 L18 19 C20 25 23 28 29 30 L33 25 L43 28 L43 34 C43 39 39 43 34 43 C17 42 6 31 5 14 C5 9 9 5 14 5 Z" fill="#E8F0FD" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/></svg>',
-  pop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="28" rx="4" fill="#fff" stroke="#14213D" stroke-width="3"/><path d="M17 41 H31 M24 35 V41" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><rect x="13" y="13" width="22" height="15" rx="2" fill="#FCEAEA" stroke="#A51C1C" stroke-width="3"/><path d="M24 16 V22 M24 25 V25.5" stroke="#A51C1C" stroke-width="3" stroke-linecap="round"/></svg>',
-  lock: '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="3" fill="#0B57D0"/><path d="M9 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="#0B57D0" stroke-width="3"/></svg>',
-  stop: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M24 4 H52 L72 24 V52 L52 72 H24 L4 52 V24 Z" fill="#A51C1C"/><path d="M38 20 V42 M38 52 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>',
-  care: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 6 L72 68 H4 Z" fill="#F5B02E" stroke="#7A4A00" stroke-width="4" stroke-linejoin="round"/><path d="M38 28 V48 M38 57 V58" stroke="#14213D" stroke-width="7" stroke-linecap="round"/></svg>',
-  none: '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="#0B57D0"/><path d="M38 22 V24 M38 34 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>'
+  msg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="6" fill="#E3EEF8" stroke="#12151C" stroke-width="3"/><path d="M14 36 L12 44 L22 36" fill="#E3EEF8" stroke="#12151C" stroke-width="3" stroke-linejoin="round"/><path d="M13 18 H35 M13 26 H28" stroke="#1F5A94" stroke-width="3" stroke-linecap="round"/></svg>',
+  call: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5 L20 5 L23 15 L18 19 C20 25 23 28 29 30 L33 25 L43 28 L43 34 C43 39 39 43 34 43 C17 42 6 31 5 14 C5 9 9 5 14 5 Z" fill="#E3EEF8" stroke="#12151C" stroke-width="3" stroke-linejoin="round"/></svg>',
+  pop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="28" rx="4" fill="#fff" stroke="#12151C" stroke-width="3"/><path d="M17 41 H31 M24 35 V41" stroke="#12151C" stroke-width="3" stroke-linecap="round"/><rect x="13" y="13" width="22" height="15" rx="2" fill="#FBE9E7" stroke="#B3261E" stroke-width="3"/><path d="M24 16 V22 M24 25 V25.5" stroke="#B3261E" stroke-width="3" stroke-linecap="round"/></svg>',
+  lock: '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="3" fill="#1F5A94"/><path d="M9 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="#1F5A94" stroke-width="3"/></svg>',
+  stop: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M24 4 H52 L72 24 V52 L52 72 H24 L4 52 V24 Z" fill="#B3261E"/><path d="M38 20 V42 M38 52 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>',
+  care: '<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M38 6 L72 68 H4 Z" fill="#F2B33D" stroke="#7A4A00" stroke-width="4" stroke-linejoin="round"/><path d="M38 28 V48 M38 57 V58" stroke="#12151C" stroke-width="7" stroke-linecap="round"/></svg>',
+  none: '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="#1F5A94"/><path d="M38 22 V24 M38 34 V54" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>'
 };
 
 function setLang(lang) {
@@ -499,7 +503,7 @@ function result() {
   const steps = t.steps[S.kind === "call" ? "call" : S.kind === "pop" ? "pop" : "msg"];
   app.innerHTML = `<button class="backlink" id="bk">&larr; ${esc(t.startOver)}</button>
     <div id="readme">
-    <div class="verdict ${level}" role="status">${ICONS[level]}<div><h1 tabindex="-1" id="vh" style="font-size:1.65rem">${esc(head)}</h1><p>${esc(body)}</p></div></div>
+    <div class="verdict ${level}" role="status">${ICONS[level]}<div><h1 tabindex="-1" id="vh" style="font-size:1.9rem">${esc(head)}</h1><p>${esc(body)}</p></div></div>
     ${items && S.kind !== "pop" ? `<section class="part"><h2>${esc(t.noticed)}</h2><ul class="signs">${items}</ul></section>` : ""}
     <section class="part"><h2>${esc(t.todo)}</h2><ol class="steps">${steps.map((s) => `<li>${linkify(s)}</li>`).join("")}</ol></section>
     <section class="part"><h2>${esc(t.paidT)}</h2><ul class="steps">${t.paid.map((s) => `<li>${linkify(s)}</li>`).join("")}</ul></section>
