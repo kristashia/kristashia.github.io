@@ -356,6 +356,9 @@ function wireVideos(root) {
   videoWatch = videoWatch || new IntersectionObserver((en) => en.forEach((x) => { const v = x.target; if (x.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.5 });
   vids.forEach((v) => videoWatch.observe(v));
 }
+// Event videos play only when someone presses play, and starting one pauses the others.
+document.addEventListener("play", (e) => { const v = e.target; if (!(v instanceof HTMLVideoElement) || !v.hasAttribute("data-noauto")) return;
+  document.querySelectorAll("video[data-noauto]").forEach((o) => { if (o !== v && !o.paused) o.pause(); }); }, true);
 function setNav(h) {
   const s = section(h);
   document.querySelectorAll("#nav a").forEach((a) => {
