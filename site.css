@@ -190,6 +190,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--blue)}
 .shots{margin:30px 0 10px}
 .shots .panel.p3 .phone{width:27%}
 .cap{color:var(--mut);font-size:.94rem;line-height:1.55;margin:14px 0 0;max-width:42em}
+.sec .cap{margin-top:18px}
 .clip{margin:14px 0 8px;width:min(340px,100%);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
 .sec .vid{margin:18px 0 0}
@@ -453,5 +454,5 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .sec .evids{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:28px}
 .sec .evid{margin:0;width:calc(420px * var(--ar))}
 .sec .evid video{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:var(--navy);border-radius:8px}
-.sec .evid .cap{margin-top:10px;font-size:.88rem}
+.sec .evid .cap{font-size:.88rem}
 @media (max-width:600px){.sec .evids{flex-direction:column;gap:28px}.sec .evid{width:min(100%,calc(480px * var(--ar)))}}
