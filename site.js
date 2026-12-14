@@ -123,7 +123,7 @@ function fold(html) {
   return kids.slice(0, cut).map((k) => k.outerHTML).join("") +
     `<details class="fold"><summary><span class="sm">Show the rest of this section</span><span class="sl">Show less</span></summary>${rest}</details>`;
 }
-const sections = (secs, short) => `<div class="body">${toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${short ? html : fold(html)}</section>`).join("")}</div></div>`;
+const sections = (secs, short, noToc) => `<div class="body${noToc ? " nt" : ""}">${noToc ? "" : toc(secs)}<div class="secs">${secs.map(([h, html]) => `<section class="sec" id="${slug(h)}"><h2>${esc(h)}</h2>${short ? html : fold(html)}</section>`).join("")}</div></div>`;
 const mins = (n) => Math.max(1, Math.round(n / 230));
 const fullWords = (c) => words(c.secs.map(([, x]) => x).join(" ")) + words((c.glance || []).map(([, x]) => x).join(" "));
 const shortWords = (c) => words(c.secs.map(([, x]) => fold(x).replace(/<details class="fold">[\s\S]*<\/details>/, "")).join(" ")) + words((c.glance || []).map(([, x]) => x).join(" "));
@@ -146,10 +146,10 @@ function casePage(c) {
 // Graphic design has its own page in the same layout as a case study: one section per piece.
 function designPage() {
   const DI = D.design.items;
-  const secs = DI.map((x, i) => [x.n, `<p class="dk">${esc(x.k)}</p><div class="dshots${x.p.length > 1 ? " two" : ""}">${x.p.map((f, j) => `<button class="dshot" type="button" data-di="${i}" data-pg="${j}" aria-label="${esc(x.n)}${x.p.length > 1 ? `, page ${j + 1}` : ""}: open larger"><img src="shots/design/${f}.webp" alt="${esc(x.n)}, ${esc(x.k)}" width="${x.wh[0]}" height="${x.wh[1]}" loading="lazy" decoding="async"></button>`).join("")}</div>`]);
-  return `<article class="page case"><header class="chead t-design">${back("projects")}
+  const secs = DI.map((x, i) => [x.n, `<div class="dshots${x.p.length > 1 ? " two" : ""}">${x.p.map((f, j) => `<button class="dshot" type="button" data-di="${i}" data-pg="${j}" aria-label="${esc(x.n)}${x.p.length > 1 ? `, page ${j + 1}` : ""}: open larger"><img src="shots/design/${f}.webp" alt="${esc(x.n)}, ${esc(x.k)}" width="${x.wh[0]}" height="${x.wh[1]}" loading="lazy" decoding="async"></button>`).join("")}</div>`]);
+  return `<article class="page case dz"><header class="chead t-design">${back("projects")}
     <h1 tabindex="-1">Graphic design</h1><p class="lead">${esc(D.design.intro)}</p></header>
-    ${sections(secs)}</article>`;
+    ${sections(secs, true, true)}</article>`;
 }
 function docPage(d) {
   const cs = D.cases.find((c) => c.n === d.about);

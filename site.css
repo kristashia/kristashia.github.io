@@ -456,3 +456,9 @@ pre{background:var(--panel);border-radius:8px;padding:18px;overflow-x:auto;font-
 .sec .evid video{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:var(--navy);border-radius:8px}
 .sec .evid .cap{font-size:.88rem}
 @media (max-width:600px){.sec .evids{flex-direction:column;gap:28px}.sec .evid{width:min(100%,calc(480px * var(--ar)))}}
+/* Graphic design: a plain gallery with no on-this-page list or type labels */
+@media (min-width:1280px){.page .body.nt{grid-template-columns:minmax(0,1fr)}}
+.dz .chead{padding-bottom:clamp(20px,2.4vw,32px)}
+.dz .secs>.sec:first-child{margin-top:clamp(20px,2.4vw,32px)}
+.dz .sec{margin-top:clamp(40px,5vw,60px)}
+.dz .dshots{margin-top:0}
